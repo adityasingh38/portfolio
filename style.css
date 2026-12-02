@@ -54,7 +54,7 @@ button { cursor: pointer; }
 .scene[data-active="surge"] .diorama-canvas { transform: translateY(-51%); }
 .scene[data-active="klik"] .diorama-canvas { transform: translateY(-78%); }
 .floor-screen { position: absolute; display: block; object-fit: cover; }
-.floor-screen-tally { position: absolute; left: 44.8%; top: 12.5%; width: 20.7%; height: 12%; overflow: clip; border-radius: 4px; background: #0d0b0b; }
+.floor-screen-tally { position: absolute; left: 44.8%; top: 12.5%; width: 20.7%; height: 12%; overflow: clip; border-radius: 4px; background: #0d0b0b; transform: rotate(-.9deg); transform-origin: center; }
 .floor-screen-tally img { position: absolute; left: -25%; top: -25%; display: block; width: 150%; height: 150%; max-width: none; object-fit: cover; }
 .floor-monitor-surge { position: absolute; left: 58.5%; top: 44.5%; width: 23.5%; height: 13%; padding: .55%; border: 2px solid #5d526c; border-radius: 6px; background: #262439; box-shadow: 4px 10px 12px rgba(36,27,54,.28); transform: perspective(600px) rotateY(-5deg) rotate(-2deg); }
 .floor-monitor-surge::after { content: ""; position: absolute; bottom: -7%; left: 45%; width: 10%; height: 7%; border-radius: 0 0 2px 2px; background: #51475e; }
