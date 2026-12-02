@@ -1,6 +1,6 @@
 # Portfolio
 
-A responsive portfolio of Aditya Singh's selected work. The interactive studio illustration lets visitors explore Tally, Surge, and Klik through room hotspots, controls, and desktop scrolling. A project gallery keeps every link directly accessible.
+A responsive portfolio of Aditya Singh's selected work. Visitors begin with a three-floor studio overview. Selecting a floor, using the tour controls, or scrolling on desktop zooms into Tally, Surge, or Klik and reveals that project's screenshot, description, and links. A project gallery keeps every link directly accessible.
 
 ## Projects
 

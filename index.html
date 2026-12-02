@@ -35,7 +35,7 @@
           <p>I build mobile apps and desktop tools that make complex things feel simple. Step inside and explore three of my favorite projects.</p>
         </div>
 
-        <div class="scene" data-active="tally" aria-label="Three-room illustration of Aditya's projects">
+        <div class="scene" data-active="overview" aria-label="Three-floor illustration of Aditya's projects">
           <div class="scene-halo" aria-hidden="true"></div>
           <div class="scene-model">
             <img class="diorama" src="./images/workspace-diorama.png" width="1199" height="1312" alt="A miniature three-level studio: finance on top, event payments in the middle, developer tools below">
@@ -43,12 +43,14 @@
             <button class="hotspot hotspot-surge" type="button" data-project="surge" aria-label="Explore Surge room" aria-pressed="false"><span>02</span></button>
             <button class="hotspot hotspot-klik" type="button" data-project="klik" aria-label="Explore Klik room" aria-pressed="false"><span>03</span></button>
           </div>
+          <div class="floor-tag" aria-hidden="true"><span id="floor-tag-number">01</span><span id="floor-tag-label">Top floor / Tally</span></div>
         </div>
 
-        <aside class="project-panel" aria-live="polite" aria-atomic="true">
+        <aside class="project-panel" aria-live="polite" aria-atomic="true" hidden>
           <div class="panel-kicker"><span id="panel-index">01 / 03</span><span id="panel-type">Mobile app</span></div>
           <h2 id="panel-title">Tally</h2>
           <p id="panel-description">An expense tracker that turns supported bank and UPI alerts into categorized spending insights, budgets, and a clearer picture of where money goes.</p>
+          <img id="panel-image" class="panel-image" src="./images/tally-site.jpg" width="637" height="662" alt="Tally website preview">
           <div class="panel-links">
             <a id="panel-live" class="panel-primary" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Visit Tally</a>
             <a id="panel-source" href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">Source code</a>
@@ -58,13 +60,13 @@
         <div class="tour-controls" aria-label="Project tour controls">
           <button type="button" id="previous-project" aria-label="Previous project">Previous</button>
           <div class="tour-steps" aria-label="Choose a project">
-            <button type="button" class="step is-active" data-project="tally" aria-label="Show Tally" aria-pressed="true">01</button>
+            <button type="button" class="step" data-project="tally" aria-label="Zoom to Tally floor" aria-pressed="false">01</button>
             <button type="button" class="step" data-project="surge" aria-label="Show Surge" aria-pressed="false">02</button>
             <button type="button" class="step" data-project="klik" aria-label="Show Klik" aria-pressed="false">03</button>
           </div>
           <button type="button" id="next-project" aria-label="Next project">Next</button>
         </div>
-        <p class="scene-hint">Tap a room to explore</p>
+        <p class="scene-hint">Choose a floor to zoom in</p>
       </div>
     </section>
 
