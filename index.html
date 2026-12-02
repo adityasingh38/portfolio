@@ -3,93 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected mobile and desktop software projects by Aditya Singh.">
-  <meta name="theme-color" content="#f3f7f8">
-  <title>Aditya Singh: Selected work</title>
+  <meta name="description" content="Explore the selected mobile and desktop software projects of Aditya Singh.">
+  <meta name="theme-color" content="#e9dfeb">
+  <title>Aditya Singh — A portfolio to explore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header proof">
-    <nav class="container nav" aria-label="Main navigation">
-      <a class="wordmark" href="#top">Aditya Singh<span class="wordmark-mark" aria-hidden="true"></span></a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a class="nav-contact" href="#contact">Contact</a>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Aditya Singh, back to top">AS<span aria-hidden="true">.</span></a>
+    <span class="header-note">Aditya Singh / Selected work</span>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Get in touch</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero proof" id="top" aria-labelledby="hero-heading">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="role">Mobile apps and developer tools</p>
-          <h1 id="hero-heading">The work speaks first.</h1>
-          <p class="hero-description">Products built for complex, everyday problems.</p>
-          <a class="button button-primary" href="#work">Explore the work</a>
+    <section class="experience" id="top" aria-labelledby="intro-title">
+      <div class="experience-shell">
+        <div class="ambient ambient-one" aria-hidden="true"></div>
+        <div class="ambient ambient-two" aria-hidden="true"></div>
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A little world of work</p>
+          <h1 id="intro-title">Hi, I’m<br><em>Aditya.</em></h1>
+          <p>I build mobile apps and desktop tools that make complex things feel simple. Step inside and explore three of my favorite projects.</p>
         </div>
-        <div class="hero-sheet crop" aria-label="Tally project preview">
-          <div class="hero-sheet-copy"><span class="sheet-rule"></span><div class="hero-sheet-title">tally.</div><p>Expense tracking with a point of view.</p></div>
-          <img class="hero-tally-screen" src="./images/tally-dashboard.png" width="1080" height="2400" alt="Tally dashboard with sample spending data">
-          <div class="sheet-bottom"><span>Featured work</span><span>React Native app</span></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="work-section container" id="work" aria-labelledby="work-heading">
-      <div class="section-intro">
-        <h2 id="work-heading">Selected work</h2>
-        <p>From personal finance to live events and AI tooling.</p>
-      </div>
-
-      <article class="project project-lead" id="project-one">
-        <div class="project-visual tally-visual crop">
-          <div class="tally-visual-copy"><span>Expense tracking app</span><strong>Track the damage.<br>Know your patterns.</strong><p>Supported bank and UPI alerts become categorized spending insights.</p></div>
-          <img src="./images/tally-site.jpg" width="637" height="662" alt="Screenshot of the Tally website" loading="lazy">
-        </div>
-        <div class="project-info">
-          <div><h3><a href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Tally</a></h3><p>An expense tracker with automatic capture, budgets, and AI categorization.</p></div>
-          <span class="project-kind">React Native app</span>
-        </div>
-        <div class="project-links"><a href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Visit Tally</a><a href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">View the repository</a></div>
-      </article>
-
-      <div class="project-pair">
-        <article class="project">
-          <div class="project-visual surge-visual crop">
-            <img src="./images/surge-site.jpg" width="1265" height="712" alt="Screenshot of the Surge website" loading="lazy">
+        <div class="scene" data-active="tally" aria-label="Three-room illustration of Aditya's projects">
+          <div class="scene-halo" aria-hidden="true"></div>
+          <div class="scene-model">
+            <img class="diorama" src="./images/workspace-diorama.png" width="1199" height="1312" alt="A miniature three-level studio: finance on top, event payments in the middle, developer tools below">
+            <button class="hotspot hotspot-tally is-active" type="button" data-project="tally" aria-label="Explore Tally room" aria-pressed="true"><span>01</span></button>
+            <button class="hotspot hotspot-surge" type="button" data-project="surge" aria-label="Explore Surge room" aria-pressed="false"><span>02</span></button>
+            <button class="hotspot hotspot-klik" type="button" data-project="klik" aria-label="Explore Klik room" aria-pressed="false"><span>03</span></button>
           </div>
-          <div class="project-info"><div><h3><a href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">Surge</a></h3><p>QR payments captured offline at crowded venues and settled when connectivity returns.</p></div><span class="project-kind">React Native and Node</span></div>
-          <div class="project-links"><a href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">Visit Surge</a></div>
-        </article>
-        <article class="project">
-          <div class="project-visual klik-visual crop">
-            <img src="./images/klik-app.png" width="1474" height="1023" alt="Klik desktop app browsing MCP servers">
+        </div>
+
+        <aside class="project-panel" aria-live="polite" aria-atomic="true">
+          <div class="panel-kicker"><span id="panel-index">01 / 03</span><span id="panel-type">Mobile app</span></div>
+          <h2 id="panel-title">Tally</h2>
+          <p id="panel-description">An expense tracker that turns supported bank and UPI alerts into categorized spending insights, budgets, and a clearer picture of where money goes.</p>
+          <div class="panel-links">
+            <a id="panel-live" class="panel-primary" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Visit Tally</a>
+            <a id="panel-source" href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">Source code</a>
           </div>
-          <div class="project-info"><div><h3><a href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">Klik</a></h3><p>A desktop app for discovering and installing MCP servers, skills, and plugins.</p></div><span class="project-kind">Electron and React</span></div>
-          <div class="project-links"><a href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">View the repository</a></div>
+        </aside>
+
+        <div class="tour-controls" aria-label="Project tour controls">
+          <button type="button" id="previous-project" aria-label="Previous project">Previous</button>
+          <div class="tour-steps" aria-label="Choose a project">
+            <button type="button" class="step is-active" data-project="tally" aria-label="Show Tally" aria-pressed="true">01</button>
+            <button type="button" class="step" data-project="surge" aria-label="Show Surge" aria-pressed="false">02</button>
+            <button type="button" class="step" data-project="klik" aria-label="Show Klik" aria-pressed="false">03</button>
+          </div>
+          <button type="button" id="next-project" aria-label="Next project">Next</button>
+        </div>
+        <p class="scene-hint">Tap a room to explore</p>
+      </div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">The work, up close</p><h2 id="work-title">Selected projects<span aria-hidden="true">.</span></h2></div>
+        <p>Three products built around everyday friction: money, connectivity, and the tools we use to work.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <a class="work-image image-tally" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer" aria-label="Visit the Tally website"><img src="./images/tally-site.jpg" width="637" height="662" alt="Tally website showing its automatic expense tracking message" loading="lazy"></a>
+          <div class="work-info"><div><span>01 / Finance</span><h3>Tally</h3><p>Expense tracking that makes spending patterns easier to see.</p></div><div class="work-links"><a href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+        </article>
+        <article class="work-card">
+          <a class="work-image image-surge" href="https://trysurge.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Surge website"><img src="./images/surge-site.jpg" width="1265" height="712" alt="Surge website showing its offline payment message" loading="lazy"></a>
+          <div class="work-info"><div><span>02 / Live events</span><h3>Surge</h3><p>QR payments captured offline and settled when the signal returns.</p></div><div class="work-links"><a href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">Live site</a></div></div>
+        </article>
+        <article class="work-card">
+          <a class="work-image image-klik" href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer" aria-label="View Klik on GitHub"><img src="./images/klik-app.png" width="1474" height="1023" alt="Klik desktop app browsing MCP servers" loading="lazy"></a>
+          <div class="work-info"><div><span>03 / Developer tools</span><h3>Klik</h3><p>A desktop app for discovering and installing MCP servers, skills, and plugins.</p></div><div class="work-links"><a href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
         </article>
       </div>
     </section>
 
-    <section class="about-section" id="about" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <h2 id="about-heading">A little about me.</h2>
-        <div class="about-copy"><p>I build mobile apps and desktop tools that make difficult workflows feel clear. These projects span offline payments, personal finance, and AI tooling.</p><p>I care about dependable behavior, understandable interfaces, and the details that help people trust a product.</p></div>
-      </div>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">Behind the work</p>
+      <div class="about-content"><h2 id="about-title">Curious by nature.<br>Builder by habit.</h2><div><p>I’m Aditya Singh. I like finding the part of a workflow that slows people down, then designing and building a simpler path through it.</p><p>My work spans mobile finance, offline event payments, and desktop AI tooling. I care about reliable behavior, clear interfaces, and the small details that make a product trustworthy.</p></div></div>
     </section>
 
-    <section class="contact-section container" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-rule"></div>
-      <div class="contact-grid"><div><h2 id="contact-heading">Let’s talk about what’s next.</h2><p>Explore the code and get in touch through my GitHub profile.</p></div><div class="contact-actions"><a class="button button-primary" href="https://github.com/adityasingh38" target="_blank" rel="noopener noreferrer">Visit GitHub</a></div></div>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">What’s next?</p>
+      <h2 id="contact-title">Let’s make something<br><em>useful together.</em></h2>
+      <p>Explore the code and get in touch through my GitHub profile.</p>
+      <a class="contact-link" href="https://github.com/adityasingh38" target="_blank" rel="noopener noreferrer">Visit my GitHub profile</a>
     </section>
   </main>
 
-  <footer class="site-footer proof"><div class="container footer-inner"><span>Aditya Singh</span><span>Selected work in mobile and desktop software.</span><a href="#top">Back to top</a></div></footer>
+  <footer class="site-footer"><span>© 2026 Aditya Singh</span><span>Made to be explored.</span><a href="#top">Back to top</a></footer>
 </body>
 </html>
