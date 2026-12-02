@@ -53,10 +53,12 @@ button { cursor: pointer; }
 .scene[data-active="overview"] .diorama-canvas { left: 14%; width: 72%; transform: translateY(-50%); }
 .scene[data-active="surge"] .diorama-canvas { transform: translateY(-51%); }
 .scene[data-active="klik"] .diorama-canvas { transform: translateY(-78%); }
-.floor-screen { position: absolute; display: block; object-fit: cover; box-shadow: 0 2px 8px rgba(16,12,25,.35); }
-.floor-screen-tally { left: 44%; top: 12%; width: 21.5%; height: 13.2%; object-position: center top; border-radius: 2% 2% 1% 1%; }
-.floor-screen-surge { left: 59%; top: 45%; width: 23%; height: 13%; object-position: center top; border: 2px solid rgba(255,241,231,.75); border-radius: 5px; transform: rotate(-2deg); }
-.floor-screen-klik { left: 41.5%; top: 71.5%; width: 30.5%; height: 9.6%; object-position: center top; border-radius: 4px; transform: perspective(500px) rotateY(-3deg); }
+.floor-screen { position: absolute; display: block; object-fit: cover; }
+.floor-screen-tally { left: 44.8%; top: 12.5%; width: 20.7%; height: 12%; object-position: center; border-radius: 2.5% 2.5% 1.5% 1.5%; }
+.floor-monitor-surge { position: absolute; left: 58.5%; top: 44.5%; width: 23.5%; height: 13%; padding: .55%; border: 2px solid #5d526c; border-radius: 6px; background: #262439; box-shadow: 4px 10px 12px rgba(36,27,54,.28); transform: perspective(600px) rotateY(-5deg) rotate(-2deg); }
+.floor-monitor-surge::after { content: ""; position: absolute; bottom: -7%; left: 45%; width: 10%; height: 7%; border-radius: 0 0 2px 2px; background: #51475e; }
+.floor-monitor-surge img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: cover; object-position: center; }
+.floor-screen-klik { left: 42%; top: 72%; width: 14.7%; height: 7.7%; object-position: center top; border-radius: 2px; transform: perspective(500px) rotateY(-2deg); }
 .floor-tag { position: absolute; top: 20px; right: 20px; z-index: 5; display: flex; gap: 10px; align-items: center; padding: 10px 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 100px; background: rgba(255,255,255,.75); box-shadow: 0 10px 28px rgba(49,32,58,.11); color: #3b3046; font-size: .75rem; font-weight: 700; backdrop-filter: blur(18px); opacity: 0; transform: translateY(-10px); transition: opacity .4s ease,transform .4s ease; }
 .scene:not([data-active="overview"]) .floor-tag { opacity: 1; transform: none; }
 .floor-tag span:first-child { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #2b243b; color: #fff; }
