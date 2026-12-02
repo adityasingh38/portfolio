@@ -4,7 +4,7 @@ A responsive portfolio of Aditya Singh's selected work. Scrolling on desktop, ta
 
 ## Projects
 
-- **Tally:** React Native expense tracker. App screen from `E:\Projects\Tally\landing\assets\app-home.png`.
+- **Tally:** React Native expense tracker. Website screenshot from the live Tally site's receipt section.
 - **Surge:** Offline-first QR payments for live events. Website screenshot from the live Surge site.
 - **Klik:** Electron app for installing MCP servers, skills, and plugins. Screenshot from `E:\Projects\Klik\docs\screenshot.png`.
 
