@@ -1,10 +1,10 @@
 # Portfolio
 
-A responsive portfolio of Aditya Singh's selected work. Visitors begin with a three-floor studio overview. Selecting a floor, using the tour controls, or scrolling on desktop zooms into Tally, Surge, or Klik and reveals that project's screenshot, description, and links. A project gallery keeps every link directly accessible.
+A responsive portfolio of Aditya Singh's selected work. Scrolling on desktop, tablet, or mobile moves from the three-floor studio overview through Tally, Surge, and Klik. Each project's real screen is placed inside its floor, alongside a short description and direct link. A project gallery keeps every link accessible below the tour.
 
 ## Projects
 
-- **Tally:** React Native expense tracker. Website screenshot from the live Tally site.
+- **Tally:** React Native expense tracker. App screen from `E:\Projects\Tally\landing\assets\app-home.png`.
 - **Surge:** Offline-first QR payments for live events. Website screenshot from the live Surge site.
 - **Klik:** Electron app for installing MCP servers, skills, and plugins. Screenshot from `E:\Projects\Klik\docs\screenshot.png`.
 

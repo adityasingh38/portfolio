@@ -4,8 +4,6 @@ const projects = [
     number: "01 / 03",
     type: "Mobile app",
     floor: "Top floor / Tally",
-    image: "./images/tally-site.jpg",
-    imageAlt: "Tally website preview showing its expense tracking app",
     title: "Tally",
     description: "An expense tracker that turns supported bank and UPI alerts into categorized spending insights, budgets, and a clearer picture of where money goes.",
     live: "https://adityasingh38.github.io/tally/index.html",
@@ -17,8 +15,6 @@ const projects = [
     number: "02 / 03",
     type: "Live events",
     floor: "Middle floor / Surge",
-    image: "./images/surge-site.jpg",
-    imageAlt: "Surge website preview showing offline event payments",
     title: "Surge",
     description: "Offline-first QR payments for crowded events. A transaction can be captured without signal and settled when connectivity returns.",
     live: "https://trysurge.in/",
@@ -30,8 +26,6 @@ const projects = [
     number: "03 / 03",
     type: "Desktop tool",
     floor: "Ground floor / Klik",
-    image: "./images/klik-app.png",
-    imageAlt: "Klik desktop app preview showing its server browser",
     title: "Klik",
     description: "A desktop app for discovering and installing MCP servers, skills, and plugins in a simpler, more approachable workflow.",
     live: "https://github.com/adityasingh38/klik",
@@ -52,7 +46,6 @@ const panel = {
   type: document.querySelector("#panel-type"),
   title: document.querySelector("#panel-title"),
   description: document.querySelector("#panel-description"),
-  image: document.querySelector("#panel-image"),
   live: document.querySelector("#panel-live"),
   source: document.querySelector("#panel-source")
 };
@@ -82,8 +75,6 @@ function showProject(index) {
   panel.type.textContent = project.type;
   panel.title.textContent = project.title;
   panel.description.textContent = project.description;
-  panel.image.src = project.image;
-  panel.image.alt = project.imageAlt;
   panel.live.href = project.live;
   panel.live.textContent = project.liveLabel;
   panel.source.hidden = !project.source;
@@ -97,13 +88,9 @@ function showProject(index) {
 
 function goToProject(index) {
   showProject(index);
-  if (window.matchMedia("(min-width: 1001px)").matches) {
-    const distance = experience.offsetHeight - window.innerHeight;
-    const target = experience.offsetTop + distance * ((activeIndex + 1.15) / (projects.length + 1));
-    window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  } else {
-    window.scrollTo({ top: experience.offsetTop, behavior: "auto" });
-  }
+  const distance = experience.offsetHeight - window.innerHeight;
+  const target = experience.offsetTop + distance * ((activeIndex + 1.15) / (projects.length + 1));
+  window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 projectButtons.forEach(button => button.addEventListener("click", () => {
@@ -114,7 +101,6 @@ document.querySelector("#next-project").addEventListener("click", () => goToProj
 
 function updateFromScroll() {
   scrollTicking = false;
-  if (!window.matchMedia("(min-width: 1001px)").matches) return;
   const distance = experience.offsetHeight - window.innerHeight;
   if (distance <= 0) return;
   const progress = Math.max(0, Math.min(1, (window.scrollY - experience.offsetTop) / distance));
