@@ -400,6 +400,11 @@
 
   let narrativeProgress = 0;
 
+  function easeRange(start, end, value) {
+    const progress = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return progress * progress * (3 - 2 * progress);
+  }
+
   function updateScrollState() {
     const top = scrollViewport.scrollTop;
     const maxScroll = Math.max(1, scrollViewport.scrollHeight - scrollViewport.clientHeight);
@@ -417,7 +422,10 @@
     const trackTop = narrativeTrack.offsetTop;
     const trackRange = Math.max(1, narrativeTrack.offsetHeight - window.innerHeight);
     narrativeProgress = Math.max(0, Math.min(1, (top - trackTop) / trackRange));
-    narrativeTrack.style.setProperty("--narrative-lift", `${reducedMotion ? 0 : 20 - narrativeProgress * 40}px`);
+    const titleOpacity = easeRange(0.24, 0.43, narrativeProgress) * (1 - easeRange(0.82, 1, narrativeProgress));
+    narrativeTrack.style.setProperty("--narrative-title", titleOpacity);
+    narrativeTrack.style.setProperty("--narrative-lift", `${24 - narrativeProgress * 34}px`);
+    narrativeTrack.classList.toggle("is-lit", !reducedMotion && narrativeProgress >= 0.24);
 
     // Footer clock label morph
     const footerVisible = top + window.innerHeight * 0.55 >= contactFooter.offsetTop;
@@ -457,9 +465,100 @@
     playClick(620);
   }
 
+  function addProjectPreview(card) {
+    const media = card.querySelector(".card-media");
+    const thumbnail = media.querySelector("img");
+    const alternate = card.dataset.preview ? new Image() : thumbnail;
+    const canvas = document.createElement("canvas");
+    const preview = canvas.getContext("2d");
+    if (!preview) return;
+    canvas.className = "card-preview";
+    canvas.setAttribute("aria-hidden", "true");
+    media.append(canvas);
+
+    const contain = card.dataset.projectId === "surge" || card.dataset.projectId.startsWith("tally-") && card.dataset.projectId !== "tally-web";
+    let hovered = false;
+    let focused = false;
+    let progress = 0;
+    let frame = 0;
+    let previousTime = 0;
+
+    function paint(now) {
+      frame = 0;
+      const target = hovered || focused ? 1 : 0;
+      const delta = Math.min(40, now - (previousTime || now - 16)) / 500;
+      previousTime = now;
+      progress = reducedMotion ? target : progress + Math.sign(target - progress) * Math.min(Math.abs(target - progress), delta);
+      canvas.hidden = progress === 0;
+      if (progress > 0 && alternate.complete && alternate.naturalWidth) {
+        const width = media.clientWidth;
+        const height = media.clientHeight;
+        if (width < 1 || height < 1) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+        preview.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+        preview.clearRect(0, 0, width, height);
+        preview.save();
+        if (progress < 1) {
+          const cell = 16;
+          const cx = width / 2;
+          const cy = height / 2;
+          const reach = Math.hypot(cx, cy);
+          const front = easeRange(0, 1, progress) * (reach + 80);
+          preview.beginPath();
+          for (let y = cell / 2; y < height + cell / 2; y += cell) {
+            for (let x = cell / 2; x < width + cell / 2; x += cell) {
+              const size = cell * easeRange(0, 80, front - Math.hypot(x - cx, y - cy));
+              if (size > 0) preview.rect(x - size / 2, y - size / 2, size, size);
+            }
+          }
+          preview.clip();
+        }
+        const zoom = alternate === thumbnail ? 1.26 : 1;
+        const fit = contain ? Math.min(width / alternate.naturalWidth, height / alternate.naturalHeight) * 0.88
+          : Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight) * zoom;
+        if (contain) {
+          preview.fillStyle = card.dataset.projectId === "surge" ? "#f3eee4" : "#151515";
+          preview.fillRect(0, 0, width, height);
+        }
+        const imageWidth = alternate.naturalWidth * fit;
+        const imageHeight = alternate.naturalHeight * fit;
+        preview.drawImage(alternate, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
+        preview.restore();
+      }
+      if (progress !== target) frame = requestAnimationFrame(paint);
+      else previousTime = 0;
+    }
+
+    function queuePreview() {
+      if (card.dataset.preview && !alternate.hasAttribute("src")) alternate.src = card.dataset.preview;
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    canvas.hidden = true;
+    alternate.addEventListener("load", () => { if (hovered || focused) queuePreview(); });
+    card.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      hovered = true;
+      queuePreview();
+    });
+    card.addEventListener("pointerleave", () => { hovered = false; queuePreview(); });
+    card.addEventListener("focusin", () => { focused = card.matches(":focus-visible") || !!card.querySelector(":focus-visible"); queuePreview(); });
+    card.addEventListener("focusout", event => {
+      if (card.contains(event.relatedTarget)) return;
+      focused = false;
+      queuePreview();
+    });
+    window.addEventListener("resize", () => { if (hovered || focused) queuePreview(); });
+  }
+
   document.querySelectorAll(".work-card").forEach(card => {
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
+    addProjectPreview(card);
     card.addEventListener("click", e => {
       if (e.target.closest("a")) return;
       openProjectModal(card.dataset.projectId);
@@ -555,6 +654,86 @@
     { kind: "pill", x: 0.81, y: 0.46, size: 32, vx: -0.00013, vy: 0.0001, rot: 0.12, depth: 1.15, minX: 0.60, maxX: 0.90, minY: 0.18, maxY: 0.54 },
     { kind: "code", x: 0.56, y: 0.48, size: 28, vx: 0.00013, vy: -0.00009, rot: -0.1, depth: 0.95, minX: 0.38, maxX: 0.78, minY: 0.20, maxY: 0.54 }
   ];
+
+  const transitionPointer = new Path2D("M -43 -41 Q -47 -48 -38 -46 L 42 -15 Q 49 -11 43 -5 L 12 4 L 1 40 Q -2 48 -8 42 Z");
+  const transitionFacet = new Path2D("M -38 -43 L 42 -13 L 12 1 L -6 -8 Z");
+  const dotTile = document.createElement("canvas");
+  dotTile.width = dotTile.height = 12;
+  const dotContext = dotTile.getContext("2d");
+  dotContext.fillStyle = "rgba(83,157,235,0.28)";
+  dotContext.fillRect(5, 5, 1, 1);
+  const transitionDots = ctx.createPattern(dotTile, "repeat");
+  const streakSeeds = Array.from({ length: 90 }, (_, index) => {
+    const seed = Math.sin(index * 67.743 + 4.19) * 18739.329;
+    return seed - Math.floor(seed);
+  });
+
+  function drawNarrative(w, h, progress, isLight, time) {
+    const cx = w * 0.5;
+    const cy = h * 0.53;
+    const active = (1 - easeRange(0.89, 1, progress));
+    const radius = Math.hypot(w, h);
+    const warp = easeRange(0.38, 0.67, progress) * active;
+    ctx.save();
+    ctx.globalAlpha = active * (1 - warp);
+    ctx.fillStyle = transitionDots;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = warp * 0.94;
+    ctx.fillStyle = isLight ? "#12192f" : "#040713";
+    ctx.fillRect(0, 0, w, h);
+
+    const arrow = active * easeRange(0, 0.10, progress) * (1 - easeRange(0.49, 0.68, progress));
+    if (arrow > 0.01) {
+      const expansion = easeRange(0.17, 0.57, progress);
+      const scale = 0.82 + 0.13 * Math.sin(Math.PI * expansion) + (radius / 53) * expansion ** 2;
+      ctx.save();
+      ctx.globalAlpha = arrow;
+      ctx.translate(cx, cy - h * 0.18 * (1 - expansion));
+      ctx.rotate(-0.20 + expansion * 0.39);
+      ctx.scale(scale, scale);
+      const fill = ctx.createLinearGradient(-45, -45, 36, 30);
+      fill.addColorStop(0, "#75e6f0");
+      fill.addColorStop(0.48, "#1782cf");
+      fill.addColorStop(1, "#2543a4");
+      ctx.fillStyle = fill;
+      ctx.fill(transitionPointer);
+      ctx.fillStyle = "rgba(220,250,255,0.21)";
+      ctx.fill(transitionFacet);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(160,233,255,0.65)";
+      ctx.stroke(transitionPointer);
+      ctx.restore();
+    }
+
+    if (warp > 0.01) {
+      const colors = ["100,224,255", "64,143,255", "141,94,255", "117,248,226"];
+      ctx.globalAlpha = warp;
+      for (let i = 0; i < streakSeeds.length; i++) {
+        const angle = i * 2.39996 + progress * 0.18;
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+        const travel = ((streakSeeds[i] + progress * 1.45 + time * 0.085) % 1) ** 1.65;
+        const inner = radius * (0.064 + travel * 0.50);
+        const outer = inner + radius * (0.018 + travel * 0.23);
+        const x = cx + dx * inner;
+        const y = cy + dy * inner;
+        const endX = cx + dx * outer;
+        const endY = cy + dy * outer;
+        const rgb = colors[i % colors.length];
+        const fade = ctx.createLinearGradient(x, y, endX, endY);
+        fade.addColorStop(0, `rgba(${rgb},0)`);
+        fade.addColorStop(0.72, `rgba(${rgb},0.83)`);
+        fade.addColorStop(1, `rgba(${rgb},${1 - easeRange(0.73, 1, travel)})`);
+        ctx.strokeStyle = fade;
+        ctx.lineWidth = 0.8 + travel * 4.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(endX, endY);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
 
   function drawSticker(s, cx, cy, alpha, t) {
     if (alpha <= 0.01) return;
@@ -725,7 +904,8 @@
     const heroExit = Math.min(1, scrollTop / (h * 0.84));
     const travel = reducedMotion ? 0 : heroExit;
     const heroFade = 1 - heroExit;
-    const footerFade = Math.max(0, Math.min(1, (scrollTop + h - footerTop) / (h * 0.85)));
+    const footerEntry = (scrollTop + h - footerTop) / h;
+    const footerFade = easeRange(0.08, 0.88, footerEntry);
 
     // 1. Solid theme paper base
     ctx.fillStyle = isLight ? "#fbfaf4" : "#0f1111";
@@ -768,58 +948,27 @@
       });
     }
 
-    // 4. A soft field of light expands around the pinned headline.
+    // 4. The pointer opens into a warp field before the contact section.
     const trackTop = narrativeTrack.offsetTop;
-    const trackEnd = trackTop + narrativeTrack.offsetHeight;
-    if (scrollTop + h > trackTop && scrollTop < trackEnd && footerFade < 0.95) {
-      const p = reducedMotion ? 0.5 : narrativeProgress;
-      const wipeAlpha = Math.sin(p * Math.PI) * (1 - footerFade);
-      if (wipeAlpha > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = wipeAlpha;
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        const radius = Math.hypot(w, h) * 0.58;
-        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-        glow.addColorStop(0, isLight ? "#e8eaff" : "#121b39");
-        glow.addColorStop(0.48, isLight ? "#dce4f1" : "#172550");
-        glow.addColorStop(1, isLight ? "rgba(239,242,255,0)" : "rgba(15,17,17,0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, w, h);
-
-        const palette = isLight ? ["74,96,181", "96,97,171"] : ["120,157,255", "115,130,228", "141,198,243"];
-        const rays = reducedMotion ? 22 : 48;
-        for (let i = 0; i < rays; i++) {
-          const angle = (i + (i % 5) * 0.13) / rays * Math.PI * 2 + p * 0.17;
-          const dx = Math.cos(angle) * w;
-          const dy = Math.sin(angle) * h;
-          const start = 0.28 + ((i * 13) % 19) * 0.013 + p * 0.09;
-          const end = start + 0.09 + (i % 7) * 0.028;
-          const fromX = cx + dx * start;
-          const fromY = cy + dy * start;
-          const toX = cx + dx * end;
-          const toY = cy + dy * end;
-          const rgb = palette[i % palette.length];
-          const streak = ctx.createLinearGradient(fromX, fromY, toX, toY);
-          streak.addColorStop(0, `rgba(${rgb},0)`);
-          streak.addColorStop(0.68, `rgba(${rgb},${0.16 + (i % 5) * 0.075})`);
-          streak.addColorStop(1, `rgba(${rgb},0)`);
-          ctx.strokeStyle = streak;
-          ctx.lineWidth = i % 8 === 0 ? 1.7 : 0.85;
-          ctx.beginPath();
-          ctx.moveTo(fromX, fromY);
-          ctx.lineTo(toX, toY);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
+    if (!reducedMotion && scrollTop >= trackTop && scrollTop < trackTop + narrativeTrack.offsetHeight) {
+      drawNarrative(w, h, narrativeProgress, isLight, t);
     }
 
     // 5. Footer Caustic + 3D "craft"
     if (footerFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, footerFade, nx * 20, ny * 20);
       const footerWordSize = Math.min(w * 0.25, h * 0.34);
-      if (!window.portfolioThreeReady?.taste) drawInflatedWord("taste", w * 0.5, h * 0.5, footerWordSize, isLight, footerFade * 0.8, nx * 18, ny * 16);
+      const footerCenter = h * 0.5 + Math.max(0, footerTop - scrollTop) * 0.65;
+      if (!window.portfolioThreeReady?.taste) drawInflatedWord("taste", w * 0.5, footerCenter, footerWordSize, isLight, footerFade * 0.9, nx * 18, ny * 16);
+      if (!reducedMotion) {
+        const orbit = Math.min(w, h);
+        [stickers[1], stickers[3], stickers[5], stickers[6]].forEach((sticker, index) => {
+          const angle = t * (0.22 + index * 0.04) + index * Math.PI * 0.5;
+          const x = w * 0.5 + Math.cos(angle) * Math.min(w * 0.38, orbit * 0.43);
+          const y = footerCenter + Math.sin(angle) * Math.min(h * 0.34, orbit * 0.6);
+          drawSticker(sticker, x, y, footerFade * 0.8, t);
+        });
+      }
     }
 
     window.requestAnimationFrame(renderFrame);

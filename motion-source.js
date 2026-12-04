@@ -95,7 +95,8 @@ function resize() {
     const width = name === 'cursor'
       ? Math.min(w * 0.12, 120)
       : Math.min(w * (w < 1024 ? 0.82 : name === 'hello' ? 0.55 : 0.62), 860);
-    model.group.scale.setScalar(width / model.size.x);
+    const height = name === 'taste' ? h * 0.67 : Infinity;
+    model.group.scale.setScalar(Math.min(width / model.size.x, height / model.size.y));
   }
 }
 window.addEventListener('resize', resize);
@@ -111,7 +112,9 @@ function frame() {
   const scroll = viewport.scrollTop;
   const exit = THREE.MathUtils.clamp(scroll / (h * 0.84), 0, 1);
   const heroFade = 1 - THREE.MathUtils.smoothstep(exit, 0.24, 1);
-  const footerFade = Math.max(0, Math.min(1, (scroll + h - footer.offsetTop) / (h * 0.85)));
+  const footerEntry = (scroll + h - footer.offsetTop) / h;
+  const footerFade = THREE.MathUtils.smoothstep(footerEntry, 0.38, 0.96);
+  const footerTravel = reduceMotion.matches ? 0 : 1 - footerFade;
   for (const [name, model] of Object.entries(models)) {
     const isHero = name !== 'taste';
     const opacity = isHero ? heroFade : footerFade * 0.9;
@@ -122,9 +125,10 @@ function frame() {
     const driftX = reduceMotion.matches ? 0 : pointer.x * 14;
     const driftY = reduceMotion.matches ? 0 : pointer.y * 10;
     model.group.position.x = (cursor ? 0.34 : 0) * innerWidth + driftX;
-    model.group.position.y = (cursor ? -0.18 : isHero ? 0.01 : 0) * h + travel * h * 0.48 - driftY;
-    model.group.rotation.x = driftY * -0.004 + travel * 0.28;
-    model.group.rotation.y = driftX * 0.004 - travel * 0.72;
+    const footerOffset = isHero || reduceMotion.matches ? 0 : Math.max(0, footer.offsetTop - scroll) * 0.65;
+    model.group.position.y = (cursor ? -0.18 : isHero ? 0.01 : 0) * h + travel * h * 0.48 - driftY - footerOffset;
+    model.group.rotation.x = driftY * -0.004 + (isHero ? travel * 0.28 : footerTravel * 0.95);
+    model.group.rotation.y = driftX * 0.004 - (isHero ? travel * 0.72 : footerTravel * 0.42);
     model.group.rotation.z = (cursor ? Math.PI / 4 : -0.035) - travel * 0.15;
   }
   renderer.render(scene, camera);
