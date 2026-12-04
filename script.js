@@ -426,6 +426,49 @@
     let progress = 0;
     let frame = 0;
     let previousTime = 0;
+    let liveHero;
+    let heroReady = false;
+    let unloadHero;
+
+    function sizeHero() {
+      if (liveHero) liveHero.style.setProperty("--hero-scale", media.clientWidth / 1280);
+    }
+
+    function showLiveHero(active) {
+      if (!card.dataset.liveHero || reducedMotion) return;
+      clearTimeout(unloadHero);
+      if (active && !liveHero) {
+        const iframe = document.createElement("iframe");
+        iframe.className = "card-live-hero";
+        iframe.title = `${thumbnail.alt.replace(/ logo$/, "")} live homepage preview`;
+        iframe.tabIndex = -1;
+        iframe.inert = true;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.setAttribute("sandbox", "allow-scripts");
+        iframe.setAttribute("scrolling", "no");
+        iframe.referrerPolicy = "no-referrer";
+        iframe.addEventListener("load", () => {
+          window.setTimeout(() => {
+            if (liveHero !== iframe) return;
+            heroReady = true;
+            iframe.classList.toggle("is-visible", hovered || focused);
+          }, Number(card.dataset.heroIntro) || 0);
+        }, { once: true });
+        liveHero = iframe;
+        iframe.src = card.dataset.liveHero;
+        media.append(iframe);
+        sizeHero();
+      }
+      if (!liveHero) return;
+      liveHero.classList.toggle("is-visible", active && heroReady);
+      if (!active) {
+        unloadHero = window.setTimeout(() => {
+          liveHero.remove();
+          liveHero = undefined;
+          heroReady = false;
+        }, 15000);
+      }
+    }
 
     function paint(now) {
       frame = 0;
@@ -477,21 +520,29 @@
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
+    function updatePreview() {
+      queuePreview();
+      showLiveHero(hovered || focused);
+    }
+
     canvas.hidden = true;
     alternate.addEventListener("load", () => { if (hovered || focused) queuePreview(); });
     card.addEventListener("pointerenter", event => {
       if (event.pointerType === "touch") return;
       hovered = true;
-      queuePreview();
+      updatePreview();
     });
-    card.addEventListener("pointerleave", () => { hovered = false; queuePreview(); });
-    card.addEventListener("focusin", () => { focused = card.matches(":focus-visible") || !!card.querySelector(":focus-visible"); queuePreview(); });
+    card.addEventListener("pointerleave", () => { hovered = false; updatePreview(); });
+    card.addEventListener("focusin", () => { focused = card.matches(":focus-visible") || !!card.querySelector(":focus-visible"); updatePreview(); });
     card.addEventListener("focusout", event => {
       if (card.contains(event.relatedTarget)) return;
       focused = false;
-      queuePreview();
+      updatePreview();
     });
-    window.addEventListener("resize", () => { if (hovered || focused) queuePreview(); });
+    window.addEventListener("resize", () => {
+      sizeHero();
+      if (hovered || focused) queuePreview();
+    });
   }
 
   document.querySelectorAll(".work-card").forEach(card => {

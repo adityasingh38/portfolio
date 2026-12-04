@@ -562,6 +562,24 @@ img {
   pointer-events: none;
 }
 
+.card-live-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  border: 0;
+  pointer-events: none;
+  transform: scale(var(--hero-scale, 1));
+  transform-origin: top left;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.card-live-hero.is-visible {
+  opacity: 1;
+}
+
 .work-card:focus-visible {
   outline: 2px solid var(--selection);
   outline-offset: 6px;
@@ -589,7 +607,7 @@ img {
 }
 
 .project-cover--tally { background: #16110f; }
-.project-cover--surge { background: #fff; }
+.project-cover--surge { background: #101925; }
 .project-cover--klik { background: #0e1916; }
 
 .card-badge {
