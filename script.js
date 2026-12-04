@@ -235,7 +235,9 @@
   // -----------------------------
   let soundOn = false;
   let audioCtx = null;
-  let droneGain = null;
+  const bgm = new Audio('./audio/bgm.mp3');
+  bgm.loop = true;
+  bgm.volume = 0.3;
   let soundAnimTimer = null;
   const soundFrames = ["[|]", "[/]", "[-]", "[\\]"];
   let soundFrameIdx = 0;
@@ -273,27 +275,7 @@
     soundToggle.setAttribute("aria-pressed", String(soundOn));
     if (soundOn) {
       ensureAudio();
-      if (audioCtx && !droneGain) {
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        droneGain = audioCtx.createGain();
-        osc1.type = "sine";
-        osc2.type = "sine";
-        osc1.frequency.value = 110;
-        osc2.frequency.value = 164.81;
-        filter.type = "lowpass";
-        filter.frequency.value = 320;
-        droneGain.gain.value = 0.014;
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(droneGain);
-        droneGain.connect(audioCtx.destination);
-        osc1.start();
-        osc2.start();
-      } else if (droneGain && audioCtx) {
-        droneGain.gain.setTargetAtTime(0.014, audioCtx.currentTime, 0.2);
-      }
+      bgm.play().catch(() => {});
       playClick(960);
       soundAnimTimer = window.setInterval(() => {
         soundFrameIdx = (soundFrameIdx + 1) % soundFrames.length;
@@ -302,9 +284,7 @@
         drawerSound.textContent = text;
       }, 220);
     } else {
-      if (droneGain && audioCtx) {
-        droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
-      }
+      bgm.pause();
       if (soundAnimTimer) {
         window.clearInterval(soundAnimTimer);
         soundAnimTimer = null;
@@ -372,7 +352,11 @@
     if (!el) return;
     playClick(820);
     closeMobileDrawer();
-    el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    if (window.portfolioLenis && !reducedMotion) {
+      window.portfolioLenis.scrollTo(el, { lerp: 0.1 });
+    } else {
+      el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
   }
 
   document.querySelectorAll("[data-scroll-to]").forEach(btn => {
@@ -561,6 +545,15 @@
   // -----------------------------
   // 8. FULL-SCREEN INTERACTIVE CANVAS (CAUSTICS, 3D BALLOON TYPE, STICKERS, WARP WIPE)
   // -----------------------------
+  const stickerFiles = {
+    smiley: 's_06.png', star: 's_10.png', cursor: 's_08.png',
+    heart: 's_05.png', stamp: 's_07.png', pill: 's_01.png', code: 's_09.png'
+  };
+  const stickerArt = Object.fromEntries(Object.entries(stickerFiles).map(([kind, file]) => {
+    const img = new Image();
+    img.src = `./images/stickers/${file}`;
+    return [kind, img];
+  }));
   const stickers = [
     { kind: "smiley", x: 0.78, y: 0.28, size: 32, vx: 0.00014, vy: 0.0001, rot: -0.14, depth: 1.1, minX: 0.54, maxX: 0.90, minY: 0.14, maxY: 0.56 },
     { kind: "star", x: 0.60, y: 0.17, size: 28, vx: -0.00012, vy: 0.00012, rot: 0.18, depth: 0.9, minX: 0.36, maxX: 0.86, minY: 0.12, maxY: 0.52 },
@@ -578,6 +571,12 @@
     ctx.translate(cx, cy);
     ctx.rotate(s.rot + Math.sin(t * 0.8 + s.depth * 2) * 0.14);
     const r = s.size;
+    const image = stickerArt[s.kind];
+    if (image && image.complete && image.naturalWidth) {
+      ctx.drawImage(image, -r, -r, r * 2, r * 2);
+      ctx.restore();
+      return;
+    }
 
     if (s.kind === "smiley") {
       ctx.fillStyle = "#ffd93d";
@@ -755,9 +754,10 @@
     if (heroFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, heroFade, nx * 24, ny * 24);
       const wordSize = Math.min(w * 0.34, h * 0.44);
-      drawInflatedWord("hello", w * (w < 640 ? 0.5 : 0.52), h * 0.49, wordSize, isLight, heroFade * 0.95, nx * (w < 640 ? 5 : 22), ny * 18);
+      if (!window.portfolioThreeReady?.hello) drawInflatedWord("hello", w * (w < 640 ? 0.5 : 0.52), h * 0.49, wordSize, isLight, heroFade * 0.95, nx * (w < 640 ? 5 : 22), ny * 18);
 
       stickers.forEach(s => {
+        if (s.kind === "cursor" && window.portfolioThreeReady?.cursor) return;
         if (!reducedMotion) {
           s.x += s.vx;
           s.y += s.vy;
@@ -803,15 +803,15 @@
         ctx.fill();
 
         // Radial warp-speed streaks
-        const rays = 34;
+        const rays = 120;
         for (let i = 0; i < rays; i++) {
-          const ang = (i / rays) * Math.PI * 2 + p * 0.45;
-          const innerR = 90 + ((i * 37) % 140);
-          const outerR = innerR + 120 + p * 360;
-          ctx.strokeStyle = i % 3 === 0
-            ? (isLight ? "rgba(37,99,235,0.45)" : "rgba(56,189,248,0.55)")
-            : (isLight ? "rgba(99,102,241,0.35)" : "rgba(99,102,241,0.45)");
-          ctx.lineWidth = i % 4 === 0 ? 2 : 1;
+          const ang = (i / rays) * Math.PI * 2 + p * 0.65;
+          const innerR = 45 + ((i * 47) % 230) + p * 180;
+          const outerR = innerR + 80 + p * 440 + (i % 7) * 28;
+          ctx.strokeStyle = isLight
+            ? ['rgba(37,99,235,0.52)', 'rgba(99,102,241,0.48)', 'rgba(16,185,129,0.4)'][i % 3]
+            : ['rgba(56,189,248,0.82)', 'rgba(99,102,241,0.78)', 'rgba(236,72,153,0.62)', 'rgba(255,255,255,0.45)'][i % 4];
+          ctx.lineWidth = i % 5 === 0 ? 2.2 : 0.8;
           ctx.beginPath();
           ctx.moveTo(w * 0.5 + Math.cos(ang) * innerR, h * 0.5 + Math.sin(ang) * innerR);
           ctx.lineTo(w * 0.5 + Math.cos(ang) * outerR, h * 0.5 + Math.sin(ang) * outerR);
@@ -825,7 +825,7 @@
     if (footerFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, footerFade, nx * 20, ny * 20);
       const footerWordSize = Math.min(w * 0.25, h * 0.34);
-      drawInflatedWord("taste", w * 0.5, h * 0.5, footerWordSize, isLight, footerFade * 0.8, nx * 18, ny * 16);
+      if (!window.portfolioThreeReady?.taste) drawInflatedWord("taste", w * 0.5, h * 0.5, footerWordSize, isLight, footerFade * 0.8, nx * 18, ny * 16);
     }
 
     window.requestAnimationFrame(renderFrame);
