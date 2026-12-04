@@ -672,7 +672,7 @@
     ctx.globalAlpha = alpha;
     ctx.translate(cx + parX, cy + parY);
     ctx.rotate(-0.04 + parX * 0.0002);
-    const width = Math.min(window.innerWidth * (window.innerWidth < 640 ? 0.86 : 0.58), 860);
+    const width = Math.min(window.innerWidth * (window.innerWidth < 1024 ? 0.82 : 0.55), 860);
     const height = width * art.naturalHeight / art.naturalWidth;
     ctx.drawImage(art, -width / 2, -height / 2, width, height);
     ctx.restore();
@@ -730,7 +730,9 @@
 
     const scrollTop = scrollViewport.scrollTop;
     const footerTop = contactFooter.offsetTop;
-    const heroFade = Math.max(0, 1 - scrollTop / (h * 0.85));
+    const heroExit = Math.min(1, scrollTop / (h * 0.84));
+    const travel = reducedMotion ? 0 : heroExit;
+    const heroFade = 1 - heroExit;
     const footerFade = Math.max(0, Math.min(1, (scrollTop + h - footerTop) / (h * 0.85)));
 
     // 1. Solid theme paper base
@@ -754,7 +756,7 @@
     if (heroFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, heroFade, nx * 24, ny * 24);
       const wordSize = Math.min(w * 0.34, h * 0.44);
-      if (!window.portfolioThreeReady?.hello) drawInflatedWord("hello", w * (w < 640 ? 0.5 : 0.52), h * 0.49, wordSize, isLight, heroFade * 0.95, nx * (w < 640 ? 5 : 22), ny * 18);
+      if (!window.portfolioThreeReady?.hello) drawInflatedWord("hello", w * 0.5, h * (0.49 - travel * 0.48), wordSize, isLight, heroFade * 0.95, reducedMotion ? 0 : nx * 12, reducedMotion ? 0 : ny * 18);
 
       stickers.forEach(s => {
         if (s.kind === "cursor" && window.portfolioThreeReady?.cursor) return;

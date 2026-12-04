@@ -475,7 +475,7 @@ img {
   display: block;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .hero {
     display: block;
     min-height: 100dvh;
@@ -487,7 +487,7 @@ img {
     left: 16px;
     right: 16px;
     padding-inline: 8px;
-    font-size: clamp(2rem, 8.2vw, 3rem);
+    font-size: clamp(1.8rem, 7.4vw, 4rem);
   }
 
   .hero-meta {
@@ -498,7 +498,7 @@ img {
   }
 
   .hero-bio {
-    max-width: 35ch;
+    max-width: 56ch;
   }
 }
 
