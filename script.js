@@ -422,7 +422,7 @@
     const trackTop = narrativeTrack.offsetTop;
     const trackRange = Math.max(1, narrativeTrack.offsetHeight - window.innerHeight);
     narrativeProgress = Math.max(0, Math.min(1, (top - trackTop) / trackRange));
-    const titleOpacity = easeRange(0.24, 0.43, narrativeProgress) * (1 - easeRange(0.82, 1, narrativeProgress));
+    const titleOpacity = easeRange(0.23, 0.37, narrativeProgress) * (1 - easeRange(0.82, 1, narrativeProgress));
     narrativeTrack.style.setProperty("--narrative-title", titleOpacity);
     narrativeTrack.style.setProperty("--narrative-lift", `${24 - narrativeProgress * 34}px`);
     narrativeTrack.classList.toggle("is-lit", !reducedMotion && narrativeProgress >= 0.24);
@@ -655,18 +655,65 @@
     { kind: "code", x: 0.56, y: 0.48, size: 28, vx: 0.00013, vy: -0.00009, rot: -0.1, depth: 0.95, minX: 0.38, maxX: 0.78, minY: 0.20, maxY: 0.54 }
   ];
 
-  const transitionPointer = new Path2D("M -43 -41 Q -47 -48 -38 -46 L 42 -15 Q 49 -11 43 -5 L 12 4 L 1 40 Q -2 48 -8 42 Z");
-  const transitionFacet = new Path2D("M -38 -43 L 42 -13 L 12 1 L -6 -8 Z");
+  const pointerShell = new Path2D("M -38 -43 C -42 -45 -47 -41 -45 -36 L -18 43 C -16 49 -9 50 -6 43 L 5 14 Q 6 11 9 10 L 39 3 C 46 1 47 -6 40 -9 Z");
+  const pointerFace = new Path2D("M -37 -39 Q -42 -41 -41 -36 L -14 41 Q -12 46 -10 41 L 1 12 Q 2 8 7 6 L 37 -1 Q 42 -3 38 -5 Z");
+  const pointerGlint = new Path2D("M -38 -38 Q -24 -33 35 -7 Q 39 -5 38 -3");
   const dotTile = document.createElement("canvas");
-  dotTile.width = dotTile.height = 12;
+  dotTile.width = dotTile.height = 11;
   const dotContext = dotTile.getContext("2d");
-  dotContext.fillStyle = "rgba(83,157,235,0.28)";
+  dotContext.fillStyle = "rgba(96,137,219,0.38)";
   dotContext.fillRect(5, 5, 1, 1);
   const transitionDots = ctx.createPattern(dotTile, "repeat");
   const streakSeeds = Array.from({ length: 90 }, (_, index) => {
     const seed = Math.sin(index * 67.743 + 4.19) * 18739.329;
     return seed - Math.floor(seed);
   });
+
+  const dotClusters = [
+    { x: 0.20, y: 0.72, color: "112,155,217", rate: 0.72 },
+    { x: 0.66, y: 0.24, color: "105,182,213", rate: 0.58 },
+    { x: 0.82, y: 0.77, color: "154,121,207", rate: 0.92 }
+  ];
+
+  function drawPointer(expansion, scale, time) {
+    ctx.rotate(-0.10 + expansion * 0.24 + Math.sin(time * 1.5) * 0.035 * (1 - expansion));
+    ctx.scale(scale, scale);
+    ctx.save();
+    ctx.translate(2.6, 3.8);
+    ctx.fillStyle = "#04304a";
+    ctx.shadowColor = "rgba(0, 128, 255, 0.42)";
+    ctx.shadowBlur = 16 * Math.min(scale, 3);
+    ctx.fill(pointerShell);
+    ctx.restore();
+
+    const bevel = ctx.createLinearGradient(-28, -40, 23, 33);
+    bevel.addColorStop(0, "#e3f9ff");
+    bevel.addColorStop(0.28, "#70cafd");
+    bevel.addColorStop(0.58, "#1681d8");
+    bevel.addColorStop(1, "#153f86");
+    ctx.fillStyle = bevel;
+    ctx.fill(pointerShell);
+
+    const face = ctx.createLinearGradient(-33, -35, 27, 37);
+    face.addColorStop(0, "#147fdf");
+    face.addColorStop(0.28, "#249cef");
+    face.addColorStop(0.65, "#1265ca");
+    face.addColorStop(1, "#273eaf");
+    ctx.fillStyle = face;
+    ctx.fill(pointerFace);
+    ctx.save();
+    ctx.clip(pointerFace);
+    const sheen = ctx.createRadialGradient(-28 + expansion * 30, -41, 1, -28, -41, 69);
+    sheen.addColorStop(0, "rgba(218,250,255,0.72)");
+    sheen.addColorStop(0.36, "rgba(104,215,255,0.18)");
+    sheen.addColorStop(1, "rgba(104,215,255,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-48, -49, 98, 100);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(239,251,255,0.72)";
+    ctx.lineWidth = 0.65;
+    ctx.stroke(pointerGlint);
+  }
 
   function drawNarrative(w, h, progress, isLight, time) {
     const cx = w * 0.5;
@@ -676,8 +723,27 @@
     const warp = easeRange(0.38, 0.67, progress) * active;
     ctx.save();
     ctx.globalAlpha = active * (1 - warp);
+    const background = ctx.createRadialGradient(cx, cy * 0.7, 12, cx, cy, radius * 0.55);
+    background.addColorStop(0, "#111722");
+    background.addColorStop(0.58, "#0e121a");
+    background.addColorStop(1, "#0b0e13");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = transitionDots;
     ctx.fillRect(0, 0, w, h);
+    for (const { x, y, color, rate } of dotClusters) {
+      const clusterX = Math.round((x * w + Math.sin(time * rate) * 18) / 11) * 11 + 5;
+      const clusterY = Math.round((y * h + Math.cos(time * rate) * 15) / 11) * 11 + 5;
+      for (let row = -4; row <= 4; row++) {
+        for (let column = -4; column <= 4; column++) {
+          const amount = 1 - Math.hypot(column, row) / 5;
+          if (amount <= 0) continue;
+          const pulse = 0.55 + Math.sin(time * 2 + row * 4 + column * 5) * 0.35;
+          ctx.fillStyle = `rgba(${color},${amount * pulse})`;
+          ctx.fillRect(clusterX + column * 11, clusterY + row * 11, 1.4, 1.4);
+        }
+      }
+    }
     ctx.globalAlpha = warp * 0.94;
     ctx.fillStyle = isLight ? "#12192f" : "#040713";
     ctx.fillRect(0, 0, w, h);
@@ -689,19 +755,7 @@
       ctx.save();
       ctx.globalAlpha = arrow;
       ctx.translate(cx, cy - h * 0.18 * (1 - expansion));
-      ctx.rotate(-0.20 + expansion * 0.39);
-      ctx.scale(scale, scale);
-      const fill = ctx.createLinearGradient(-45, -45, 36, 30);
-      fill.addColorStop(0, "#75e6f0");
-      fill.addColorStop(0.48, "#1782cf");
-      fill.addColorStop(1, "#2543a4");
-      ctx.fillStyle = fill;
-      ctx.fill(transitionPointer);
-      ctx.fillStyle = "rgba(220,250,255,0.21)";
-      ctx.fill(transitionFacet);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "rgba(160,233,255,0.65)";
-      ctx.stroke(transitionPointer);
+      drawPointer(expansion, scale, time);
       ctx.restore();
     }
 
