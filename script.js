@@ -1,126 +1,846 @@
-const projects = [
-  {
-    key: "tally",
-    number: "01 / 03",
-    type: "Mobile app",
-    floor: "Top floor / Tally",
-    title: "Tally",
-    description: "An expense tracker that turns supported bank and UPI alerts into categorized spending insights, budgets, and a clearer picture of where money goes.",
-    live: "https://adityasingh38.github.io/tally/index.html",
-    liveLabel: "Visit Tally",
-    source: "https://github.com/adityasingh38/tally"
-  },
-  {
-    key: "surge",
-    number: "02 / 03",
-    type: "Live events",
-    floor: "Middle floor / Surge",
-    title: "Surge",
-    description: "Offline-first QR payments for crowded events. A transaction can be captured without signal and settled when connectivity returns.",
-    live: "https://trysurge.in/",
-    liveLabel: "Visit Surge",
-    source: null
-  },
-  {
-    key: "klik",
-    number: "03 / 03",
-    type: "Desktop tool",
-    floor: "Ground floor / Klik",
-    title: "Klik",
-    description: "A desktop app for discovering and installing MCP servers, skills, and plugins in a simpler, more approachable workflow.",
-    live: "https://github.com/adityasingh38/klik",
-    liveLabel: "View Klik",
-    source: null
-  }
-];
+(() => {
+  "use strict";
 
-const experience = document.querySelector(".experience");
-const shell = document.querySelector(".experience-shell");
-const scene = document.querySelector(".scene");
-const projectPanel = document.querySelector(".project-panel");
-const floorNumber = document.querySelector("#floor-tag-number");
-const floorLabel = document.querySelector("#floor-tag-label");
-const projectButtons = [...document.querySelectorAll("[data-project]")];
-const panel = {
-  index: document.querySelector("#panel-index"),
-  type: document.querySelector("#panel-type"),
-  title: document.querySelector("#panel-title"),
-  description: document.querySelector("#panel-description"),
-  live: document.querySelector("#panel-live"),
-  source: document.querySelector("#panel-source")
-};
-let activeIndex = -2;
-let scrollTicking = false;
+  const PROJECT_DATA = {
+    "tally-web": {
+      badge: "CODING PROJECT",
+      title: "Tally — Web & Receipts",
+      year: "2026",
+      stack: "React Native · On-device Parsing · Spending Insights",
+      image: "./images/tally-website.jpg",
+      alt: "Tally website showing receipt breakdown cards",
+      desc: "A personal finance experience that turns supported bank and UPI transaction alerts into automatic entries, category budgets, and candid monthly spending verdicts—zero manual logging required.",
+      links: [
+        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
+        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
+      ]
+    },
+    "surge": {
+      badge: "CODING PROJECT",
+      title: "Surge",
+      year: "2025",
+      stack: "React Native · Node.js · Offline QR Payments",
+      image: "./images/surge-site.jpg",
+      alt: "Surge website showing offline payment messaging",
+      desc: "Offline-first QR payments built for crowded live events and dead zones. Transactions are captured and cryptographically queued without cellular signal, then settled automatically when connectivity returns.",
+      links: [
+        { label: "LIVE SITE ↗", href: "https://trysurge.in/", primary: true }
+      ]
+    },
+    "klik": {
+      badge: "CODING PROJECT",
+      title: "Klik",
+      year: "2025–2026",
+      stack: "Electron · React · MCP Catalog & Plugin Manager",
+      image: "./images/klik-app.png",
+      alt: "Klik desktop app browsing MCP servers",
+      desc: "A desktop catalog and installer for discovering, configuring, and managing Model Context Protocol (MCP) servers, skills, and plugins across developer AI tools in one place.",
+      links: [
+        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/klik", primary: true }
+      ]
+    },
+    "tally-mobile": {
+      badge: "MOBILE APP",
+      title: "Tally Damage Feed",
+      year: "2026",
+      stack: "React Native · Automated Alert Capture",
+      image: "./images/tally-dashboard.png",
+      alt: "Tally mobile dashboard showing spending categories",
+      desc: "Mobile feed and verdict engine summarizing weekly spend velocity, top merchant leaks, and category breakdowns straight from real-time payment alerts.",
+      links: [
+        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
+        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
+      ]
+    },
+    "tally-home": {
+      badge: "MOBILE APP",
+      title: "Tally On-Device",
+      year: "2026",
+      stack: "React Native · Local-first Budgeting",
+      image: "./images/tally-app-home.png",
+      alt: "Tally on-device budget overview screen",
+      desc: "On-device budget pacing with daily survival limits, incoming credit tracking, and instant category reads designed to feel sharp and unambiguous.",
+      links: [
+        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
+        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
+      ]
+    },
+    "surge-brand": {
+      badge: "IDENTITY & SYSTEM",
+      title: "Surge Identity",
+      year: "2025",
+      stack: "Brand System · Visual Direction",
+      image: "./images/surge-logo.png",
+      alt: "Surge typographic brand mark",
+      desc: "Stacked bold wordmark and high-contrast visual system crafted for instant legibility across venue signage, merchant stands, and mobile screens.",
+      links: [
+        { label: "LIVE SITE ↗", href: "https://trysurge.in/", primary: true }
+      ]
+    }
+  };
 
-function showProject(index) {
-  const nextIndex = ((index + 1 + projects.length + 1) % (projects.length + 1)) - 1;
-  if (nextIndex === activeIndex) return;
-  activeIndex = nextIndex;
-  const isOverview = activeIndex === -1;
-  shell.classList.toggle("is-focused", !isOverview);
-  projectPanel.hidden = isOverview;
-  scene.dataset.active = isOverview ? "overview" : projects[activeIndex].key;
-  if (isOverview) {
-    projectButtons.forEach(button => {
-      button.classList.remove("is-active");
-      button.setAttribute("aria-pressed", "false");
+  const root = document.documentElement;
+  const scrollViewport = document.getElementById("main-scroll");
+  const archGrid = document.getElementById("arch-grid");
+  const bgCanvas = document.getElementById("bg-canvas");
+  const ctx = bgCanvas.getContext("2d");
+  const wordArt = {
+    hello: new Image(),
+    taste: new Image()
+  };
+  wordArt.hello.src = "./images/hello-balloon.png";
+  wordArt.taste.src = "./images/taste-balloon.png";
+
+  const hud = document.querySelector(".hud");
+  const hudClock = document.getElementById("hud-clock");
+  const clockTime = document.getElementById("clock-time");
+  const hudCoords = document.getElementById("hud-coords");
+  const scrollRail = document.getElementById("scroll-rail");
+  const scrollRailFill = document.getElementById("scroll-rail-fill");
+  const mobileTopBtn = document.getElementById("mobile-top-btn");
+  const mobileTopRing = document.getElementById("mobile-top-ring");
+
+  const themeToggle = document.getElementById("theme-toggle");
+  const drawerTheme = document.getElementById("drawer-theme");
+  const soundToggle = document.getElementById("sound-toggle");
+  const drawerSound = document.getElementById("drawer-sound");
+
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+
+  const aboutSection = document.getElementById("about");
+  const signatureSvg = document.getElementById("signature-svg");
+  const narrativeTrack = document.getElementById("narrative-track");
+  const narrativeMid = document.getElementById("narrative-mid");
+  const narrativeEnd = document.getElementById("narrative-end");
+  const contactFooter = document.getElementById("contact");
+
+  const projectModal = document.getElementById("project-modal");
+  const modalBackdrop = document.getElementById("modal-backdrop");
+  const modalClose = document.getElementById("modal-close");
+  const modalBadge = document.getElementById("modal-badge");
+  const modalImg = document.getElementById("modal-img");
+  const modalTitle = document.getElementById("modal-title");
+  const modalYear = document.getElementById("modal-year");
+  const modalStack = document.getElementById("modal-stack");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalActions = document.getElementById("modal-actions");
+
+  const passcodeOverlay = document.getElementById("passcode-overlay");
+  const openPasscodeBtn = document.getElementById("open-passcode");
+  const passcodeCloseBtn = document.getElementById("passcode-close");
+  const passcodeDots = document.getElementById("passcode-dots");
+  const passcodeInput = document.getElementById("passcode-input");
+  const passcodeUnlocked = document.getElementById("passcode-unlocked");
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // -----------------------------
+  // 1. ARCHITECTURAL 3x3 GRID SVG
+  // -----------------------------
+  function drawArchGrid() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const pad = w >= 1024 ? 56.5 : 16.5;
+    const inner = Math.max(100, w - pad * 2);
+    const xs = w >= 640
+      ? [pad, pad + inner / 3, pad + (inner * 2) / 3, w - pad]
+      : [pad, w - pad];
+    const ys = [Math.round(h * 0.333), Math.round(h * 0.68)];
+    const gap = 12;
+
+    archGrid.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const parts = [];
+
+    // Vertical segmented hairlines
+    xs.forEach(x => {
+      const rx = Math.round(x) + 0.5;
+      let yStart = 0;
+      ys.forEach(y => {
+        if (y - gap > yStart) {
+          parts.push(`<line x1="${rx}" y1="${yStart}" x2="${rx}" y2="${y - gap}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`);
+        }
+        yStart = y + gap;
+      });
+      if (h > yStart) {
+        parts.push(`<line x1="${rx}" y1="${yStart}" x2="${rx}" y2="${h}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`);
+      }
     });
-    return;
+
+    // Horizontal segmented hairlines
+    ys.forEach(y => {
+      const ry = Math.round(y) + 0.5;
+      let xStart = 0;
+      xs.forEach(x => {
+        const rx = Math.round(x) + 0.5;
+        if (rx - gap > xStart) {
+          parts.push(`<line x1="${xStart}" y1="${ry}" x2="${rx - gap}" y2="${ry}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`);
+        }
+        xStart = rx + gap;
+      });
+      if (w > xStart) {
+        parts.push(`<line x1="${xStart}" y1="${ry}" x2="${w}" y2="${ry}" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`);
+      }
+    });
+
+    // + Crosshairs at intersections
+    xs.forEach(x => {
+      const rx = Math.round(x) + 0.5;
+      ys.forEach(y => {
+        const ry = Math.round(y) + 0.5;
+        parts.push(`<line x1="${rx - 6}" y1="${ry}" x2="${rx + 6}" y2="${ry}" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>`);
+        parts.push(`<line x1="${rx}" y1="${ry - 6}" x2="${rx}" y2="${ry + 6}" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>`);
+      });
+    });
+
+    archGrid.innerHTML = parts.join("");
   }
-  const project = projects[activeIndex];
-  projectPanel.dataset.project = project.key;
-  floorNumber.textContent = String(activeIndex + 1).padStart(2, "0");
-  floorLabel.textContent = project.floor;
-  panel.index.textContent = project.number;
-  panel.type.textContent = project.type;
-  panel.title.textContent = project.title;
-  panel.description.textContent = project.description;
-  panel.live.href = project.live;
-  panel.live.textContent = project.liveLabel;
-  panel.source.hidden = !project.source;
-  if (project.source) panel.source.href = project.source;
-  projectButtons.forEach(button => {
-    const selected = button.dataset.project === project.key;
-    button.classList.toggle("is-active", selected);
-    button.setAttribute("aria-pressed", String(selected));
+
+  // -----------------------------
+  // 2. THEME CYCLER (A / L / D)
+  // -----------------------------
+  const themeModes = ["A", "L", "D"];
+  let themeIndex = 0;
+
+  function applyTheme(mode) {
+    const isLight = mode === "L";
+    root.classList.toggle("light", isLight);
+    root.classList.toggle("dark", !isLight);
+    root.dataset.themeMode = mode;
+    const label = `THEME[${mode}]`;
+    themeToggle.textContent = label;
+    drawerTheme.textContent = label;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#fbfaf4" : "#0f1111");
+  }
+
+  function cycleTheme() {
+    themeIndex = (themeIndex + 1) % themeModes.length;
+    applyTheme(themeModes[themeIndex]);
+    playClick(740);
+  }
+
+  [themeToggle, drawerTheme].forEach(el => {
+    el.addEventListener("click", cycleTheme);
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        cycleTheme();
+      }
+    });
   });
-}
 
-function goToProject(index) {
-  showProject(index);
-  const distance = experience.offsetHeight - window.innerHeight;
-  const target = experience.offsetTop + distance * ((activeIndex + 1.15) / (projects.length + 1));
-  window.scrollTo({ top: target, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-}
+  // -----------------------------
+  // 3. WEB AUDIO UI SOUND ENGINE
+  // -----------------------------
+  let soundOn = false;
+  let audioCtx = null;
+  let droneGain = null;
+  let soundAnimTimer = null;
+  const soundFrames = ["[|]", "[/]", "[-]", "[\\]"];
+  let soundFrameIdx = 0;
 
-projectButtons.forEach(button => button.addEventListener("click", () => {
-  goToProject(projects.findIndex(project => project.key === button.dataset.project));
-}));
-document.querySelector("#previous-project").addEventListener("click", () => goToProject(activeIndex - 1));
-document.querySelector("#next-project").addEventListener("click", () => goToProject(activeIndex + 1));
-
-function updateFromScroll() {
-  scrollTicking = false;
-  const distance = experience.offsetHeight - window.innerHeight;
-  if (distance <= 0) return;
-  const progress = Math.max(0, Math.min(1, (window.scrollY - experience.offsetTop) / distance));
-  showProject(Math.min(2, Math.floor(progress * 4) - 1));
-}
-
-window.addEventListener("scroll", () => {
-  if (!scrollTicking) {
-    scrollTicking = true;
-    window.requestAnimationFrame(updateFromScroll);
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
   }
-}, { passive: true });
-window.addEventListener("resize", updateFromScroll);
-window.addEventListener("load", updateFromScroll);
-showProject(-1);
 
-window.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) return;
-  const bounds = experience.getBoundingClientRect();
-  if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-  if (event.key === "ArrowRight") { event.preventDefault(); goToProject(activeIndex + 1); }
-  if (event.key === "ArrowLeft") { event.preventDefault(); goToProject(activeIndex - 1); }
-});
+  function playClick(freq = 880) {
+    if (!soundOn) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.6, now + 0.045);
+    gain.gain.setValueAtTime(0.035, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    soundToggle.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) {
+      ensureAudio();
+      if (audioCtx && !droneGain) {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        droneGain = audioCtx.createGain();
+        osc1.type = "sine";
+        osc2.type = "sine";
+        osc1.frequency.value = 110;
+        osc2.frequency.value = 164.81;
+        filter.type = "lowpass";
+        filter.frequency.value = 320;
+        droneGain.gain.value = 0.014;
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(droneGain);
+        droneGain.connect(audioCtx.destination);
+        osc1.start();
+        osc2.start();
+      } else if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(0.014, audioCtx.currentTime, 0.2);
+      }
+      playClick(960);
+      soundAnimTimer = window.setInterval(() => {
+        soundFrameIdx = (soundFrameIdx + 1) % soundFrames.length;
+        const text = `SOUND${soundFrames[soundFrameIdx]}`;
+        soundToggle.textContent = text;
+        drawerSound.textContent = text;
+      }, 220);
+    } else {
+      if (droneGain && audioCtx) {
+        droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.12);
+      }
+      if (soundAnimTimer) {
+        window.clearInterval(soundAnimTimer);
+        soundAnimTimer = null;
+      }
+      soundToggle.textContent = "SOUND[|]";
+      drawerSound.textContent = "SOUND[|]";
+    }
+  }
+
+  [soundToggle, drawerSound].forEach(el => {
+    el.addEventListener("click", toggleSound);
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleSound();
+      }
+    });
+  });
+
+  document.querySelectorAll(".reticle, .work-card").forEach(el => {
+    el.addEventListener("mouseenter", () => playClick(660));
+  });
+
+  // -----------------------------
+  // 4. CLOCK & LIVE COORDINATES
+  // -----------------------------
+  let inFooter = false;
+
+  function updateClock() {
+    if (inFooter) {
+      hudClock.textContent = "ADITYA © 2026";
+      return;
+    }
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    if (window.innerWidth >= 1024) {
+      hudClock.innerHTML = `IST IN <span id="clock-time">${hh}:${mm}</span>`;
+    } else {
+      hudClock.innerHTML = `<span id="clock-time">${hh}:${mm}</span>`;
+    }
+  }
+
+  updateClock();
+  window.setInterval(updateClock, 15000);
+
+  let pointerX = window.innerWidth * 0.5;
+  let pointerY = window.innerHeight * 0.5;
+  let smoothX = pointerX;
+  let smoothY = pointerY;
+
+  window.addEventListener("pointermove", e => {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    const px = String(Math.round(pointerX)).padStart(4, "0");
+    const py = String(Math.round(pointerY)).padStart(4, "0");
+    hudCoords.textContent = `${px} X ${py} Y`;
+  }, { passive: true });
+
+  // -----------------------------
+  // 5. NAVIGATION & DRAWER
+  // -----------------------------
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    playClick(820);
+    closeMobileDrawer();
+    el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  document.querySelectorAll("[data-scroll-to]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      scrollToSection(btn.dataset.scrollTo);
+    });
+  });
+
+  mobileTopBtn.addEventListener("click", () => scrollToSection("top"));
+
+  function closeMobileDrawer() {
+    mobileDrawer.hidden = true;
+    mobileDrawer.setAttribute("aria-hidden", "true");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    mobileMenuBtn.setAttribute("aria-label", "Open menu");
+  }
+
+  mobileMenuBtn.addEventListener("click", () => {
+    const open = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+    playClick(760);
+    if (open) {
+      closeMobileDrawer();
+    } else {
+      mobileDrawer.hidden = false;
+      mobileDrawer.setAttribute("aria-hidden", "false");
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+      mobileMenuBtn.setAttribute("aria-label", "Close menu");
+    }
+  });
+
+  // -----------------------------
+  // 6. SCROLL-DRIVEN TELEMETRY & SIGNATURE
+  // -----------------------------
+  const sigObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        signatureSvg.classList.add("is-drawn");
+      }
+    });
+  }, { root: scrollViewport, threshold: 0.3 });
+  sigObserver.observe(aboutSection);
+
+  let currentMorphState = 0;
+  let narrativeProgress = 0;
+
+  function updateScrollState() {
+    const top = scrollViewport.scrollTop;
+    const maxScroll = Math.max(1, scrollViewport.scrollHeight - scrollViewport.clientHeight);
+    const ratio = Math.max(0, Math.min(1, top / maxScroll));
+
+    // Right rail & mobile ring
+    const showScrollUI = top > 40;
+    hud.classList.toggle("is-scrolled", top > window.innerHeight * 0.72);
+    scrollRail.classList.toggle("is-visible", showScrollUI);
+    mobileTopBtn.classList.toggle("is-visible", showScrollUI);
+    scrollRailFill.setAttribute("y2", String(8 + ratio * 184));
+    mobileTopRing.style.strokeDashoffset = String(125.6 * (1 - ratio));
+
+    // Sticky narrative morph
+    const trackTop = narrativeTrack.offsetTop;
+    const trackRange = Math.max(1, narrativeTrack.offsetHeight - window.innerHeight);
+    narrativeProgress = Math.max(0, Math.min(1, (top - trackTop) / trackRange));
+    const nextMorph = narrativeProgress > 0.5 ? 1 : 0;
+    if (nextMorph !== currentMorphState) {
+      currentMorphState = nextMorph;
+      narrativeMid.textContent = nextMorph ? "WITH A" : "WITH";
+      narrativeEnd.textContent = nextMorph ? "HUMAN TOUCH" : "PURPOSE";
+    }
+
+    // Footer clock label morph
+    const footerVisible = top + window.innerHeight * 0.55 >= contactFooter.offsetTop;
+    if (footerVisible !== inFooter) {
+      inFooter = footerVisible;
+      updateClock();
+    }
+  }
+
+  scrollViewport.addEventListener("scroll", updateScrollState, { passive: true });
+
+  // -----------------------------
+  // 7. CASE STUDY MODAL & PASSCODE OVERLAY
+  // -----------------------------
+  function openProjectModal(id) {
+    const item = PROJECT_DATA[id];
+    if (!item) return;
+    playClick(920);
+    modalBadge.textContent = item.badge;
+    modalImg.src = item.image;
+    modalImg.alt = item.alt;
+    modalTitle.textContent = item.title;
+    modalYear.textContent = item.year;
+    modalStack.textContent = item.stack;
+    modalDesc.textContent = item.desc;
+    modalActions.innerHTML = item.links
+      .map(link => `<a class="${link.primary ? "is-primary" : ""}" href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label}</a>`)
+      .join("");
+    projectModal.hidden = false;
+    modalClose.focus();
+  }
+
+  function closeProjectModal() {
+    if (projectModal.hidden) return;
+    projectModal.hidden = true;
+    modalImg.removeAttribute("src");
+    playClick(620);
+  }
+
+  document.querySelectorAll(".work-card").forEach(card => {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.addEventListener("click", e => {
+      if (e.target.closest("a")) return;
+      openProjectModal(card.dataset.projectId);
+    });
+    card.addEventListener("keydown", e => {
+      if (e.target.closest("a")) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProjectModal(card.dataset.projectId);
+      }
+    });
+  });
+
+  modalClose.addEventListener("click", closeProjectModal);
+  modalBackdrop.addEventListener("click", closeProjectModal);
+
+  // Passcode Overlay
+  function renderPasscodeDots() {
+    const val = passcodeInput.value;
+    const slots = [...passcodeDots.querySelectorAll(".dot-slot")];
+    slots.forEach((slot, idx) => {
+      slot.classList.toggle("is-filled", idx < val.length);
+      slot.classList.toggle("is-focused", idx === val.length && val.length < 4);
+      slot.textContent = idx < val.length ? val[idx] : "";
+    });
+    if (val.length === 4) {
+      if (val === "2026") {
+        passcodeDots.classList.remove("is-error");
+        passcodeUnlocked.hidden = false;
+        playClick(1040);
+      } else {
+        passcodeDots.classList.add("is-error");
+        playClick(260);
+        window.setTimeout(() => {
+          passcodeInput.value = "";
+          passcodeDots.classList.remove("is-error");
+          renderPasscodeDots();
+        }, 550);
+      }
+    }
+  }
+
+  function openPasscode() {
+    playClick(840);
+    passcodeInput.value = "";
+    passcodeUnlocked.hidden = true;
+    passcodeOverlay.hidden = false;
+    renderPasscodeDots();
+    passcodeInput.focus();
+  }
+
+  function closePasscode() {
+    if (passcodeOverlay.hidden) return;
+    passcodeOverlay.hidden = true;
+    playClick(620);
+  }
+
+  openPasscodeBtn.addEventListener("click", openPasscode);
+  passcodeCloseBtn.addEventListener("click", closePasscode);
+  passcodeDots.addEventListener("click", () => passcodeInput.focus());
+  passcodeInput.addEventListener("input", () => {
+    passcodeInput.value = passcodeInput.value.replace(/\D/g, "").slice(0, 4);
+    playClick(700);
+    renderPasscodeDots();
+  });
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeProjectModal();
+      closePasscode();
+      closeMobileDrawer();
+    }
+  });
+
+  // -----------------------------
+  // 8. FULL-SCREEN INTERACTIVE CANVAS (CAUSTICS, 3D BALLOON TYPE, STICKERS, WARP WIPE)
+  // -----------------------------
+  const stickers = [
+    { kind: "smiley", x: 0.78, y: 0.28, size: 32, vx: 0.00014, vy: 0.0001, rot: -0.14, depth: 1.1, minX: 0.54, maxX: 0.90, minY: 0.14, maxY: 0.56 },
+    { kind: "star", x: 0.60, y: 0.17, size: 28, vx: -0.00012, vy: 0.00012, rot: 0.18, depth: 0.9, minX: 0.36, maxX: 0.86, minY: 0.12, maxY: 0.52 },
+    { kind: "cursor", x: 0.87, y: 0.72, size: 44, vx: -0.0001, vy: -0.0001, rot: -0.12, depth: 1.3, minX: 0.68, maxX: 0.92, minY: 0.44, maxY: 0.82 },
+    { kind: "heart", x: 0.44, y: 0.15, size: 26, vx: 0.00012, vy: 0.00008, rot: 0.12, depth: 0.85, minX: 0.24, maxX: 0.68, minY: 0.12, maxY: 0.46 },
+    { kind: "stamp", x: 0.22, y: 0.22, size: 34, vx: 0.0001, vy: -0.00009, rot: -0.16, depth: 1.0, minX: 0.12, maxX: 0.46, minY: 0.14, maxY: 0.48 },
+    { kind: "pill", x: 0.81, y: 0.46, size: 32, vx: -0.00013, vy: 0.0001, rot: 0.12, depth: 1.15, minX: 0.60, maxX: 0.90, minY: 0.18, maxY: 0.54 },
+    { kind: "code", x: 0.56, y: 0.48, size: 28, vx: 0.00013, vy: -0.00009, rot: -0.1, depth: 0.95, minX: 0.38, maxX: 0.78, minY: 0.20, maxY: 0.54 }
+  ];
+
+  function drawSticker(s, cx, cy, alpha, t) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx, cy);
+    ctx.rotate(s.rot + Math.sin(t * 0.8 + s.depth * 2) * 0.14);
+    const r = s.size;
+
+    if (s.kind === "smiley") {
+      ctx.fillStyle = "#ffd93d";
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#121316";
+      ctx.stroke();
+      ctx.fillStyle = "#121316";
+      ctx.beginPath();
+      ctx.arc(-r * 0.3, -r * 0.2, r * 0.11, 0, Math.PI * 2);
+      ctx.arc(r * 0.3, -r * 0.2, r * 0.11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, r * 0.05, r * 0.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    } else if (s.kind === "star") {
+      ctx.fillStyle = "#ffe45e";
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else if (s.kind === "cursor") {
+      const grad = ctx.createLinearGradient(-r, -r, r, r);
+      grad.addColorStop(0, "#7dd3fc");
+      grad.addColorStop(0.55, "#2563eb");
+      grad.addColorStop(1, "#1e3a8a");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.6, -r * 0.8);
+      ctx.lineTo(r * 0.85, -r * 0.1);
+      ctx.lineTo(r * 0.05, r * 0.2);
+      ctx.lineTo(-r * 0.15, r * 0.9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.65)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else if (s.kind === "heart") {
+      ctx.fillStyle = "#ff4f87";
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.75);
+      ctx.bezierCurveTo(-r * 1.15, r * 0.1, -r * 0.85, -r * 0.9, 0, -r * 0.35);
+      ctx.bezierCurveTo(r * 0.85, -r * 0.9, r * 1.15, r * 0.1, 0, r * 0.75);
+      ctx.fill();
+    } else if (s.kind === "stamp") {
+      ctx.fillStyle = "#e8dfd5";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.95, r * 0.62, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#222";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.font = `700 ${Math.round(r * 0.42)}px "Space Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("2026", 0, 1);
+    } else if (s.kind === "pill") {
+      ctx.fillStyle = "#c0fe04";
+      ctx.fillRect(-r * 0.9, -r * 0.45, r * 1.8, r * 0.9);
+      ctx.fillStyle = "#000";
+      ctx.font = `700 ${Math.round(r * 0.42)}px "Space Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CRAFT", 0, 1);
+    } else if (s.kind === "code") {
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#041046";
+      ctx.font = `700 ${Math.round(r * 0.56)}px "JetBrains Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("{}", 0, 1);
+    }
+
+    ctx.restore();
+  }
+
+  function drawInflatedWord(word, cx, cy, fontSize, isLight, alpha, parX, parY) {
+    if (alpha <= 0.01) return;
+    const art = wordArt[word];
+    if (!art || !art.complete || !art.naturalWidth) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(cx + parX, cy + parY);
+    ctx.rotate(-0.04 + parX * 0.0002);
+    const width = Math.min(window.innerWidth * (window.innerWidth < 640 ? 0.86 : 0.58), 860);
+    const height = width * art.naturalHeight / art.naturalWidth;
+    ctx.drawImage(art, -width / 2, -height / 2, width, height);
+    ctx.restore();
+  }
+
+  function drawCausticBackdrop(w, h, isLight, alpha, parX, parY) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const base = ctx.createLinearGradient(0, 0, w, h);
+    if (isLight) {
+      base.addColorStop(0, "#b8d9f3");
+      base.addColorStop(0.5, "#dceefb");
+      base.addColorStop(1, "#fbfaf4");
+    } else {
+      base.addColorStop(0, "#040d3a");
+      base.addColorStop(0.52, "#071a64");
+      base.addColorStop(1, "#040c36");
+    }
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+
+    // Angled caustic glow shafts
+    const glow1 = ctx.createRadialGradient(w * 0.36 + parX * 0.5, h * 0.25 + parY * 0.5, 20, w * 0.45, h * 0.45, w * 0.72);
+    glow1.addColorStop(0, isLight ? "rgba(255,255,255,0.75)" : "rgba(44, 108, 255, 0.36)");
+    glow1.addColorStop(0.55, isLight ? "rgba(175,218,250,0.35)" : "rgba(22, 62, 190, 0.18)");
+    glow1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.restore();
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    bgCanvas.width = Math.round(w * dpr);
+    bgCanvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  let startTime = performance.now();
+
+  function renderFrame(now) {
+    const t = (now - startTime) * 0.001;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const isLight = root.classList.contains("light");
+
+    smoothX += (pointerX - smoothX) * 0.08;
+    smoothY += (pointerY - smoothY) * 0.08;
+    const nx = (smoothX / Math.max(1, w) - 0.5) * 2;
+    const ny = (smoothY / Math.max(1, h) - 0.5) * 2;
+
+    const scrollTop = scrollViewport.scrollTop;
+    const footerTop = contactFooter.offsetTop;
+    const heroFade = Math.max(0, 1 - scrollTop / (h * 0.85));
+    const footerFade = Math.max(0, Math.min(1, (scrollTop + h - footerTop) / (h * 0.85)));
+
+    // 1. Solid theme paper base
+    ctx.fillStyle = isLight ? "#fbfaf4" : "#0f1111";
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Subtle halftone dot texture in middle sections
+    if (heroFade < 0.98 && footerFade < 0.98) {
+      ctx.save();
+      ctx.fillStyle = isLight ? "rgba(0,0,0,0.035)" : "rgba(255,255,255,0.035)";
+      const step = 28;
+      for (let gx = 14; gx < w; gx += step) {
+        for (let gy = 14; gy < h; gy += step) {
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. Hero caustic + 3D "hello" + stickers
+    if (heroFade > 0.01) {
+      drawCausticBackdrop(w, h, isLight, heroFade, nx * 24, ny * 24);
+      const wordSize = Math.min(w * 0.34, h * 0.44);
+      drawInflatedWord("hello", w * (w < 640 ? 0.5 : 0.52), h * 0.49, wordSize, isLight, heroFade * 0.95, nx * (w < 640 ? 5 : 22), ny * 18);
+
+      stickers.forEach(s => {
+        if (!reducedMotion) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < s.minX || s.x > s.maxX) s.vx *= -1;
+          if (s.y < s.minY || s.y > s.maxY) s.vy *= -1;
+        }
+        drawSticker(
+          s,
+          s.x * w + nx * 28 * s.depth,
+          s.y * h + ny * 22 * s.depth - scrollTop * 0.18 * s.depth,
+          heroFade,
+          t
+        );
+      });
+    }
+
+    // 4. Sticky Narrative Wipe & Radial Warp Rays
+    const trackTop = narrativeTrack.offsetTop;
+    const trackEnd = trackTop + narrativeTrack.offsetHeight;
+    if (scrollTop + h > trackTop && scrollTop < trackEnd && footerFade < 0.95) {
+      const p = narrativeProgress;
+      const wipeAlpha = Math.sin(Math.min(1, p) * Math.PI) * (1 - footerFade * 0.7);
+      if (wipeAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, wipeAlpha * 1.15);
+
+        // Angled polygonal royal-blue sweep
+        const sweepGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+        sweepGrad.addColorStop(0, isLight ? "#cde5fb" : "#0b247a");
+        sweepGrad.addColorStop(0.55, isLight ? "#9ec8f2" : "#06154a");
+        sweepGrad.addColorStop(1, isLight ? "#fbfaf4" : "#0f1111");
+        ctx.fillStyle = sweepGrad;
+        ctx.beginPath();
+        const r = (0.25 + p * 0.95) * Math.hypot(w, h) * 0.55;
+        for (let i = 0; i < 6; i++) {
+          const ang = (i * Math.PI) / 3 + p * 1.1;
+          const px = w * 0.5 + Math.cos(ang) * r;
+          const py = h * 0.5 + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Radial warp-speed streaks
+        const rays = 34;
+        for (let i = 0; i < rays; i++) {
+          const ang = (i / rays) * Math.PI * 2 + p * 0.45;
+          const innerR = 90 + ((i * 37) % 140);
+          const outerR = innerR + 120 + p * 360;
+          ctx.strokeStyle = i % 3 === 0
+            ? (isLight ? "rgba(37,99,235,0.45)" : "rgba(56,189,248,0.55)")
+            : (isLight ? "rgba(99,102,241,0.35)" : "rgba(99,102,241,0.45)");
+          ctx.lineWidth = i % 4 === 0 ? 2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + Math.cos(ang) * innerR, h * 0.5 + Math.sin(ang) * innerR);
+          ctx.lineTo(w * 0.5 + Math.cos(ang) * outerR, h * 0.5 + Math.sin(ang) * outerR);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // 5. Footer Caustic + 3D "craft"
+    if (footerFade > 0.01) {
+      drawCausticBackdrop(w, h, isLight, footerFade, nx * 20, ny * 20);
+      const footerWordSize = Math.min(w * 0.25, h * 0.34);
+      drawInflatedWord("taste", w * 0.5, h * 0.5, footerWordSize, isLight, footerFade * 0.8, nx * 18, ny * 16);
+    }
+
+    window.requestAnimationFrame(renderFrame);
+  }
+
+  window.addEventListener("resize", () => {
+    drawArchGrid();
+    resizeCanvas();
+    updateClock();
+    updateScrollState();
+  });
+
+  drawArchGrid();
+  resizeCanvas();
+  applyTheme("A");
+  updateScrollState();
+  window.requestAnimationFrame(renderFrame);
+})();

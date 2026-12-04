@@ -1,113 +1,288 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme-mode="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the selected mobile and desktop software projects of Aditya Singh.">
-  <meta name="theme-color" content="#e9dfeb">
-  <title>Aditya Singh — A portfolio to explore</title>
+  <meta name="description" content="Aditya Singh — Design & Engineering portfolio. Mobile apps, offline payments, and developer tools.">
+  <meta name="theme-color" content="#0f1111">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ADITYA.IO — Design & Engineering">
+  <meta property="og:description" content="Thinking in systems. Building with care. Selected work: Tally, Surge, and Klik.">
+  <meta property="og:image" content="https://adityasingh38.github.io/portfolio/images/tally-website.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ADITYA.IO — Design &amp; Engineering</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f1111'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23c0fe04' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23ffffff'%3EAS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=20261204-final2">
+  <script src="./script.js?v=20261204-final2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Aditya Singh, back to top">AS<span aria-hidden="true">.</span></a>
-    <span class="header-note">Aditya Singh / Selected work</span>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a class="nav-contact" href="#contact">Get in touch</a>
-    </nav>
+  <a class="skip-link" href="#main-scroll">Skip to content</a>
+
+  <!-- Fixed Full-Screen Canvas (WebGL-inspired caustic backdrop, 3D balloon typography, stickers, halftone & warp wipe) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed 3x3 Architectural Grid & Crosshair Overlay -->
+  <svg id="arch-grid" class="arch-grid" aria-hidden="true"></svg>
+
+  <!-- Fixed HUD Chrome -->
+  <header class="hud" aria-label="Site controls and telemetry">
+    <div class="hud-top">
+      <a class="hud-brand reticle" href="#top" data-scroll-to="top">ADITYA.IO</a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <button class="hud-item reticle" type="button" data-scroll-to="selected-work">WORK</button>
+        <button class="hud-item reticle" type="button" data-scroll-to="contact">CONTACT</button>
+        <span class="hud-item reticle" id="theme-toggle" role="button" tabindex="0" aria-label="Cycle color theme">THEME[A]</span>
+        <span class="hud-item reticle" id="sound-toggle" role="button" tabindex="0" aria-label="Toggle ambient UI sound" aria-pressed="false">SOUND[|]</span>
+      </nav>
+
+      <button class="hud-burger reticle" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hud-clock" id="hud-clock" aria-live="off">IST IN <span id="clock-time">--:--</span></div>
+      <div class="hud-coords" id="hud-coords" aria-hidden="true">0720 X 0450 Y</div>
+      <div class="hud-globe" aria-hidden="true">
+        <svg viewBox="0 0 48 24" width="48" height="24" fill="none" stroke="currentColor" stroke-width="1">
+          <ellipse cx="24" cy="12" rx="20" ry="10" opacity="0.55" />
+          <line x1="4" y1="12" x2="44" y2="12" opacity="0.45" />
+          <line x1="24" y1="2" x2="24" y2="22" opacity="0.45" />
+          <ellipse class="globe-meridian-a" cx="24" cy="12" rx="11" ry="10" opacity="0.8" />
+          <ellipse class="globe-meridian-b" cx="24" cy="12" rx="4" ry="10" opacity="0.8" />
+        </svg>
+      </div>
+    </div>
   </header>
 
-  <main id="main">
-    <section class="experience" id="top" aria-labelledby="intro-title">
-      <div class="experience-shell">
-        <div class="ambient ambient-one" aria-hidden="true"></div>
-        <div class="ambient ambient-two" aria-hidden="true"></div>
-        <div class="intro">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> A little world of work</p>
-          <h1 id="intro-title">Hi, I’m<br><em>Aditya.</em></h1>
-          <p>I build mobile apps and desktop tools that make complex things feel simple. Scroll through the floors to explore three of my favorite projects.</p>
-        </div>
+  <!-- Right-Edge Scroll Progress Indicator (Desktop) & Back-to-top (Mobile) -->
+  <div class="scroll-rail" id="scroll-rail" aria-hidden="true">
+    <svg viewBox="0 0 32 200" width="32" height="200">
+      <line x1="16" y1="8" x2="16" y2="192" stroke="currentColor" stroke-opacity="0.16" stroke-width="6" />
+      <line id="scroll-rail-fill" x1="16" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="6" />
+    </svg>
+  </div>
+  <button class="mobile-top-btn" id="mobile-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 44 44" width="44" height="44" fill="none">
+      <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+      <circle id="mobile-top-ring" cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 22 22)" />
+      <path d="M22 28V16M22 16L17 21M22 16L27 21" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  </button>
 
-        <div class="scene" data-active="overview" aria-label="Three-floor illustration of Aditya's projects">
-          <div class="scene-halo" aria-hidden="true"></div>
-          <div class="scene-model">
-            <div class="diorama-canvas">
-              <img class="diorama" src="./images/workspace-diorama.png" width="1199" height="1312" alt="A miniature three-level studio: finance on top, event payments in the middle, developer tools below">
-              <div class="floor-screen-tally" aria-hidden="true"><img src="./images/tally-website.jpg" alt=""></div>
-              <div class="floor-monitor-surge" aria-hidden="true"><img src="./images/surge-site.jpg" alt=""></div>
-              <img class="floor-screen floor-screen-klik" src="./images/klik-app.png" alt="" aria-hidden="true">
+  <!-- Mobile Full-Screen Menu Overlay -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Mobile navigation">
+      <button type="button" class="drawer-link" data-scroll-to="selected-work">WORK</button>
+      <button type="button" class="drawer-link" data-scroll-to="about">ABOUT</button>
+      <button type="button" class="drawer-link" data-scroll-to="contact">CONTACT</button>
+      <div class="drawer-controls">
+        <button type="button" class="reticle" id="drawer-theme">THEME[A]</button>
+        <button type="button" class="reticle" id="drawer-sound">SOUND[|]</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Locked Shell Scroll Viewport -->
+  <div class="scroll-shell">
+    <div class="scroll-viewport" id="main-scroll" tabindex="0">
+      <main class="page-flow">
+
+        <!-- 1. HERO -->
+        <section class="hero section-pad grid-12" id="top" aria-labelledby="hero-statement">
+          <div class="hero-meta grid-12">
+            <div class="hero-role">Design &amp;<br>Engineering</div>
+            <div class="hero-tagline">Thinking in systems.<br>Building with care.</div>
+            <p class="hero-bio">
+              I’m Aditya Singh, building mobile apps, offline payment flows, and developer tools. Recent releases include Tally, Surge, and Klik — with stealth notes in
+              <button class="redacted-trigger" id="open-passcode" type="button" aria-label="Protected — enter passcode to reveal">██████</button>.
+            </p>
+          </div>
+
+          <h1 class="hero-statement" id="hero-statement">
+            <span>I BRING</span>
+            <span>CRAFT &amp; TASTE</span>
+            <span>TO DIGITAL WORK</span>
+          </h1>
+        </section>
+
+        <!-- 2. ABOUT / EDITORIAL STATEMENT -->
+        <section class="about section-pad grid-12" id="about" aria-label="About Aditya Singh">
+          <div class="about-portrait-col">
+            <div class="about-portrait-frame">
+              <img src="./images/workspace-diorama.png" width="1199" height="1312" alt="Three-level studio illustration representing Tally, Surge, and Klik">
             </div>
-            <button class="hotspot hotspot-tally is-active" type="button" data-project="tally" aria-label="Explore Tally room" aria-pressed="true"><span>01</span></button>
-            <button class="hotspot hotspot-surge" type="button" data-project="surge" aria-label="Explore Surge room" aria-pressed="false"><span>02</span></button>
-            <button class="hotspot hotspot-klik" type="button" data-project="klik" aria-label="Explore Klik room" aria-pressed="false"><span>03</span></button>
+            <svg class="signature-svg" id="signature-svg" viewBox="0 0 264 120" fill="none" aria-hidden="true">
+              <path class="sig-path sig-1" d="M20 92 C32 48, 50 18, 60 20 C68 22, 64 72, 70 88 M34 62 C52 56, 70 52, 84 54" />
+              <path class="sig-path sig-2" d="M104 44 C88 48, 84 78, 98 82 C112 86, 118 56, 116 20 C114 48, 114 76, 122 84" />
+              <path class="sig-path sig-3" d="M134 52 C134 66, 133 78, 137 84 M135 34 L136 37 M154 22 C152 50, 150 72, 158 84 C162 88, 168 84, 172 78 M142 48 C154 44, 166 43, 176 44" />
+              <path class="sig-path sig-4" d="M182 52 C182 68, 188 80, 198 76 C206 72, 208 54, 208 48 C208 72, 204 102, 188 108 C178 112, 172 100, 182 88 M228 54 C216 60, 214 82, 228 82 C238 82, 244 64, 244 52 C244 68, 246 82, 254 82" />
+            </svg>
           </div>
-          <div class="floor-tag" aria-hidden="true"><span id="floor-tag-number">01</span><span id="floor-tag-label">Top floor / Tally</span></div>
+
+          <div class="about-copy-col">
+            <p class="about-lead">I find the friction inside everyday workflows and build software that makes it disappear.</p>
+            <p class="about-sub">
+              I’ve designed and shipped <a href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Tally</a>, engineered offline QR payments at <a href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">Surge</a>, and crafted desktop AI tooling with <a href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">Klik</a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. SELECTED WORK (ASYMMETRIC EDITORIAL GRID) -->
+        <section class="work section-pad grid-12" id="selected-work" aria-label="Selected work">
+          <!-- Row 1: Featured 16:9 (Cols 5-12) -->
+          <article class="work-card work-row-1" data-project-id="tally-web">
+            <div class="card-media ratio-16-9">
+              <span class="card-badge">CODING PROJECT</span>
+              <img src="./images/tally-website.jpg" width="1265" height="712" alt="Tally web interface showing receipt breakdown cards" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">TALLY — WEB &amp; RECEIPTS</span>
+              <a class="card-visit" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer" aria-label="Visit Tally website">VISIT ↗</a>
+              <span class="card-meta"><span class="meta-kind">REACT NATIVE ↗</span> 2026</span>
+            </div>
+          </article>
+
+          <!-- Row 2: Dual 16:9 (Cols 1-5 & Cols 7-11) -->
+          <article class="work-card work-row-2a" data-project-id="surge">
+            <div class="card-media ratio-16-9">
+              <span class="card-badge">CODING PROJECT</span>
+              <img src="./images/surge-site.jpg" width="1265" height="712" alt="Surge offline QR payments landing page" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">SURGE</span>
+              <a class="card-visit" href="https://trysurge.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit Surge website">VISIT ↗</a>
+              <span class="card-meta"><span class="meta-kind">LIVE EVENTS ↗</span> 2025</span>
+            </div>
+          </article>
+
+          <article class="work-card work-row-2b" data-project-id="klik">
+            <div class="card-media ratio-16-9">
+              <span class="card-badge">CODING PROJECT</span>
+              <img src="./images/klik-app.png" width="1474" height="1023" alt="Klik desktop app browsing MCP servers and plugins" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">KLIK</span>
+              <a class="card-visit" href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer" aria-label="View Klik on GitHub">GITHUB ↗</a>
+              <span class="card-meta"><span class="meta-kind">ELECTRON TOOLS ↗</span> 2025–2026</span>
+            </div>
+          </article>
+
+          <!-- Row 3: Portrait + Two Squares (Cols 1-3, Cols 5-7, Cols 9-11) -->
+          <article class="work-card work-row-3a" data-project-id="tally-mobile">
+            <div class="card-media ratio-portrait">
+              <span class="card-badge">MOBILE APP</span>
+              <img src="./images/tally-dashboard.png" width="1080" height="2400" alt="Tally mobile dashboard showing spending categories and verdict stamp" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">TALLY DAMAGE FEED</span>
+              <span class="card-meta">2026</span>
+            </div>
+          </article>
+
+          <article class="work-card work-row-3b" data-project-id="tally-home">
+            <div class="card-media ratio-square">
+              <img src="./images/tally-app-home.png" width="1080" height="2400" alt="Tally on-device budget overview screen" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">TALLY ON-DEVICE</span>
+              <span class="card-meta">2026</span>
+            </div>
+          </article>
+
+          <article class="work-card work-row-3c" data-project-id="surge-brand">
+            <div class="card-media ratio-square surge-brand-bg">
+              <img src="./images/surge-logo.png" width="488" height="488" alt="Surge typographic brand mark" loading="lazy">
+            </div>
+            <div class="card-caption">
+              <span class="card-title">SURGE IDENTITY</span>
+              <span class="card-meta"><span class="meta-kind">SYSTEM ↗</span> 2025</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4. STICKY NARRATIVE TRANSITION -->
+        <section class="narrative-track" id="narrative-track" aria-label="Design philosophy">
+          <div class="narrative-sticky section-pad grid-12">
+            <div class="narrative-stage" id="narrative-stage">
+              <div class="narrative-line">INNOVATE</div>
+              <div class="narrative-line" id="narrative-mid">WITH</div>
+              <div class="narrative-line" id="narrative-end">PURPOSE</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FOOTER / CONTACT -->
+        <footer class="contact-footer" id="contact" aria-label="Contact and links">
+          <div class="footer-display grid-12">
+            <div class="fd-row-1a">LET’S</div>
+            <div class="fd-row-1b">CREATE</div>
+            <div class="fd-row-2">SOMETHING</div>
+            <div class="fd-row-3">EXTRAORDINARY</div>
+          </div>
+
+          <div class="footer-bar">
+            <a class="footer-link reticle" href="https://github.com/adityasingh38" target="_blank" rel="noopener noreferrer">GITHUB.COM/ADITYASINGH38</a>
+            <div class="footer-socials">
+              <a class="footer-link reticle" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">TALLY</a>
+              <a class="footer-link reticle" href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">SURGE</a>
+              <a class="footer-link reticle" href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">KLIK</a>
+              <a class="footer-link reticle" href="https://github.com/adityasingh38" target="_blank" rel="noopener noreferrer">GITHUB</a>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Case Study Quick-View Modal -->
+  <div class="hud-modal" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="hud-modal-backdrop" id="modal-backdrop"></div>
+    <div class="hud-modal-panel">
+      <div class="hud-modal-top">
+        <span class="card-badge" id="modal-badge">CODING PROJECT</span>
+        <button class="hud-item reticle" id="modal-close" type="button">CLOSE [ESC]</button>
+      </div>
+      <div class="hud-modal-media">
+        <img id="modal-img" alt="">
+      </div>
+      <div class="hud-modal-body">
+        <div class="hud-modal-head">
+          <h2 id="modal-title">PROJECT</h2>
+          <span id="modal-year">2026</span>
         </div>
-
-        <aside class="project-panel" aria-live="polite" aria-atomic="true" hidden>
-          <div class="panel-kicker"><span id="panel-index">01 / 03</span><span id="panel-type">Mobile app</span></div>
-          <h2 id="panel-title">Tally</h2>
-          <p id="panel-description">An expense tracker that turns supported bank and UPI alerts into categorized spending insights, budgets, and a clearer picture of where money goes.</p>
-          <div class="panel-links">
-            <a id="panel-live" class="panel-primary" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Visit Tally</a>
-            <a id="panel-source" href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">Source code</a>
-          </div>
-        </aside>
-
-        <div class="tour-controls" aria-label="Project tour controls">
-          <button type="button" id="previous-project" aria-label="Previous project">Previous</button>
-          <div class="tour-steps" aria-label="Choose a project">
-            <button type="button" class="step" data-project="tally" aria-label="Zoom to Tally floor" aria-pressed="false">01</button>
-            <button type="button" class="step" data-project="surge" aria-label="Show Surge" aria-pressed="false">02</button>
-            <button type="button" class="step" data-project="klik" aria-label="Show Klik" aria-pressed="false">03</button>
-          </div>
-          <button type="button" id="next-project" aria-label="Next project">Next</button>
-        </div>
-        <p class="scene-hint">Scroll to explore each floor ↓</p>
+        <p class="hud-modal-stack" id="modal-stack"></p>
+        <p class="hud-modal-desc" id="modal-desc"></p>
+        <div class="hud-modal-actions" id="modal-actions"></div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">The work, up close</p><h2 id="work-title">Selected projects<span aria-hidden="true">.</span></h2></div>
-        <p>Three products built around everyday friction: money, connectivity, and the tools we use to work.</p>
+  <!-- Protected Passcode Overlay (mirrors /unlock/2026) -->
+  <div class="passcode-overlay" id="passcode-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="passcode-prompt">
+    <button class="hud-item reticle passcode-close" id="passcode-close" type="button">BACK [ESC]</button>
+    <div class="passcode-center">
+      <p class="passcode-prompt" id="passcode-prompt">Please enter passcode</p>
+      <div class="passcode-dots" id="passcode-dots" aria-label="Four digit passcode">
+        <span class="dot-slot is-focused"></span>
+        <span class="dot-slot"></span>
+        <span class="dot-slot"></span>
+        <span class="dot-slot"></span>
       </div>
-      <div class="work-grid">
-        <article class="work-card">
-          <a class="work-image image-tally" href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer" aria-label="Visit the Tally website"><img src="./images/tally-website.jpg" width="1265" height="712" alt="Tally website showing its receipt and spending insight cards" loading="lazy"></a>
-          <div class="work-info"><div><span>01 / Finance</span><h3>Tally</h3><p>Expense tracking that makes spending patterns easier to see.</p></div><div class="work-links"><a href="https://adityasingh38.github.io/tally/index.html" target="_blank" rel="noopener noreferrer">Live site</a><a href="https://github.com/adityasingh38/tally" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
-        </article>
-        <article class="work-card">
-          <a class="work-image image-surge" href="https://trysurge.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Surge website"><img src="./images/surge-site.jpg" width="1265" height="712" alt="Surge website showing its offline payment message" loading="lazy"></a>
-          <div class="work-info"><div><span>02 / Live events</span><h3>Surge</h3><p>QR payments captured offline and settled when the signal returns.</p></div><div class="work-links"><a href="https://trysurge.in/" target="_blank" rel="noopener noreferrer">Live site</a></div></div>
-        </article>
-        <article class="work-card">
-          <a class="work-image image-klik" href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer" aria-label="View Klik on GitHub"><img src="./images/klik-app.png" width="1474" height="1023" alt="Klik desktop app browsing MCP servers" loading="lazy"></a>
-          <div class="work-info"><div><span>03 / Developer tools</span><h3>Klik</h3><p>A desktop app for discovering and installing MCP servers, skills, and plugins.</p></div><div class="work-links"><a href="https://github.com/adityasingh38/klik" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
-        </article>
+      <input class="passcode-hidden-input" id="passcode-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit passcode">
+      <p class="passcode-hint" id="passcode-hint">TRY 2026</p>
+      <div class="passcode-unlocked" id="passcode-unlocked" hidden>
+        <span class="card-badge">UNLOCKED</span>
+        <p>Next up: local-first AI agent workflows, resilient offline sync protocols, and sharper developer tools.</p>
       </div>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">Behind the work</p>
-      <div class="about-content"><h2 id="about-title">Curious by nature.<br>Builder by habit.</h2><div><p>I’m Aditya Singh. I like finding the part of a workflow that slows people down, then designing and building a simpler path through it.</p><p>My work spans mobile finance, offline event payments, and desktop AI tooling. I care about reliable behavior, clear interfaces, and the small details that make a product trustworthy.</p></div></div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <p class="eyebrow">What’s next?</p>
-      <h2 id="contact-title">Let’s make something<br><em>useful together.</em></h2>
-      <p>Explore the code and get in touch through my GitHub profile.</p>
-      <a class="contact-link" href="https://github.com/adityasingh38" target="_blank" rel="noopener noreferrer">Visit my GitHub profile</a>
-    </section>
-  </main>
-
-  <footer class="site-footer"><span>© 2026 Aditya Singh</span><span>Made to be explored.</span><a href="#top">Back to top</a></footer>
+    </div>
+  </div>
 </body>
 </html>
