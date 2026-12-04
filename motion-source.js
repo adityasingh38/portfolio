@@ -18,8 +18,9 @@ const lenis = new Lenis({
   autoRaf: true,
   smoothWheel: !reduceMotion.matches,
   syncTouch: !reduceMotion.matches,
+  anchors: true,
   lerp: 0.1,
-  wheelMultiplier: 0.72
+  wheelMultiplier: 1
 });
 window.portfolioLenis = lenis;
 

@@ -344,6 +344,46 @@
   // 6. SCROLL-DRIVEN TELEMETRY
   // -----------------------------
   let narrativeProgress = 0;
+  const workSection = document.getElementById("selected-work");
+  let curlAmount = 0;
+  let lastCurlTime;
+  let lastCurlScroll;
+
+  function updateProjectCurl(now, scrollTop, height) {
+    if (reducedMotion) return;
+    const delta = Math.min(0.1, Math.max(1 / 240, (now - (lastCurlTime ?? now)) / 1000));
+    const velocity = Math.abs(scrollTop - (lastCurlScroll ?? scrollTop)) / delta;
+    lastCurlTime = now;
+    lastCurlScroll = scrollTop;
+    const top = workSection.offsetTop - scrollTop;
+    const nearby = top < height * 1.25 && top + workSection.offsetHeight > -height * 0.25;
+    const target = nearby ? Math.min(1, velocity / 800) : 0;
+    const speed = target > curlAmount ? 0.025 : 0.175;
+    const next = curlAmount + (target - curlAmount) * (1 - Math.exp(-delta / speed));
+    if (next < 0.005) {
+      if (curlAmount) {
+        workSection.style.removeProperty("--card-curl");
+        workSection.style.removeProperty("--card-curl-scale");
+      }
+      curlAmount = 0;
+      return;
+    }
+    curlAmount = next;
+    const strength = curlAmount * 0.06;
+    const scale = 1 / (1 - strength);
+    const left = [];
+    const right = [];
+    for (let i = 0; i <= 16; i++) {
+      const y = i / 16;
+      const centered = y * 2 - 1;
+      const profile = 1 - Math.sqrt(Math.max(0, 1 - centered * centered));
+      const half = 0.5 / ((1 - profile * strength) * scale);
+      left.push(`${((0.5 - half) * 100).toFixed(3)}% ${(y * 100).toFixed(2)}%`);
+      right.unshift(`${((0.5 + half) * 100).toFixed(3)}% ${(y * 100).toFixed(2)}%`);
+    }
+    workSection.style.setProperty("--card-curl", `polygon(${left.concat(right).join(",")})`);
+    workSection.style.setProperty("--card-curl-scale", scale.toFixed(4));
+  }
 
   function easeRange(start, end, value) {
     const progress = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -417,6 +457,19 @@
     const canvas = document.createElement("canvas");
     const preview = canvas.getContext("2d");
     if (!preview) return;
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const mask = document.createElementNS(svgNamespace, "svg");
+    const clip = document.createElementNS(svgNamespace, "clipPath");
+    const cells = document.createElementNS(svgNamespace, "path");
+    clip.id = `live-reveal-${card.dataset.projectId}`;
+    clip.setAttribute("clipPathUnits", "objectBoundingBox");
+    clip.append(cells);
+    mask.append(clip);
+    mask.setAttribute("width", "0");
+    mask.setAttribute("height", "0");
+    mask.setAttribute("aria-hidden", "true");
+    mask.style.position = "absolute";
+    media.append(mask);
     canvas.className = "card-preview";
     canvas.setAttribute("aria-hidden", "true");
     media.append(canvas);
@@ -455,11 +508,12 @@
         iframe.setAttribute("aria-hidden", "true");
         iframe.setAttribute("sandbox", "allow-scripts");
         iframe.referrerPolicy = "no-referrer";
+        iframe.style.setProperty("--hero-reveal", `url("#${clip.id}")`);
         iframe.addEventListener("load", () => {
           if (liveHero !== iframe) return;
           heroReady = true;
           canvas.hidden = true;
-          iframe.classList.toggle("is-visible", hovered || focused);
+          if (hovered || focused) queuePreview();
         }, { once: true });
         liveHero = iframe;
         iframe.src = card.dataset.liveHero;
@@ -467,8 +521,8 @@
         sizeHero();
       }
       if (!liveHero) return;
-      liveHero.classList.toggle("is-visible", active && heroReady);
       if (!active) {
+        liveHero.classList.remove("is-visible", "is-settled");
         unloadHero = window.setTimeout(() => {
           liveHero.remove();
           liveHero = undefined;
@@ -477,14 +531,45 @@
       }
     }
 
+    function tileReveal(width, height, paintTile) {
+      const cell = 18;
+      const cx = width / 2;
+      const cy = height / 2;
+      const band = Math.min(125, Math.max(55, width * 0.18));
+      const front = (0.5 - 0.5 * Math.cos(Math.PI * progress)) * (Math.hypot(cx, cy) + band);
+      for (let y = cell / 2; y < height + cell / 2; y += cell) {
+        for (let x = cell / 2; x < width + cell / 2; x += cell) {
+          const size = cell * easeRange(0, band, front - Math.hypot(x - cx, y - cy));
+          if (size > 0) paintTile(x - size / 2, y - size / 2, size);
+        }
+      }
+    }
+
+    function revealLiveHero() {
+      const rect = liveHero.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) return;
+      if (progress < 1) {
+        const paths = [];
+        tileReveal(rect.width, rect.height, (x, y, size) => {
+          paths.push(`M${(x / rect.width).toFixed(4)} ${(y / rect.height).toFixed(4)}h${(size / rect.width).toFixed(4)}v${(size / rect.height).toFixed(4)}h-${(size / rect.width).toFixed(4)}Z`);
+        });
+        cells.setAttribute("d", paths.join(""));
+      }
+      liveHero.classList.add("is-visible");
+      liveHero.classList.toggle("is-settled", progress === 1);
+    }
+
     function paint(now) {
       frame = 0;
-      const target = hovered || focused ? 1 : 0;
-      const delta = Math.min(40, now - (previousTime || now - 16)) / 500;
+      if (!hovered && !focused) return;
+      if (!heroReady && (!alternate?.complete || !alternate.naturalWidth)) return;
+      const delta = Math.min(40, now - (previousTime || now - 16)) / 420;
       previousTime = now;
-      progress = reducedMotion ? target : progress + Math.sign(target - progress) * Math.min(Math.abs(target - progress), delta);
-      canvas.hidden = progress === 0 || heroReady;
-      if (!canvas.hidden && alternate?.complete && alternate.naturalWidth) {
+      progress = reducedMotion ? 1 : Math.min(1, progress + delta);
+      canvas.hidden = heroReady;
+      if (heroReady) {
+        revealLiveHero();
+      } else {
         const width = media.clientWidth;
         const height = media.clientHeight;
         if (width < 1 || height < 1) return;
@@ -497,18 +582,8 @@
         preview.clearRect(0, 0, width, height);
         preview.save();
         if (progress < 1) {
-          const cell = 16;
-          const cx = width / 2;
-          const cy = height / 2;
-          const reach = Math.hypot(cx, cy);
-          const front = easeRange(0, 1, progress) * (reach + 80);
           preview.beginPath();
-          for (let y = cell / 2; y < height + cell / 2; y += cell) {
-            for (let x = cell / 2; x < width + cell / 2; x += cell) {
-              const size = cell * easeRange(0, 80, front - Math.hypot(x - cx, y - cy));
-              if (size > 0) preview.rect(x - size / 2, y - size / 2, size, size);
-            }
-          }
+          tileReveal(width, height, (x, y, size) => preview.rect(x, y, size, size));
           preview.clip();
         }
         const fit = Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight);
@@ -517,18 +592,20 @@
         preview.drawImage(alternate, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
         preview.restore();
       }
-      if (progress !== target) frame = requestAnimationFrame(paint);
+      if (progress < 1) frame = requestAnimationFrame(paint);
       else previousTime = 0;
     }
 
     function queuePreview() {
-      if (!alternate || heroReady) return;
-      if (!alternate.hasAttribute("src")) alternate.src = card.dataset.preview;
+      if (!heroReady && card.dataset.liveHero && !reducedMotion) return;
+      if (!heroReady && !alternate) return;
+      if (!heroReady && !alternate.hasAttribute("src")) alternate.src = card.dataset.preview;
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
     function updatePreview() {
       const active = hovered || focused;
+      card.toggleAttribute("data-preview-active", active);
       showLiveHero(active);
       if (active) {
         queuePreview();
@@ -967,6 +1044,7 @@
     const ny = (smoothY / Math.max(1, h) - 0.5) * 2;
 
     const scrollTop = scrollViewport.scrollTop;
+    updateProjectCurl(now, scrollTop, h);
     const footerTop = contactFooter.offsetTop;
     const heroExit = Math.min(1, scrollTop / (h * 0.84));
     const travel = reducedMotion ? 0 : heroExit;

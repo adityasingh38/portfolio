@@ -3,6 +3,7 @@
   src: url('./fonts/TikTokSans.ttf') format('truetype');
   font-style: normal;
   font-weight: 100 900;
+  font-stretch: 75% 150%;
   font-display: block;
 }
 
@@ -446,10 +447,11 @@ img {
   margin: 0;
   padding-inline: 8px;
   font-family: var(--font-sans);
-  font-size: clamp(2.15rem, 8.2svw, 5.2rem);
+  font-size: 7.2svw;
   font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 120;
+  line-height: 1;
+  letter-spacing: normal;
   text-transform: uppercase;
 }
 
@@ -469,7 +471,6 @@ img {
     left: 16px;
     right: 16px;
     padding-inline: 8px;
-    font-size: clamp(1.8rem, 7.4vw, 4rem);
   }
 
   .hero-meta {
@@ -552,6 +553,8 @@ img {
   overflow: hidden;
   background: var(--be);
   border: 1px solid var(--line);
+  clip-path: var(--card-curl, none);
+  transform: scaleX(var(--card-curl-scale, 1));
 }
 
 .card-preview {
@@ -579,8 +582,20 @@ img {
   visibility: visible;
 }
 
-.card-media:has(.card-live-hero.is-visible) > img {
+.card-live-hero.is-visible:not(.is-settled) {
+  clip-path: var(--hero-reveal);
+}
+
+.card-media:has(.card-live-hero.is-settled) > img {
   visibility: hidden;
+}
+
+.project-cover > img {
+  transition: transform 360ms var(--ease-66);
+}
+
+.work-card[data-preview-active] .project-cover > img {
+  transform: scale(1.06);
 }
 
 .work-card:focus-visible {
@@ -998,7 +1013,7 @@ img {
 
   .hero-statement {
     order: 2;
-    font-size: clamp(3rem, 6svw, 5.4rem);
+    font-size: 6svw;
   }
 
   .about {
