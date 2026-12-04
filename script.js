@@ -38,44 +38,6 @@
       links: [
         { label: "GITHUB ↗", href: "https://github.com/adityasingh38/klik", primary: true }
       ]
-    },
-    "tally-mobile": {
-      badge: "MOBILE APP",
-      title: "Tally Damage Feed",
-      year: "2026",
-      stack: "React Native · Automated Alert Capture",
-      image: "./images/tally-dashboard.png",
-      alt: "Tally mobile dashboard showing spending categories",
-      desc: "Mobile feed and verdict engine summarizing weekly spend velocity, top merchant leaks, and category breakdowns straight from real-time payment alerts.",
-      links: [
-        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
-        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
-      ]
-    },
-    "tally-home": {
-      badge: "MOBILE APP",
-      title: "Tally On-Device",
-      year: "2026",
-      stack: "React Native · Local-first Budgeting",
-      image: "./images/tally-app-home.png",
-      alt: "Tally on-device budget overview screen",
-      desc: "On-device budget pacing with daily survival limits, incoming credit tracking, and instant category reads designed to feel sharp and unambiguous.",
-      links: [
-        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
-        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
-      ]
-    },
-    "surge-brand": {
-      badge: "IDENTITY & SYSTEM",
-      title: "Surge Identity",
-      year: "2025",
-      stack: "Brand System · Visual Direction",
-      image: "./images/surge-logo.png",
-      alt: "Surge typographic brand mark",
-      desc: "Stacked bold wordmark and high-contrast visual system crafted for instant legibility across venue signage, merchant stands, and mobile screens.",
-      links: [
-        { label: "LIVE SITE ↗", href: "https://trysurge.in/", primary: true }
-      ]
     }
   };
 
@@ -108,8 +70,6 @@
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
 
-  const aboutSection = document.getElementById("about");
-  const signatureSvg = document.getElementById("signature-svg");
   const narrativeTrack = document.getElementById("narrative-track");
   const contactFooter = document.getElementById("contact");
 
@@ -124,12 +84,6 @@
   const modalDesc = document.getElementById("modal-desc");
   const modalActions = document.getElementById("modal-actions");
 
-  const passcodeOverlay = document.getElementById("passcode-overlay");
-  const openPasscodeBtn = document.getElementById("open-passcode");
-  const passcodeCloseBtn = document.getElementById("passcode-close");
-  const passcodeDots = document.getElementById("passcode-dots");
-  const passcodeInput = document.getElementById("passcode-input");
-  const passcodeUnlocked = document.getElementById("passcode-unlocked");
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -387,17 +341,8 @@
   });
 
   // -----------------------------
-  // 6. SCROLL-DRIVEN TELEMETRY & SIGNATURE
+  // 6. SCROLL-DRIVEN TELEMETRY
   // -----------------------------
-  const sigObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        signatureSvg.classList.add("is-drawn");
-      }
-    });
-  }, { root: scrollViewport, threshold: 0.3 });
-  sigObserver.observe(aboutSection);
-
   let narrativeProgress = 0;
 
   function easeRange(start, end, value) {
@@ -438,7 +383,7 @@
   scrollViewport.addEventListener("scroll", updateScrollState, { passive: true });
 
   // -----------------------------
-  // 7. CASE STUDY MODAL & PASSCODE OVERLAY
+  // 7. CASE STUDY MODAL
   // -----------------------------
   function openProjectModal(id) {
     const item = PROJECT_DATA[id];
@@ -476,7 +421,6 @@
     canvas.setAttribute("aria-hidden", "true");
     media.append(canvas);
 
-    const contain = card.dataset.projectId === "surge" || card.dataset.projectId.startsWith("tally-") && card.dataset.projectId !== "tally-web";
     let hovered = false;
     let focused = false;
     let progress = 0;
@@ -518,12 +462,7 @@
           preview.clip();
         }
         const zoom = alternate === thumbnail ? 1.26 : 1;
-        const fit = contain ? Math.min(width / alternate.naturalWidth, height / alternate.naturalHeight) * 0.88
-          : Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight) * zoom;
-        if (contain) {
-          preview.fillStyle = card.dataset.projectId === "surge" ? "#f3eee4" : "#151515";
-          preview.fillRect(0, 0, width, height);
-        }
+        const fit = Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight) * zoom;
         const imageWidth = alternate.naturalWidth * fit;
         const imageHeight = alternate.naturalHeight * fit;
         preview.drawImage(alternate, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
@@ -575,60 +514,9 @@
   modalClose.addEventListener("click", closeProjectModal);
   modalBackdrop.addEventListener("click", closeProjectModal);
 
-  // Passcode Overlay
-  function renderPasscodeDots() {
-    const val = passcodeInput.value;
-    const slots = [...passcodeDots.querySelectorAll(".dot-slot")];
-    slots.forEach((slot, idx) => {
-      slot.classList.toggle("is-filled", idx < val.length);
-      slot.classList.toggle("is-focused", idx === val.length && val.length < 4);
-      slot.textContent = idx < val.length ? val[idx] : "";
-    });
-    if (val.length === 4) {
-      if (val === "2026") {
-        passcodeDots.classList.remove("is-error");
-        passcodeUnlocked.hidden = false;
-        playClick(1040);
-      } else {
-        passcodeDots.classList.add("is-error");
-        playClick(260);
-        window.setTimeout(() => {
-          passcodeInput.value = "";
-          passcodeDots.classList.remove("is-error");
-          renderPasscodeDots();
-        }, 550);
-      }
-    }
-  }
-
-  function openPasscode() {
-    playClick(840);
-    passcodeInput.value = "";
-    passcodeUnlocked.hidden = true;
-    passcodeOverlay.hidden = false;
-    renderPasscodeDots();
-    passcodeInput.focus();
-  }
-
-  function closePasscode() {
-    if (passcodeOverlay.hidden) return;
-    passcodeOverlay.hidden = true;
-    playClick(620);
-  }
-
-  openPasscodeBtn.addEventListener("click", openPasscode);
-  passcodeCloseBtn.addEventListener("click", closePasscode);
-  passcodeDots.addEventListener("click", () => passcodeInput.focus());
-  passcodeInput.addEventListener("input", () => {
-    passcodeInput.value = passcodeInput.value.replace(/\D/g, "").slice(0, 4);
-    playClick(700);
-    renderPasscodeDots();
-  });
-
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       closeProjectModal();
-      closePasscode();
       closeMobileDrawer();
     }
   });

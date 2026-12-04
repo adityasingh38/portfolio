@@ -439,24 +439,6 @@ img {
   color: var(--l1);
 }
 
-.redacted-trigger {
-  display: inline;
-  padding: 0 3px;
-  background: var(--l1);
-  color: transparent;
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  vertical-align: baseline;
-  transition: background-color 180ms ease;
-}
-
-.redacted-trigger:hover {
-  background: var(--selection);
-  color: transparent;
-}
-
 .hero-statement {
   order: 1;
   align-self: end;
@@ -508,51 +490,6 @@ img {
   padding-bottom: 88px;
   align-items: start;
 }
-
-.about-portrait-col {
-  grid-column: 1 / -1;
-  padding: 8px;
-  position: relative;
-}
-
-.about-portrait-frame {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--be);
-  border: 1px solid var(--line);
-}
-
-.about-portrait-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.signature-svg {
-  position: absolute;
-  top: -16px;
-  left: -6px;
-  width: 72%;
-  max-width: 260px;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.sig-path {
-  stroke: var(--selection);
-  stroke-width: 4.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  transition: stroke-dashoffset 1100ms var(--ease-66);
-}
-
-.signature-svg.is-drawn .sig-1 { stroke-dashoffset: 0; transition-delay: 0ms; }
-.signature-svg.is-drawn .sig-2 { stroke-dashoffset: 0; transition-delay: 180ms; }
-.signature-svg.is-drawn .sig-3 { stroke-dashoffset: 0; transition-delay: 360ms; }
-.signature-svg.is-drawn .sig-4 { stroke-dashoffset: 0; transition-delay: 540ms; }
 
 .about-copy-col {
   grid-column: 1 / -1;
@@ -607,14 +544,7 @@ img {
   position: relative;
 }
 
-.work-row-3a,
-.work-row-3b {
-  grid-column: span 6;
-}
 
-.work-row-3c {
-  grid-column: 1 / -1;
-}
 
 .card-media {
   position: relative;
@@ -638,8 +568,6 @@ img {
 }
 
 .ratio-16-9 { aspect-ratio: 16 / 9; }
-.ratio-portrait { aspect-ratio: 1064 / 1496; }
-.ratio-square { aspect-ratio: 1 / 1; }
 
 .card-media img {
   width: 100%;
@@ -648,15 +576,21 @@ img {
   object-position: center top;
 }
 
-.surge-brand-bg {
-  background: #ffffff;
+.project-cover {
+  display: grid;
+  place-items: center;
 }
 
-.surge-brand-bg img {
+.project-cover img {
+  width: 40%;
+  height: 68%;
   object-fit: contain;
   object-position: center;
-  padding: 12%;
 }
+
+.project-cover--tally { background: #16110f; }
+.project-cover--surge { background: #fff; }
+.project-cover--klik { background: #0e1916; }
 
 .card-badge {
   position: absolute;
@@ -937,117 +871,10 @@ img {
   color: var(--b1);
 }
 
-/* PASSCODE OVERLAY (/unlock/2026 style) */
-.passcode-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: var(--b1);
-  color: var(--l1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.passcode-close {
-  position: fixed;
-  top: 24px;
-  left: 24px;
-}
-
-.passcode-center {
-  text-align: center;
-  max-width: 460px;
-}
-
-.passcode-prompt {
-  margin: 0 0 28px;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--l1);
-}
-
-.passcode-dots {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-bottom: 18px;
-  cursor: text;
-}
-
-.dot-slot {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid var(--l3);
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono-2);
-  font-size: 0.875rem;
-}
-
-.dot-slot.is-filled {
-  border-color: var(--l1);
-  background: var(--l1);
-  color: var(--b1);
-}
-
-.dot-slot.is-focused::after {
-  content: "";
-  width: 1.5px;
-  height: 16px;
-  background: var(--selection);
-  animation: caretBlink 1s step-end infinite;
-}
-
-.passcode-dots.is-error .dot-slot {
-  border-color: #ff4d4d;
-}
-
-@keyframes caretBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.passcode-hidden-input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.passcode-hint {
-  margin: 0;
-  font-family: var(--font-mono-2);
-  font-size: 0.75rem;
-  color: var(--l3);
-  letter-spacing: 0.08em;
-}
-
-.passcode-unlocked {
-  margin-top: 24px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  background: var(--be);
-  text-align: left;
-}
-
-.passcode-unlocked p {
-  margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.55;
-}
-
 /* BREAKPOINTS: SM (>=640px) */
 @media (min-width: 640px) {
-  .about-portrait-col {
-    grid-column: 1 / span 4;
-  }
-
   .about-copy-col {
-    grid-column: 6 / span 7;
+    grid-column: 2 / span 10;
     margin-top: 0;
   }
 }
@@ -1157,12 +984,8 @@ img {
     padding-bottom: 112px;
   }
 
-  .about-portrait-col {
-    grid-column: 1 / span 3;
-  }
-
   .about-copy-col {
-    grid-column: 5 / span 8;
+    grid-column: 3 / span 8;
   }
 
   /* Asymmetric 12-Col Selected Work Grid */
@@ -1184,19 +1007,8 @@ img {
     padding-left: 24px;
   }
 
-  .work-row-3a {
-    grid-column: 1 / span 4;
-  }
 
-  .work-row-3b {
-    grid-column: 5 / span 4;
-    padding-left: 24px;
-  }
 
-  .work-row-3c {
-    grid-column: 9 / span 4;
-    padding-left: 24px;
-  }
 
   .card-title,
   .card-meta {
@@ -1261,19 +1073,8 @@ img {
     padding-left: 0;
   }
 
-  .work-row-3a {
-    grid-column: 1 / span 3;
-  }
 
-  .work-row-3b {
-    grid-column: 5 / span 3;
-    padding-left: 0;
-  }
 
-  .work-row-3c {
-    grid-column: 9 / span 3;
-    padding-left: 0;
-  }
 
   .fd-row-1a { grid-column: 1 / span 4; }
   .fd-row-1b { grid-column: 8 / span 5; text-align: left; }

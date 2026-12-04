@@ -15,8 +15,8 @@
   <link rel="preload" href="./fonts/TikTokSans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/GeistMono[wght].ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/DepartureMono-Regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=scene8">
-  <script src="./script.js?v=scene9" defer></script>
+  <link rel="stylesheet" href="./style.css?v=logos1">
+  <script src="./script.js?v=logos1" defer></script>
   <script src="./motion.js?v=scene9" defer></script>
 </head>
 <body>
@@ -102,8 +102,7 @@
             <div class="hero-role">Design &amp;<br>Engineering</div>
             <div class="hero-tagline">Thinking in systems.<br>Building with care.</div>
             <p class="hero-bio">
-              I’m Aditya Singh, building mobile apps, offline payment flows, and developer tools. Recent releases include Tally, Surge, and Klik — with stealth notes in
-              <button class="redacted-trigger" id="open-passcode" type="button" aria-label="Protected — enter passcode to reveal">██████</button>.
+              I’m Aditya Singh, building mobile apps, offline payment flows, and developer tools. Recent releases include Tally, Surge, and Klik.
             </p>
           </div>
 
@@ -116,18 +115,6 @@
 
         <!-- 2. ABOUT / EDITORIAL STATEMENT -->
         <section class="about section-pad grid-12" id="about" aria-label="About Aditya Singh">
-          <div class="about-portrait-col">
-            <div class="about-portrait-frame">
-              <img src="./images/workspace-diorama.png" width="1199" height="1312" alt="Three-level studio illustration representing Tally, Surge, and Klik">
-            </div>
-            <svg class="signature-svg" id="signature-svg" viewBox="0 0 264 120" fill="none" aria-hidden="true">
-              <path class="sig-path sig-1" d="M20 92 C32 48, 50 18, 60 20 C68 22, 64 72, 70 88 M34 62 C52 56, 70 52, 84 54" />
-              <path class="sig-path sig-2" d="M104 44 C88 48, 84 78, 98 82 C112 86, 118 56, 116 20 C114 48, 114 76, 122 84" />
-              <path class="sig-path sig-3" d="M134 52 C134 66, 133 78, 137 84 M135 34 L136 37 M154 22 C152 50, 150 72, 158 84 C162 88, 168 84, 172 78 M142 48 C154 44, 166 43, 176 44" />
-              <path class="sig-path sig-4" d="M182 52 C182 68, 188 80, 198 76 C206 72, 208 54, 208 48 C208 72, 204 102, 188 108 C178 112, 172 100, 182 88 M228 54 C216 60, 214 82, 228 82 C238 82, 244 64, 244 52 C244 68, 246 82, 254 82" />
-            </svg>
-          </div>
-
           <div class="about-copy-col">
             <p class="about-lead">I find the friction inside everyday workflows and build software that makes it disappear.</p>
             <p class="about-sub">
@@ -139,10 +126,10 @@
         <!-- 3. SELECTED WORK (ASYMMETRIC EDITORIAL GRID) -->
         <section class="work section-pad grid-12" id="selected-work" aria-label="Selected work">
           <!-- Row 1: Featured 16:9 (Cols 5-12) -->
-          <article class="work-card work-row-1" data-project-id="tally-web" data-preview="./images/tally-site.jpg">
-            <div class="card-media ratio-16-9">
+          <article class="work-card work-row-1" data-project-id="tally-web" data-preview="./images/tally-website.jpg">
+            <div class="card-media ratio-16-9 project-cover project-cover--tally">
               <span class="card-badge">CODING PROJECT</span>
-              <img src="./images/tally-website.jpg" width="1265" height="712" alt="Tally web interface showing receipt breakdown cards" loading="lazy">
+              <img src="./images/tally-logo.svg" width="512" height="512" alt="Tally logo" loading="lazy">
             </div>
             <div class="card-caption">
               <span class="card-title">TALLY — WEB &amp; RECEIPTS</span>
@@ -152,10 +139,10 @@
           </article>
 
           <!-- Row 2: Dual 16:9 (Cols 1-5 & Cols 7-11) -->
-          <article class="work-card work-row-2a" data-project-id="surge" data-preview="./images/surge-logo.png">
-            <div class="card-media ratio-16-9">
+          <article class="work-card work-row-2a" data-project-id="surge" data-preview="./images/surge-site.jpg">
+            <div class="card-media ratio-16-9 project-cover project-cover--surge">
               <span class="card-badge">CODING PROJECT</span>
-              <img src="./images/surge-site.jpg" width="1265" height="712" alt="Surge offline QR payments landing page" loading="lazy">
+              <img src="./images/surge-logo.png" width="512" height="512" alt="Surge logo" loading="lazy">
             </div>
             <div class="card-caption">
               <span class="card-title">SURGE</span>
@@ -164,10 +151,10 @@
             </div>
           </article>
 
-          <article class="work-card work-row-2b" data-project-id="klik">
-            <div class="card-media ratio-16-9">
+          <article class="work-card work-row-2b" data-project-id="klik" data-preview="./images/klik-app.png">
+            <div class="card-media ratio-16-9 project-cover project-cover--klik">
               <span class="card-badge">CODING PROJECT</span>
-              <img src="./images/klik-app.png" width="1474" height="1023" alt="Klik desktop app browsing MCP servers and plugins" loading="lazy">
+              <img src="./images/klik-logo.svg" width="512" height="512" alt="Klik logo" loading="lazy">
             </div>
             <div class="card-caption">
               <span class="card-title">KLIK</span>
@@ -176,37 +163,6 @@
             </div>
           </article>
 
-          <!-- Row 3: Portrait + Two Squares (Cols 1-3, Cols 5-7, Cols 9-11) -->
-          <article class="work-card work-row-3a" data-project-id="tally-mobile" data-preview="./images/tally-app-home.png">
-            <div class="card-media ratio-portrait">
-              <span class="card-badge">MOBILE APP</span>
-              <img src="./images/tally-dashboard.png" width="1080" height="2400" alt="Tally mobile dashboard showing spending categories and verdict stamp" loading="lazy">
-            </div>
-            <div class="card-caption">
-              <span class="card-title">TALLY DAMAGE FEED</span>
-              <span class="card-meta">2026</span>
-            </div>
-          </article>
-
-          <article class="work-card work-row-3b" data-project-id="tally-home" data-preview="./images/tally-dashboard.png">
-            <div class="card-media ratio-square">
-              <img src="./images/tally-app-home.png" width="1080" height="2400" alt="Tally on-device budget overview screen" loading="lazy">
-            </div>
-            <div class="card-caption">
-              <span class="card-title">TALLY ON-DEVICE</span>
-              <span class="card-meta">2026</span>
-            </div>
-          </article>
-
-          <article class="work-card work-row-3c" data-project-id="surge-brand" data-preview="./images/surge-site.jpg">
-            <div class="card-media ratio-square surge-brand-bg">
-              <img src="./images/surge-logo.png" width="488" height="488" alt="Surge typographic brand mark" loading="lazy">
-            </div>
-            <div class="card-caption">
-              <span class="card-title">SURGE IDENTITY</span>
-              <span class="card-meta"><span class="meta-kind">SYSTEM ↗</span> 2025</span>
-            </div>
-          </article>
         </section>
 
         <!-- 4. STICKY NARRATIVE TRANSITION -->
@@ -267,24 +223,5 @@
     </div>
   </div>
 
-  <!-- Protected Passcode Overlay (mirrors /unlock/2026) -->
-  <div class="passcode-overlay" id="passcode-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="passcode-prompt">
-    <button class="hud-item reticle passcode-close" id="passcode-close" type="button">BACK [ESC]</button>
-    <div class="passcode-center">
-      <p class="passcode-prompt" id="passcode-prompt">Please enter passcode</p>
-      <div class="passcode-dots" id="passcode-dots" aria-label="Four digit passcode">
-        <span class="dot-slot is-focused"></span>
-        <span class="dot-slot"></span>
-        <span class="dot-slot"></span>
-        <span class="dot-slot"></span>
-      </div>
-      <input class="passcode-hidden-input" id="passcode-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit passcode">
-      <p class="passcode-hint" id="passcode-hint">TRY 2026</p>
-      <div class="passcode-unlocked" id="passcode-unlocked" hidden>
-        <span class="card-badge">UNLOCKED</span>
-        <p>Next up: local-first AI agent workflows, resilient offline sync protocols, and sharper developer tools.</p>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
