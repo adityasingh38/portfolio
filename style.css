@@ -564,20 +564,23 @@ img {
 
 .card-live-hero {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: var(--hero-top, 0);
+  left: var(--hero-left, 0);
   width: 1280px;
   height: 720px;
   border: 0;
   pointer-events: none;
   transform: scale(var(--hero-scale, 1));
   transform-origin: top left;
-  opacity: 0;
-  transition: opacity 180ms ease;
+  visibility: hidden;
 }
 
 .card-live-hero.is-visible {
-  opacity: 1;
+  visibility: visible;
+}
+
+.card-media:has(.card-live-hero.is-visible) > img {
+  visibility: hidden;
 }
 
 .work-card:focus-visible {

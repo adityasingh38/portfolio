@@ -413,7 +413,7 @@
   function addProjectPreview(card) {
     const media = card.querySelector(".card-media");
     const thumbnail = media.querySelector("img");
-    const alternate = card.dataset.preview ? new Image() : thumbnail;
+    const alternate = card.dataset.preview ? new Image() : null;
     const canvas = document.createElement("canvas");
     const preview = canvas.getContext("2d");
     if (!preview) return;
@@ -431,7 +431,16 @@
     let unloadHero;
 
     function sizeHero() {
-      if (liveHero) liveHero.style.setProperty("--hero-scale", media.clientWidth / 1280);
+      if (!liveHero) return;
+      const width = document.documentElement.clientWidth;
+      const height = document.documentElement.clientHeight;
+      if (!width || !height) return;
+      const scale = Math.min(media.clientWidth / width, media.clientHeight / height);
+      liveHero.style.width = `${width}px`;
+      liveHero.style.height = `${height}px`;
+      liveHero.style.setProperty("--hero-scale", scale);
+      liveHero.style.setProperty("--hero-left", `${(media.clientWidth - width * scale) / 2}px`);
+      liveHero.style.setProperty("--hero-top", `${(media.clientHeight - height * scale) / 2}px`);
     }
 
     function showLiveHero(active) {
@@ -445,14 +454,12 @@
         iframe.inert = true;
         iframe.setAttribute("aria-hidden", "true");
         iframe.setAttribute("sandbox", "allow-scripts");
-        iframe.setAttribute("scrolling", "no");
         iframe.referrerPolicy = "no-referrer";
         iframe.addEventListener("load", () => {
-          window.setTimeout(() => {
-            if (liveHero !== iframe) return;
-            heroReady = true;
-            iframe.classList.toggle("is-visible", hovered || focused);
-          }, Number(card.dataset.heroIntro) || 0);
+          if (liveHero !== iframe) return;
+          heroReady = true;
+          canvas.hidden = true;
+          iframe.classList.toggle("is-visible", hovered || focused);
         }, { once: true });
         liveHero = iframe;
         iframe.src = card.dataset.liveHero;
@@ -476,8 +483,8 @@
       const delta = Math.min(40, now - (previousTime || now - 16)) / 500;
       previousTime = now;
       progress = reducedMotion ? target : progress + Math.sign(target - progress) * Math.min(Math.abs(target - progress), delta);
-      canvas.hidden = progress === 0;
-      if (progress > 0 && alternate.complete && alternate.naturalWidth) {
+      canvas.hidden = progress === 0 || heroReady;
+      if (!canvas.hidden && alternate?.complete && alternate.naturalWidth) {
         const width = media.clientWidth;
         const height = media.clientHeight;
         if (width < 1 || height < 1) return;
@@ -504,8 +511,7 @@
           }
           preview.clip();
         }
-        const zoom = alternate === thumbnail ? 1.26 : 1;
-        const fit = Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight) * zoom;
+        const fit = Math.max(width / alternate.naturalWidth, height / alternate.naturalHeight);
         const imageWidth = alternate.naturalWidth * fit;
         const imageHeight = alternate.naturalHeight * fit;
         preview.drawImage(alternate, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
@@ -516,17 +522,25 @@
     }
 
     function queuePreview() {
-      if (card.dataset.preview && !alternate.hasAttribute("src")) alternate.src = card.dataset.preview;
+      if (!alternate || heroReady) return;
+      if (!alternate.hasAttribute("src")) alternate.src = card.dataset.preview;
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
     function updatePreview() {
-      queuePreview();
-      showLiveHero(hovered || focused);
+      const active = hovered || focused;
+      showLiveHero(active);
+      if (active) {
+        queuePreview();
+        return;
+      }
+      cancelAnimationFrame(frame);
+      frame = previousTime = progress = 0;
+      canvas.hidden = true;
     }
 
     canvas.hidden = true;
-    alternate.addEventListener("load", () => { if (hovered || focused) queuePreview(); });
+    alternate?.addEventListener("load", () => { if (hovered || focused) queuePreview(); });
     card.addEventListener("pointerenter", event => {
       if (event.pointerType === "touch") return;
       hovered = true;
