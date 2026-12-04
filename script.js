@@ -111,8 +111,6 @@
   const aboutSection = document.getElementById("about");
   const signatureSvg = document.getElementById("signature-svg");
   const narrativeTrack = document.getElementById("narrative-track");
-  const narrativeMid = document.getElementById("narrative-mid");
-  const narrativeEnd = document.getElementById("narrative-end");
   const contactFooter = document.getElementById("contact");
 
   const projectModal = document.getElementById("project-modal");
@@ -400,7 +398,6 @@
   }, { root: scrollViewport, threshold: 0.3 });
   sigObserver.observe(aboutSection);
 
-  let currentMorphState = 0;
   let narrativeProgress = 0;
 
   function updateScrollState() {
@@ -416,16 +413,11 @@
     scrollRailFill.setAttribute("y2", String(8 + ratio * 184));
     mobileTopRing.style.strokeDashoffset = String(125.6 * (1 - ratio));
 
-    // Sticky narrative morph
+    // Move the headline gently through the pinned scene.
     const trackTop = narrativeTrack.offsetTop;
     const trackRange = Math.max(1, narrativeTrack.offsetHeight - window.innerHeight);
     narrativeProgress = Math.max(0, Math.min(1, (top - trackTop) / trackRange));
-    const nextMorph = narrativeProgress > 0.5 ? 1 : 0;
-    if (nextMorph !== currentMorphState) {
-      currentMorphState = nextMorph;
-      narrativeMid.textContent = nextMorph ? "WITH A" : "WITH";
-      narrativeEnd.textContent = nextMorph ? "HUMAN TOUCH" : "PURPOSE";
-    }
+    narrativeTrack.style.setProperty("--narrative-lift", `${reducedMotion ? 0 : 20 - narrativeProgress * 40}px`);
 
     // Footer clock label morph
     const footerVisible = top + window.innerHeight * 0.55 >= contactFooter.offsetTop;
@@ -776,47 +768,47 @@
       });
     }
 
-    // 4. Sticky Narrative Wipe & Radial Warp Rays
+    // 4. A soft field of light expands around the pinned headline.
     const trackTop = narrativeTrack.offsetTop;
     const trackEnd = trackTop + narrativeTrack.offsetHeight;
     if (scrollTop + h > trackTop && scrollTop < trackEnd && footerFade < 0.95) {
-      const p = narrativeProgress;
-      const wipeAlpha = Math.sin(Math.min(1, p) * Math.PI) * (1 - footerFade * 0.7);
+      const p = reducedMotion ? 0.5 : narrativeProgress;
+      const wipeAlpha = Math.sin(p * Math.PI) * (1 - footerFade);
       if (wipeAlpha > 0.01) {
         ctx.save();
-        ctx.globalAlpha = Math.min(1, wipeAlpha * 1.15);
+        ctx.globalAlpha = wipeAlpha;
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const radius = Math.hypot(w, h) * 0.58;
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        glow.addColorStop(0, isLight ? "#e8eaff" : "#121b39");
+        glow.addColorStop(0.48, isLight ? "#dce4f1" : "#172550");
+        glow.addColorStop(1, isLight ? "rgba(239,242,255,0)" : "rgba(15,17,17,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
 
-        // Angled polygonal royal-blue sweep
-        const sweepGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
-        sweepGrad.addColorStop(0, isLight ? "#cde5fb" : "#0b247a");
-        sweepGrad.addColorStop(0.55, isLight ? "#9ec8f2" : "#06154a");
-        sweepGrad.addColorStop(1, isLight ? "#fbfaf4" : "#0f1111");
-        ctx.fillStyle = sweepGrad;
-        ctx.beginPath();
-        const r = (0.25 + p * 0.95) * Math.hypot(w, h) * 0.55;
-        for (let i = 0; i < 6; i++) {
-          const ang = (i * Math.PI) / 3 + p * 1.1;
-          const px = w * 0.5 + Math.cos(ang) * r;
-          const py = h * 0.5 + Math.sin(ang) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // Radial warp-speed streaks
-        const rays = 120;
+        const palette = isLight ? ["74,96,181", "96,97,171"] : ["120,157,255", "115,130,228", "141,198,243"];
+        const rays = reducedMotion ? 22 : 48;
         for (let i = 0; i < rays; i++) {
-          const ang = (i / rays) * Math.PI * 2 + p * 0.65;
-          const innerR = 45 + ((i * 47) % 230) + p * 180;
-          const outerR = innerR + 80 + p * 440 + (i % 7) * 28;
-          ctx.strokeStyle = isLight
-            ? ['rgba(37,99,235,0.52)', 'rgba(99,102,241,0.48)', 'rgba(16,185,129,0.4)'][i % 3]
-            : ['rgba(56,189,248,0.82)', 'rgba(99,102,241,0.78)', 'rgba(236,72,153,0.62)', 'rgba(255,255,255,0.45)'][i % 4];
-          ctx.lineWidth = i % 5 === 0 ? 2.2 : 0.8;
+          const angle = (i + (i % 5) * 0.13) / rays * Math.PI * 2 + p * 0.17;
+          const dx = Math.cos(angle) * w;
+          const dy = Math.sin(angle) * h;
+          const start = 0.28 + ((i * 13) % 19) * 0.013 + p * 0.09;
+          const end = start + 0.09 + (i % 7) * 0.028;
+          const fromX = cx + dx * start;
+          const fromY = cy + dy * start;
+          const toX = cx + dx * end;
+          const toY = cy + dy * end;
+          const rgb = palette[i % palette.length];
+          const streak = ctx.createLinearGradient(fromX, fromY, toX, toY);
+          streak.addColorStop(0, `rgba(${rgb},0)`);
+          streak.addColorStop(0.68, `rgba(${rgb},${0.16 + (i % 5) * 0.075})`);
+          streak.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.strokeStyle = streak;
+          ctx.lineWidth = i % 8 === 0 ? 1.7 : 0.85;
           ctx.beginPath();
-          ctx.moveTo(w * 0.5 + Math.cos(ang) * innerR, h * 0.5 + Math.sin(ang) * innerR);
-          ctx.lineTo(w * 0.5 + Math.cos(ang) * outerR, h * 0.5 + Math.sin(ang) * outerR);
+          ctx.moveTo(fromX, fromY);
+          ctx.lineTo(toX, toY);
           ctx.stroke();
         }
         ctx.restore();

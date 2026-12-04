@@ -731,7 +731,8 @@ img {
 /* 4. STICKY NARRATIVE TRANSITION */
 .narrative-track {
   position: relative;
-  height: 480vh;
+  height: 245svh;
+  --narrative-lift: 0px;
 }
 
 .narrative-sticky {
@@ -747,19 +748,24 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 9vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  color: var(--l1);
+  transform: translateY(var(--narrative-lift));
 }
 
-.narrative-line {
-  font-family: var(--font-sans);
-  font-size: clamp(2.5rem, 7.6svw, 6.4rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: var(--l1);
-  transition: opacity 220ms ease;
+.narrative-stage span:last-child {
+  color: #aab6f3;
+  font-weight: 500;
+}
+
+.light .narrative-stage span:last-child {
+  color: #384786;
 }
 
 /* 5. FOOTER / CONTACT */
@@ -1205,10 +1211,6 @@ img {
     display: inline-flex;
   }
 
-  .narrative-line {
-    font-size: clamp(3.5rem, 6.8svw, 6.4rem);
-  }
-
   .contact-footer {
     height: 100vh;
     padding: 64px;
@@ -1292,6 +1294,9 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .narrative-track { height: 68svh; }
+  .narrative-sticky { position: relative; height: 100%; }
+
   *,
   *::before,
   *::after {
