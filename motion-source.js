@@ -41,18 +41,28 @@ rim.position.set(400, -180, -260);
 scene.add(rim);
 
 let camera;
-const pointer = { x: 0, y: 0 };
+const pointer = { x: 0, y: 0, inside: false };
 window.addEventListener('pointermove', e => {
   pointer.x = (e.clientX / Math.max(1, innerWidth) - 0.5) * 2;
   pointer.y = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
+  pointer.inside = e.pointerType !== 'touch';
 }, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { pointer.inside = false; });
+window.addEventListener('blur', () => { pointer.inside = false; });
 
 const models = {};
 window.portfolioThreeReady = { hello: false, taste: false };
 const loader = new GLTFLoader();
 const transitionScene = new THREE.Scene();
 const transitionCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 5000);
-transitionCamera.position.z = 22;
+transitionCamera.position.z = 32;
+const transitionLookAt = new THREE.Vector3();
+const lightRay = new THREE.Raycaster();
+const lightPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const lightHit = new THREE.Vector3();
+const lightPointer = new THREE.Vector2();
+const lightRestAngle = Math.atan2(9, 4);
+let lightAngle = lightRestAngle;
 const cursorPivot = new THREE.Group();
 const cursorSpin = new THREE.Group();
 const cursorMount = new THREE.Group();
@@ -123,7 +133,17 @@ function renderTransition(now, scroll, width, height) {
   const shrinkStart = Math.min(height, shrinkEnd + height);
   const shrink = 1 - THREE.MathUtils.smoothstep(top, shrinkEnd, shrinkStart);
   const growth = THREE.MathUtils.smoothstep((middle - top - margin) / height, 0, 1);
-  const worldHeight = 44 * Math.tan(THREE.MathUtils.degToRad(75) / 2);
+  const desktop = width >= 1024;
+  const pan = desktop && pointer.inside ? 1.4 : 0;
+  const lag = desktop && pointer.inside ? 0.18 : 0.05;
+  transitionCamera.position.x = THREE.MathUtils.lerp(transitionCamera.position.x, -pointer.x * pan, lag);
+  transitionCamera.position.y = THREE.MathUtils.lerp(transitionCamera.position.y, -pointer.y * pan * 0.6, lag);
+  const footerDistance = THREE.MathUtils.clamp((footer.offsetTop - scroll) / height, 0, 1);
+  transitionCamera.position.z = THREE.MathUtils.lerp(24, 32, footerDistance);
+  transitionLookAt.set(-transitionCamera.position.x * 0.12, -transitionCamera.position.y * 0.12, 0);
+  transitionCamera.lookAt(transitionLookAt);
+  transitionCamera.updateMatrixWorld();
+  const worldHeight = 2 * transitionCamera.position.length() * Math.tan(THREE.MathUtils.degToRad(transitionCamera.fov) / 2);
   const screenY = shrink === 0 ? Math.max(middle, top + margin)
     : shrink < 1 ? middle : Math.min(middle, bottom - margin);
   cursorPivot.position.y = (0.5 - screenY / height) * worldHeight;
@@ -142,8 +162,18 @@ function renderTransition(now, scroll, width, height) {
   cursorUniforms.iTime.value = 2 * THREE.MathUtils.clamp((height - top) / (height * 9), 0, 1);
   cursorUniforms.uStripeReveal.value = reveal;
   cursorUniforms.uOpacity.value = 1;
-  if (width >= 1024) cursorUniforms.uLight.value.set(4 + pointer.x * 3, 9 - pointer.y * 3, 0.5);
-  else cursorUniforms.uLight.value.set(4, 9, 0.5);
+  let targetAngle = lightRestAngle;
+  if (desktop && pointer.inside) {
+    lightPointer.set(pointer.x, -pointer.y);
+    lightRay.setFromCamera(lightPointer, transitionCamera);
+    if (lightRay.ray.intersectPlane(lightPlane, lightHit) && Math.hypot(lightHit.x, lightHit.y) > 1e-3) {
+      targetAngle = Math.atan2(-lightHit.y, -lightHit.x);
+    }
+  }
+  const turn = targetAngle - lightAngle;
+  lightAngle += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-6 * dt));
+  const lightRadius = Math.hypot(4, 9);
+  cursorUniforms.uLight.value.set(lightRadius * Math.cos(lightAngle), lightRadius * Math.sin(lightAngle), 0.5);
   renderer.autoClear = false;
   renderer.clearDepth();
   renderer.render(transitionScene, transitionCamera);
@@ -190,6 +220,8 @@ function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
   transitionCamera.aspect = w / h;
+  const horizontalFov = THREE.MathUtils.degToRad(w >= 1024 ? 60 : 38);
+  transitionCamera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(horizontalFov / 2) / transitionCamera.aspect));
   transitionCamera.updateProjectionMatrix();
   camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 1, 5000);
   camera.position.z = 1500;

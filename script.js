@@ -673,6 +673,8 @@
   halftoneContext.fillStyle = "#fff";
   halftoneContext.fillRect(1, 1, 1.8, 1.8);
   const stickerDots = stickerContext.createPattern(halftoneTile, "repeat");
+  const backdropLayer = document.createElement("canvas");
+  const backdropContext = backdropLayer.getContext("2d");
   const narrativeStickers = [
     { kind: "star", x: 0.60, y: 0.11, size: 21, phase: 1.6 },
     { kind: "smiley", x: 0.72, y: 0.19, size: 22, phase: 3.3 },
@@ -690,6 +692,24 @@
     { x: 0.66, y: 0.24, color: "105,182,213", rate: 0.58 },
     { x: 0.82, y: 0.77, color: "154,121,207", rate: 0.92 }
   ];
+
+  function drawDottedGlow(w, h) {
+    if (backdropLayer.width !== w || backdropLayer.height !== h) {
+      backdropLayer.width = w;
+      backdropLayer.height = h;
+      const glow = backdropContext.createRadialGradient(w * 0.36, h * 1.03, 0, w * 0.36, h * 1.03, Math.hypot(w, h) * 0.63);
+      glow.addColorStop(0, "rgba(31,38,225,0.44)");
+      glow.addColorStop(0.43, "rgba(23,32,193,0.17)");
+      glow.addColorStop(1, "rgba(23,32,193,0)");
+      backdropContext.fillStyle = glow;
+      backdropContext.fillRect(0, 0, w, h);
+      backdropContext.globalCompositeOperation = "destination-in";
+      backdropContext.fillStyle = backdropContext.createPattern(halftoneTile, "repeat");
+      backdropContext.fillRect(0, 0, w, h);
+      backdropContext.globalCompositeOperation = "source-over";
+    }
+    ctx.drawImage(backdropLayer, 0, 0);
+  }
 
   function drawDitheredStickers(w, h, time, progress) {
     const size = stickerLayer.width;
@@ -764,6 +784,7 @@
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = transitionDots;
     ctx.fillRect(0, 0, w, h);
+    if (!isLight) drawDottedGlow(w, h);
     ctx.globalAlpha *= 0.7;
     drawDitheredStickers(w, h, time, progress);
     for (const { x, y, color, rate } of dotClusters) {
