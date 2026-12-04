@@ -2,11 +2,14 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import Lenis from 'lenis';
+import cursorAsset from './model/cursor.glb';
+import { vertexShader, fragmentShader } from './cursor-shader.js';
 
 const viewport = document.getElementById('main-scroll');
 const content = document.querySelector('.page-flow');
 const canvas = document.getElementById('model-canvas');
 const footer = document.getElementById('contact');
+const narrative = document.getElementById('narrative-track');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const lenis = new Lenis({
@@ -47,6 +50,105 @@ window.addEventListener('pointermove', e => {
 const models = {};
 window.portfolioThreeReady = { hello: false, taste: false };
 const loader = new GLTFLoader();
+const transitionScene = new THREE.Scene();
+const transitionCamera = new THREE.PerspectiveCamera(75, 1, 0.1, 5000);
+transitionCamera.position.z = 22;
+const cursorPivot = new THREE.Group();
+const cursorSpin = new THREE.Group();
+const cursorMount = new THREE.Group();
+cursorPivot.rotation.z = Math.PI / 4;
+cursorMount.rotation.z = -Math.PI / 4;
+cursorPivot.add(cursorSpin);
+cursorSpin.add(cursorMount);
+transitionScene.add(cursorPivot);
+
+const cursorUniforms = {
+  iResolution: { value: new THREE.Vector3(1, 1, 1) },
+  iTime: { value: 0 },
+  uScrollDuration: { value: 2 },
+  uOpacity: { value: 1 },
+  uAccentColor: { value: new THREE.Color('#009dff') },
+  uStripeColorA: { value: new THREE.Color('#009dff') },
+  uStripeColorB: { value: new THREE.Color('#64c3ff') },
+  uStripeReveal: { value: 0 },
+  uLight: { value: new THREE.Vector3(4, 9, 0.5) },
+  uShininess: { value: 100 },
+  uDiffuseness: { value: 0.05 },
+  uSpecularStrength: { value: 1.2 },
+  uFresnelPower: { value: 3 },
+  uFresnelStrength: { value: 0.72 },
+  uFresnelSideDir: { value: new THREE.Vector3(-1, 1, -1) }
+};
+const transitionMaterial = new THREE.ShaderMaterial({
+  vertexShader,
+  fragmentShader,
+  uniforms: cursorUniforms,
+  transparent: true,
+  depthWrite: false,
+  toneMapped: false
+});
+
+let transitionCursor;
+let cursorRadius = 1;
+let cursorScale;
+let previousFrame;
+loader.load(cursorAsset, ({ scene: asset }) => {
+  asset.updateMatrixWorld(true);
+  const original = asset.getObjectByProperty('isMesh', true);
+  if (!original) return;
+  const geometry = original.geometry.clone().applyMatrix4(original.matrixWorld);
+  geometry.center();
+  geometry.computeBoundingSphere();
+  cursorRadius = geometry.boundingSphere.radius;
+  transitionCursor = new THREE.Mesh(geometry, transitionMaterial);
+  transitionCursor.frustumCulled = false;
+  cursorMount.add(transitionCursor);
+  renderer.compile(transitionScene, transitionCamera);
+  window.portfolioThreeReady.transition = true;
+}, undefined, error => console.warn('Scroll cursor model failed to load', error));
+
+function renderTransition(now, scroll, width, height) {
+  if (!transitionCursor || reduceMotion.matches) return;
+  const top = narrative.offsetTop - scroll;
+  const sectionHeight = narrative.offsetHeight;
+  const bottom = top + sectionHeight;
+  const margin = 120;
+  if (top > height + 480 || bottom < -height * 0.15) {
+    cursorScale = undefined;
+    return;
+  }
+  const dt = Math.min((now - (previousFrame || now)) / 1000, 0.05);
+  const middle = height / 2;
+  const shrinkEnd = middle + margin - sectionHeight;
+  const shrinkStart = Math.min(height, shrinkEnd + height);
+  const shrink = 1 - THREE.MathUtils.smoothstep(top, shrinkEnd, shrinkStart);
+  const growth = THREE.MathUtils.smoothstep((middle - top - margin) / height, 0, 1);
+  const worldHeight = 44 * Math.tan(THREE.MathUtils.degToRad(75) / 2);
+  const screenY = shrink === 0 ? Math.max(middle, top + margin)
+    : shrink < 1 ? middle : Math.min(middle, bottom - margin);
+  cursorPivot.position.y = (0.5 - screenY / height) * worldHeight;
+  const rest = 0.1;
+  const peak = Math.hypot(worldHeight * width / height, worldHeight) * 1.64 / cursorRadius;
+  const target = THREE.MathUtils.lerp(THREE.MathUtils.lerp(rest, peak, growth), rest, shrink);
+  cursorScale = cursorScale === undefined ? target : THREE.MathUtils.damp(cursorScale, target, 32, dt);
+  transitionCursor.scale.setScalar(cursorScale);
+  const reveal = THREE.MathUtils.clamp((cursorScale - rest) / (peak - rest), 0, 1);
+  cursorSpin.rotation.y = Math.PI * (shrink > 0
+    ? 1 + THREE.MathUtils.clamp((shrink - 0.6) / 0.4, 0, 1)
+    : Math.min(reveal / 0.4, 1));
+  const dpr = renderer.getPixelRatio();
+  cursorUniforms.iResolution.value.set(width * dpr, height * dpr, 1);
+  // The reference maps the warp shader over eight viewports.
+  cursorUniforms.iTime.value = 2 * THREE.MathUtils.clamp((height - top) / (height * 9), 0, 1);
+  cursorUniforms.uStripeReveal.value = reveal;
+  cursorUniforms.uOpacity.value = 1;
+  if (width >= 1024) cursorUniforms.uLight.value.set(4 + pointer.x * 3, 9 - pointer.y * 3, 0.5);
+  else cursorUniforms.uLight.value.set(4, 9, 0.5);
+  renderer.autoClear = false;
+  renderer.clearDepth();
+  renderer.render(transitionScene, transitionCamera);
+  renderer.autoClear = true;
+}
 
 function material() {
   return new THREE.MeshPhysicalMaterial({
@@ -87,6 +189,8 @@ function loadModel(name, url) {
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
+  transitionCamera.aspect = w / h;
+  transitionCamera.updateProjectionMatrix();
   camera = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 1, 5000);
   camera.position.z = 1500;
   camera.lookAt(0, 0, 0);
@@ -104,10 +208,10 @@ resize();
 if (location.protocol !== 'file:') {
   loadModel('hello', './model/hello.gltf');
   loadModel('taste', './model/cnt.gltf');
-  loadModel('cursor', './model/cursor.glb');
 }
+loadModel('cursor', cursorAsset);
 
-function frame() {
+function frame(now) {
   const h = innerHeight;
   const scroll = viewport.scrollTop;
   const exit = THREE.MathUtils.clamp(scroll / (h * 0.84), 0, 1);
@@ -132,6 +236,8 @@ function frame() {
     model.group.rotation.z = (cursor ? Math.PI / 4 : -0.035) - travel * 0.15;
   }
   renderer.render(scene, camera);
+  renderTransition(now, scroll, innerWidth, h);
+  previousFrame = now;
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

@@ -727,7 +727,6 @@ img {
 .narrative-track {
   position: relative;
   height: 310svh;
-  --narrative-lift: 24px;
   --narrative-title: 0;
 }
 
@@ -747,27 +746,21 @@ img {
   text-align: center;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(2.3rem, 9vw, 7.5rem);
+  font-size: 7.2svw;
   font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.055em;
+  font-variation-settings: "wdth" 120;
+  line-height: 1;
+  text-transform: uppercase;
   color: var(--l1);
-  transform: translateY(var(--narrative-lift));
   opacity: var(--narrative-title);
 }
 
 .narrative-track.is-lit .narrative-stage {
   color: #fff;
-  text-shadow: 0 2px 24px #071329;
 }
 
-.narrative-stage span:last-child {
-  color: #aab6f3;
-  font-weight: 500;
-}
-
-.light .narrative-track:not(.is-lit) .narrative-stage span:last-child {
-  color: #384786;
+@media (min-width: 1024px) {
+  .narrative-stage { font-size: 6.8svw; }
 }
 
 /* 5. FOOTER / CONTACT */
@@ -1299,7 +1292,7 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .narrative-track { height: 68svh; }
   .narrative-sticky { position: relative; height: 100%; }
-  .narrative-stage { opacity: 1; transform: none; }
+  .narrative-stage { opacity: 1; }
 
   *,
   *::before,

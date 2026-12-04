@@ -141,9 +141,9 @@
     const h = window.innerHeight;
     const pad = w >= 1024 ? 56.5 : 16.5;
     const inner = Math.max(100, w - pad * 2);
-    const xs = w >= 640
+    const xs = w >= 1024
       ? [pad, pad + inner / 3, pad + (inner * 2) / 3, w - pad]
-      : [pad, w - pad];
+      : [pad, w / 2, w - pad];
     const ys = [Math.round(h * 0.333), Math.round(h * 0.68)];
     const gap = 12;
 
@@ -422,9 +422,9 @@
     const trackTop = narrativeTrack.offsetTop;
     const trackRange = Math.max(1, narrativeTrack.offsetHeight - window.innerHeight);
     narrativeProgress = Math.max(0, Math.min(1, (top - trackTop) / trackRange));
-    const titleOpacity = easeRange(0.23, 0.37, narrativeProgress) * (1 - easeRange(0.82, 1, narrativeProgress));
+    const scrollIntoScene = (top - trackTop) / Math.max(1, window.innerHeight);
+    const titleOpacity = easeRange(-0.16, 0.04, scrollIntoScene) * (1 - easeRange(0.82, 1, narrativeProgress));
     narrativeTrack.style.setProperty("--narrative-title", titleOpacity);
-    narrativeTrack.style.setProperty("--narrative-lift", `${24 - narrativeProgress * 34}px`);
     narrativeTrack.classList.toggle("is-lit", !reducedMotion && narrativeProgress >= 0.24);
 
     // Footer clock label morph
@@ -659,11 +659,27 @@
   const pointerFace = new Path2D("M -37 -39 Q -42 -41 -41 -36 L -14 41 Q -12 46 -10 41 L 1 12 Q 2 8 7 6 L 37 -1 Q 42 -3 38 -5 Z");
   const pointerGlint = new Path2D("M -38 -38 Q -24 -33 35 -7 Q 39 -5 38 -3");
   const dotTile = document.createElement("canvas");
-  dotTile.width = dotTile.height = 11;
+  dotTile.width = dotTile.height = 15;
   const dotContext = dotTile.getContext("2d");
-  dotContext.fillStyle = "rgba(96,137,219,0.38)";
-  dotContext.fillRect(5, 5, 1, 1);
+  dotContext.fillStyle = "#181f24";
+  dotContext.fillRect(11, 7, 1.5, 1.5);
   const transitionDots = ctx.createPattern(dotTile, "repeat");
+  const stickerLayer = document.createElement("canvas");
+  stickerLayer.width = stickerLayer.height = 112;
+  const stickerContext = stickerLayer.getContext("2d");
+  const halftoneTile = document.createElement("canvas");
+  halftoneTile.width = halftoneTile.height = 4;
+  const halftoneContext = halftoneTile.getContext("2d");
+  halftoneContext.fillStyle = "#fff";
+  halftoneContext.fillRect(1, 1, 1.8, 1.8);
+  const stickerDots = stickerContext.createPattern(halftoneTile, "repeat");
+  const narrativeStickers = [
+    { kind: "star", x: 0.60, y: 0.11, size: 21, phase: 1.6 },
+    { kind: "smiley", x: 0.72, y: 0.19, size: 22, phase: 3.3 },
+    { kind: "heart", x: 0.93, y: 0.08, size: 22, phase: 0.4 },
+    { kind: "stamp", x: 0.43, y: 0.80, size: 24, phase: 2.8 },
+    { kind: "code", x: 0.69, y: 0.86, size: 25, phase: 0.9 }
+  ];
   const streakSeeds = Array.from({ length: 90 }, (_, index) => {
     const seed = Math.sin(index * 67.743 + 4.19) * 18739.329;
     return seed - Math.floor(seed);
@@ -674,6 +690,26 @@
     { x: 0.66, y: 0.24, color: "105,182,213", rate: 0.58 },
     { x: 0.82, y: 0.77, color: "154,121,207", rate: 0.92 }
   ];
+
+  function drawDitheredStickers(w, h, time, progress) {
+    const size = stickerLayer.width;
+    for (const { kind, x, y, size: radius, phase } of narrativeStickers) {
+      const art = stickerArt[kind];
+      if (!art.complete || !art.naturalWidth) continue;
+      stickerContext.clearRect(0, 0, size, size);
+      stickerContext.save();
+      stickerContext.translate(size / 2, size / 2);
+      stickerContext.rotate(Math.sin(time * 0.65 + phase) * 0.3);
+      stickerContext.drawImage(art, -radius, -radius, radius * 2, radius * 2);
+      stickerContext.restore();
+      stickerContext.globalCompositeOperation = "destination-in";
+      stickerContext.fillStyle = stickerDots;
+      stickerContext.fillRect(0, 0, size, size);
+      stickerContext.globalCompositeOperation = "source-over";
+      ctx.drawImage(stickerLayer, w * x + Math.sin(time * 0.8 + phase) * 18 - size / 2,
+        h * (y - progress * 0.12) + Math.cos(time * 0.7 + phase) * 24 - size / 2);
+    }
+  }
 
   function drawPointer(expansion, scale, time) {
     ctx.rotate(-0.10 + expansion * 0.24 + Math.sin(time * 1.5) * 0.035 * (1 - expansion));
@@ -721,28 +757,31 @@
     const active = (1 - easeRange(0.89, 1, progress));
     const radius = Math.hypot(w, h);
     const warp = easeRange(0.38, 0.67, progress) * active;
+    const useModel = window.portfolioThreeReady?.transition;
     ctx.save();
-    ctx.globalAlpha = active * (1 - warp);
-    const background = ctx.createRadialGradient(cx, cy * 0.7, 12, cx, cy, radius * 0.55);
-    background.addColorStop(0, "#111722");
-    background.addColorStop(0.58, "#0e121a");
-    background.addColorStop(1, "#0b0e13");
-    ctx.fillStyle = background;
+    ctx.globalAlpha = active;
+    ctx.fillStyle = isLight ? "#fbfaf4" : "#0f1111";
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = transitionDots;
     ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha *= 0.7;
+    drawDitheredStickers(w, h, time, progress);
     for (const { x, y, color, rate } of dotClusters) {
-      const clusterX = Math.round((x * w + Math.sin(time * rate) * 18) / 11) * 11 + 5;
-      const clusterY = Math.round((y * h + Math.cos(time * rate) * 15) / 11) * 11 + 5;
+      const clusterX = Math.round((x * w + Math.sin(time * rate) * 18) / 15) * 15 + 11;
+      const clusterY = Math.round((y * h + Math.cos(time * rate) * 15) / 15) * 15 + 7;
       for (let row = -4; row <= 4; row++) {
         for (let column = -4; column <= 4; column++) {
           const amount = 1 - Math.hypot(column, row) / 5;
           if (amount <= 0) continue;
           const pulse = 0.55 + Math.sin(time * 2 + row * 4 + column * 5) * 0.35;
           ctx.fillStyle = `rgba(${color},${amount * pulse})`;
-          ctx.fillRect(clusterX + column * 11, clusterY + row * 11, 1.4, 1.4);
+          ctx.fillRect(clusterX + column * 15, clusterY + row * 15, 1, 1);
         }
       }
+    }
+    if (useModel) {
+      ctx.restore();
+      return;
     }
     ctx.globalAlpha = warp * 0.94;
     ctx.fillStyle = isLight ? "#12192f" : "#040713";
