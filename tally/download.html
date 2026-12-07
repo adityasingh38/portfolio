@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download · tally — Automatic expense tracker</title>
+  <meta name="description"
+    content="Get Tally for Android, join the iOS TestFlight queue, or open the interactive mobile app preview right in your browser." />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/tally-mascot-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <script src="./assets/gsap.min.js"></script>
+  <script>
+    try {
+      if (sessionStorage.getItem('tallyPageWipePending') === '1') {
+        sessionStorage.removeItem('tallyPageWipePending');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('tally-intro-wipe-pending');
+        }
+      }
+    } catch (_) { }
+  </script>
+
+  <style>
+    :root {
+      --red: #FF5436;
+      --red-hover: #e04427;
+      --red-soft: rgba(255, 84, 54, 0.14);
+      --acid: #D4FF2E;
+      --green: #7BD389;
+      --cream: #f5f0e8;
+      --cream-card: #f8f7f1;
+      --butter: #fff0c4;
+      --blush: #ffd7cf;
+      --ink: #16150f;
+      --ink-dim: #5d5b51;
+      --bg: #09090b;
+      --surface: #15160E;
+      --card: #181A12;
+      --line: rgba(233, 255, 208, 0.11);
+      --line-strong: rgba(233, 255, 208, 0.22);
+      --text: #F2F3EC;
+      --dim: #9DA08F;
+      --faint: #63655A;
+      --frost: rgba(14, 15, 12, 0.85);
+      --frost-border: rgba(233, 255, 208, 0.12);
+      --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Extrafazant Dynamic Expanding Ribbon Transition */
+    .tally-page-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      pointer-events: none;
+      overflow: clip;
+      visibility: hidden;
+    }
+
+    .tally-page-wipe.is-active {
+      visibility: visible;
+      pointer-events: auto;
+      touch-action: none;
+    }
+
+    html.tally-intro-wipe-pending .tally-page-wipe {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    html.tally-intro-wipe-pending .transition__svg path {
+      stroke-width: 360px;
+    }
+
+    .transition__shape {
+      width: 100%;
+      height: 100%;
+      color: var(--red, #FF5436);
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .transition__svg {
+      width: 130%;
+      height: 130%;
+      position: absolute;
+      top: -15%;
+      left: -15%;
+    }
+
+    .transition__svg path {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tally-page-wipe {
+        display: none;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ========================================================
+       STICKY FROSTED PILL NAV (Matches landing/index.html)
+       ======================================================== */
+    .nav-wrap {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--frost);
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      border: 1px solid var(--frost-border);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+      border-radius: 999px;
+      padding: 8px 10px 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mascot {
+      position: relative;
+      display: block;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      pointer-events: none;
+      transition: transform 160ms var(--ease-bounce);
+    }
+
+    .nav-brand:hover .brand-mascot {
+      transform: scale(1.08) rotate(4deg);
+    }
+
+    .brand-mascot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mascot-pupil {
+      position: absolute;
+      top: 58%;
+      width: 16.5%;
+      height: 23.5%;
+      border-radius: 50%;
+      background: #130F0D;
+      transform: translate(-50%, -50%);
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .mascot-pupil::before {
+      content: "";
+      position: absolute;
+      top: -2%;
+      left: -7%;
+      width: 45%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #FFF9F0;
+    }
+
+    .mascot-pupil.left {
+      left: 32%;
+    }
+
+    .mascot-pupil.right {
+      left: 67%;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .nav-mid {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill-red {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--red);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(255, 84, 54, 0.35);
+      transition: transform 160ms var(--ease-out), background 150ms ease, box-shadow 150ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill-red:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 84, 54, 0.45);
+    }
+
+    .btn-pill-red:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pill-red:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Full-screen halftone intro */
+    .hero-band {
+      position: relative;
+      min-height: 100svh;
+      padding: 112px 0 68px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-band::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(9, 9, 11, 0.98) 0%, rgba(9, 9, 11, 0.9) 35%, rgba(9, 9, 11, 0.16) 78%, rgba(9, 9, 11, 0.04) 100%);
+    }
+
+    .hero-band>.wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-grid {
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 540px;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 7.5vw, 96px);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      color: var(--text);
+      margin-bottom: 20px;
+      white-space: nowrap;
+    }
+
+    .hero-h1 .red {
+      color: var(--red);
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: rgba(242, 243, 236, 0.84);
+      max-width: 470px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn-hero {
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    .btn-hero-os {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(233, 255, 208, 0.22);
+      background: #0d0e0a;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out), box-shadow 180ms ease;
+    }
+
+    .btn-hero-os:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(255, 84, 54, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-os:active {
+      transform: scale(0.97);
+    }
+
+    .os-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .os-coming-sticker {
+      position: absolute;
+      top: -22px;
+      right: -14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FF6347 0%, #FF5436 55%, #E5391D 100%);
+      color: #FFFFFF;
+      padding: 4px 10px 4px 7px;
+      border-radius: 999px;
+      border: 2.2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px) scale(0.82) rotate(-6deg);
+      transition: opacity 180ms ease, transform 340ms var(--ease-bounce);
+      z-index: 6;
+    }
+
+    .os-coming-sticker svg {
+      width: 13px;
+      height: 15px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .os-btn-wrap:hover .os-coming-sticker,
+    .os-btn-wrap:focus-within .os-coming-sticker,
+    .os-btn-wrap.is-peeking .os-coming-sticker {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-4deg);
+    }
+
+    .os-btn-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Animated halftone screen, inspired by Sagely's print-style dot effect. */
+    .halftone-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .halftone-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--faint);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--dim);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .nav-mid {
+        display: none;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .hero-band {
+        padding-top: 96px;
+      }
+
+      .hero-band::after {
+        background: linear-gradient(180deg, rgba(9, 9, 11, 0.98) 0%, rgba(9, 9, 11, 0.94) 68%, rgba(9, 9, 11, 0.12) 100%);
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="tally-page-wipe" aria-hidden="true">
+    <div class="transition__shape">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 1000" fill="none"
+        preserveAspectRatio="none" class="transition__svg">
+        <path
+          d="M43 259C296 11.5688 994 -3 922.994 498.259C851.988 999.517 281.229 1004.28 123 767C-35.2287 529.721 179 259 472 259C765 259 792 498.259 659 654C526 809.741 319 755 285 669.001C251 583.001 299 452 496 452C693 452 876.073 639.171 935 937.001"
+          stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <nav class="nav-bar">
+      <a href="./index.html" class="nav-brand" aria-label="Tally Home">
+        <span class="brand-mascot" aria-hidden="true">
+          <img src="./assets/tally-mascot-base.svg?v=11" alt="Tally mascot" />
+          <span class="mascot-pupil left"></span>
+          <span class="mascot-pupil right"></span>
+        </span>
+        <span class="nav-brand-text">tally</span>
+      </a>
+
+      <div class="nav-mid">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./index.html#how-it-works" class="nav-link">How it works</a>
+        <a href="./index.html#stash" class="nav-link">Stash</a>
+        <a href="./blog.html" class="nav-link">Blog</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="./index.html" class="btn-pill-red">Explore Tally</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- SCREEN 1: FULL-SCREEN HALFTONE INTRO -->
+    <section class="hero-band">
+      <div class="halftone-stage" aria-hidden="true">
+        <canvas id="heroHalftone"></canvas>
+      </div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-h1">
+              Get Tally on
+              <span class="red">your phone.</span>
+            </h1>
+            <p class="hero-lead">
+              Auto-reads bank &amp; UPI alerts right on Android, or runs fast manual logging + Gmail sync on iPhone.
+            </p>
+            <div class="hero-cta-row">
+              <div class="os-btn-wrap">
+                <a href="./download.html#android" class="btn-hero-os" data-os-btn="android"
+                  aria-label="Android — Coming soon">
+                  <svg class="os-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 0 0-.1521-.5676.416.416 0 0 0-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 0 0-.5677-.1521.4157.4157 0 0 0-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396" />
+                  </svg>
+                  <span>Android</span>
+                </a>
+                <div class="os-coming-sticker" aria-hidden="true">
+                  <svg viewBox="0 0 28 32" fill="none">
+                    <path
+                      d="M14 2 C17 8 23 11 22 20 C22 25 18 29 14 29 C10 29 6 25 6 20 C6 15 9 11 11 10 C10 13 12 15 13 14 C14 11 12 6 14 2Z"
+                      fill="#FFD166" />
+                    <path
+                      d="M14 15 C16 18 18 20 17 24 C17 26 15.5 27.5 14 27.5 C12.5 27.5 11 26 11 24 C11 21 13 18 14 15Z"
+                      fill="#FFF3B0" />
+                  </svg>
+                  <span>Coming soon</span>
+                </div>
+              </div>
+
+              <div class="os-btn-wrap">
+                <a href="./download.html#ios" class="btn-hero-os" data-os-btn="ios" aria-label="iOS — Coming soon">
+                  <svg class="os-btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+                  </svg>
+                  <span>iOS</span>
+                </a>
+                <div class="os-coming-sticker" aria-hidden="true">
+                  <svg viewBox="0 0 28 32" fill="none">
+                    <path
+                      d="M14 2 C17 8 23 11 22 20 C22 25 18 29 14 29 C10 29 6 25 6 20 C6 15 9 11 11 10 C10 13 12 15 13 14 C14 11 12 6 14 2Z"
+                      fill="#FFD166" />
+                    <path
+                      d="M14 15 C16 18 18 20 17 24 C17 26 15.5 27.5 14 27.5 C12.5 27.5 11 26 11 24 C11 21 13 18 14 15Z"
+                      fill="#FFF3B0" />
+                  </svg>
+                  <span>Coming soon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer style="margin-top:0;">
+        <span>© 2026 Tally · Built for the financially feral.</span>
+        <div class="footer-links">
+          <a href="./index.html">Home</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="mailto:singhdotaditya@gmail.com?subject=Tally%20Support">Email Support</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="./page-transition.js"></script>
+  <script src="./mascot-eyes.js"></script>
+  <script src="./halftone-dots.js"></script>
+  <script>
+    (function () {
+      const wraps = document.querySelectorAll('.os-btn-wrap');
+      wraps.forEach((wrap) => {
+        const btn = wrap.querySelector('[data-os-btn]');
+        if (!btn) return;
+        let timer = 0;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          wraps.forEach((w) => { if (w !== wrap) w.classList.remove('is-peeking'); });
+          wrap.classList.add('is-peeking');
+          clearTimeout(timer);
+          timer = setTimeout(() => wrap.classList.remove('is-peeking'), 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

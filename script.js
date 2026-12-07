@@ -11,8 +11,7 @@
       alt: "Tally website showing receipt breakdown cards",
       desc: "A personal finance experience that turns supported bank and UPI transaction alerts into automatic entries, category budgets, and candid monthly spending verdicts—zero manual logging required.",
       links: [
-        { label: "LIVE SITE ↗", href: "https://adityasingh38.github.io/tally/index.html", primary: true },
-        { label: "GITHUB ↗", href: "https://github.com/adityasingh38/tally", primary: false }
+        { label: "LIVE SITE ↗", href: "./tally/index.html", primary: true }
       ]
     },
     "surge": {

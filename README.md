@@ -4,7 +4,7 @@ A scroll-based design and engineering portfolio featuring Tally, Surge, and Klik
 
 ## Projects
 
-- [Tally](https://adityasingh38.github.io/tally/index.html) — personal finance and automated spending insights.
+- [Tally](https://adityasingh38.github.io/portfolio/tally/index.html) — personal finance and automated spending insights.
 - [Surge](https://trysurge.in/) — offline-first QR payments for live events.
 - [Klik](https://github.com/adityasingh38/klik) — desktop AI tool and MCP plugin catalog.
 
