@@ -235,13 +235,16 @@ img {
 
 .hud-brand {
   pointer-events: auto;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
+}
+
+.hud-brand-mark {
+  width: 32px;
+  height: 32px;
+  background: currentColor;
+  mask: url("./images/portfolio-mark.svg") center / contain no-repeat;
 }
 
 .hud-nav {
@@ -647,6 +650,7 @@ img {
 .project-cover--tally { background: #16110f; }
 .project-cover--surge { background: #101925; }
 .project-cover--klik { background: #0e1916; }
+.project-cover--tori { background: #200f1f; }
 
 .card-badge {
   position: absolute;
@@ -1061,6 +1065,10 @@ img {
   .work-row-2b {
     grid-column: 7 / span 6;
     padding-left: 24px;
+  }
+
+  .work-row-3 {
+    grid-column: 1 / span 8;
   }
 
 

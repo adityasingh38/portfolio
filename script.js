@@ -37,6 +37,16 @@
       links: [
         { label: "GITHUB ↗", href: "https://github.com/adityasingh38/klik", primary: true }
       ]
+    },
+    "tori": {
+      badge: "CODING PROJECT",
+      title: "Tori",
+      year: "",
+      stack: "Electron · React · Chromium extension",
+      image: "./images/tori-app.png",
+      alt: "Tori’s Windows app showing active, paused, and completed downloads",
+      desc: "A Windows download manager and companion browser extension. Tori brings direct files, videos, and torrents into one queue, with parallel transfers, automatic file sorting, and a mode that slows downloads during calls.",
+      links: []
     }
   };
 
@@ -428,11 +438,13 @@
     modalImg.alt = item.alt;
     modalTitle.textContent = item.title;
     modalYear.textContent = item.year;
+    modalYear.hidden = !item.year;
     modalStack.textContent = item.stack;
     modalDesc.textContent = item.desc;
     modalActions.innerHTML = item.links
       .map(link => `<a class="${link.primary ? "is-primary" : ""}" href="${link.href}" target="_blank" rel="noopener noreferrer">${link.label}</a>`)
       .join("");
+    modalActions.hidden = !item.links.length;
     projectModal.hidden = false;
     modalClose.focus();
   }
