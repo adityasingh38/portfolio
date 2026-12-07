@@ -557,12 +557,13 @@ img {
 /* 3. SELECTED WORK */
 .work {
   position: relative;
-  row-gap: 48px;
-  column-gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 88px) clamp(12px, 2.2vw, 32px);
 }
 
 .work-card {
-  grid-column: 1 / -1;
+  min-width: 0;
   cursor: pointer;
   position: relative;
 }
@@ -714,6 +715,28 @@ img {
   display: none;
   margin-right: 10px;
   color: var(--l3);
+}
+
+@media (max-width: 639px) {
+  .card-caption {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 8px;
+  }
+
+  .card-title {
+    flex-basis: 100%;
+  }
+
+  .card-visit {
+    margin-left: 0;
+  }
+
+  .card-badge,
+  .card-visit,
+  .card-meta {
+    font-size: 0.625rem;
+  }
 }
 
 /* 4. STICKY NARRATIVE TRANSITION */
@@ -1047,32 +1070,6 @@ img {
     grid-column: 3 / span 8;
   }
 
-  /* Asymmetric 12-Col Selected Work Grid */
-  .work {
-    row-gap: 110px;
-    column-gap: 0;
-  }
-
-  .work-row-1 {
-    grid-column: 5 / span 8;
-  }
-
-  .work-row-2a {
-    grid-column: 1 / span 6;
-  }
-
-  .work-row-2b {
-    grid-column: 7 / span 6;
-    padding-left: 24px;
-  }
-
-  .work-row-3 {
-    grid-column: 1 / span 8;
-  }
-
-
-
-
   .card-title,
   .card-meta {
     font-size: 0.875rem;
@@ -1126,18 +1123,6 @@ img {
   .footer-display {
     font-size: 5.6svw;
   }
-
-  .work-row-2a {
-    grid-column: 1 / span 5;
-  }
-
-  .work-row-2b {
-    grid-column: 7 / span 5;
-    padding-left: 0;
-  }
-
-
-
 
   .fd-row-1a { grid-column: 1 / span 4; }
   .fd-row-1b { grid-column: 8 / span 5; text-align: left; }
