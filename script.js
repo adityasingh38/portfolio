@@ -45,12 +45,7 @@
   const archGrid = document.getElementById("arch-grid");
   const bgCanvas = document.getElementById("bg-canvas");
   const ctx = bgCanvas.getContext("2d");
-  const wordArt = {
-    hello: new Image(),
-    taste: new Image()
-  };
-  wordArt.hello.src = "./images/hello-balloon.png";
-  wordArt.taste.src = "./images/taste-balloon.png";
+  const footerPoster = new Image();
 
   const hud = document.querySelector(".hud");
   const hudClock = document.getElementById("hud-clock");
@@ -666,8 +661,8 @@
   // 8. FULL-SCREEN INTERACTIVE CANVAS (CAUSTICS, 3D BALLOON TYPE, STICKERS, WARP WIPE)
   // -----------------------------
   const stickerFiles = {
-    smiley: 's_06.png', star: 's_10.png', cursor: 's_08.png',
-    heart: 's_05.png', stamp: 's_07.png', pill: 's_01.png', code: 's_09.png'
+    smiley: 's_06.webp', star: 's_10.webp', cursor: 's_08.webp',
+    heart: 's_05.webp', stamp: 's_07.webp', pill: 's_01.webp', code: 's_09.webp'
   };
   const stickerArt = Object.fromEntries(Object.entries(stickerFiles).map(([kind, file]) => {
     const img = new Image();
@@ -878,117 +873,29 @@
     ctx.restore();
   }
 
-  function drawSticker(s, cx, cy, alpha, t) {
-    if (alpha <= 0.01) return;
+  function drawSticker(sticker, x, y, opacity, time) {
+    const image = stickerArt[sticker.kind];
+    if (opacity <= 0.01 || !image?.complete || !image.naturalWidth) return;
     ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(cx, cy);
-    ctx.rotate(s.rot + Math.sin(t * 0.8 + s.depth * 2) * 0.14);
-    const r = s.size;
-    const image = stickerArt[s.kind];
-    if (image && image.complete && image.naturalWidth) {
-      ctx.drawImage(image, -r, -r, r * 2, r * 2);
-      ctx.restore();
-      return;
-    }
-
-    if (s.kind === "smiley") {
-      ctx.fillStyle = "#ffd93d";
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#121316";
-      ctx.stroke();
-      ctx.fillStyle = "#121316";
-      ctx.beginPath();
-      ctx.arc(-r * 0.3, -r * 0.2, r * 0.11, 0, Math.PI * 2);
-      ctx.arc(r * 0.3, -r * 0.2, r * 0.11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(0, r * 0.05, r * 0.5, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-    } else if (s.kind === "star") {
-      ctx.fillStyle = "#ffe45e";
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.48;
-        const a = (i * Math.PI) / 5 - Math.PI / 2;
-        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-      }
-      ctx.closePath();
-      ctx.fill();
-    } else if (s.kind === "cursor") {
-      const grad = ctx.createLinearGradient(-r, -r, r, r);
-      grad.addColorStop(0, "#7dd3fc");
-      grad.addColorStop(0.55, "#2563eb");
-      grad.addColorStop(1, "#1e3a8a");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.6, -r * 0.8);
-      ctx.lineTo(r * 0.85, -r * 0.1);
-      ctx.lineTo(r * 0.05, r * 0.2);
-      ctx.lineTo(-r * 0.15, r * 0.9);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.65)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    } else if (s.kind === "heart") {
-      ctx.fillStyle = "#ff4f87";
-      ctx.beginPath();
-      ctx.moveTo(0, r * 0.75);
-      ctx.bezierCurveTo(-r * 1.15, r * 0.1, -r * 0.85, -r * 0.9, 0, -r * 0.35);
-      ctx.bezierCurveTo(r * 0.85, -r * 0.9, r * 1.15, r * 0.1, 0, r * 0.75);
-      ctx.fill();
-    } else if (s.kind === "stamp") {
-      ctx.fillStyle = "#e8dfd5";
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 0.95, r * 0.62, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#222";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = "#111";
-      ctx.font = `700 ${Math.round(r * 0.42)}px "Space Mono", monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("2026", 0, 1);
-    } else if (s.kind === "pill") {
-      ctx.fillStyle = "#c0fe04";
-      ctx.fillRect(-r * 0.9, -r * 0.45, r * 1.8, r * 0.9);
-      ctx.fillStyle = "#000";
-      ctx.font = `700 ${Math.round(r * 0.42)}px "Space Mono", monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("CRAFT", 0, 1);
-    } else if (s.kind === "code") {
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#041046";
-      ctx.font = `700 ${Math.round(r * 0.56)}px "JetBrains Mono", monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("{}", 0, 1);
-    }
-
+    ctx.globalAlpha = opacity;
+    ctx.translate(x, y);
+    ctx.rotate(sticker.rot + Math.sin(time * 0.8 + sticker.depth * 2) * 0.14);
+    const radius = sticker.size;
+    ctx.drawImage(image, -radius, -radius, radius * 2, radius * 2);
     ctx.restore();
   }
 
-  function drawInflatedWord(word, cx, cy, fontSize, isLight, alpha, parX, parY) {
-    if (alpha <= 0.01) return;
-    const art = wordArt[word];
-    if (!art || !art.complete || !art.naturalWidth) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.translate(cx + parX, cy + parY);
-    ctx.rotate(-0.04 + parX * 0.0002);
+  function drawFooterPoster(x, y, opacity, parallaxX, parallaxY) {
+    if (opacity <= 0.01) return;
+    if (!footerPoster.hasAttribute("src")) footerPoster.src = "./images/taste-balloon.png";
+    if (!footerPoster.complete || !footerPoster.naturalWidth) return;
     const width = Math.min(window.innerWidth * (window.innerWidth < 1024 ? 0.82 : 0.55), 860);
-    const height = width * art.naturalHeight / art.naturalWidth;
-    ctx.drawImage(art, -width / 2, -height / 2, width, height);
+    const height = width * footerPoster.naturalHeight / footerPoster.naturalWidth;
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.translate(x + parallaxX, y + parallaxY);
+    ctx.rotate(-0.04 + parallaxX * 0.0002);
+    ctx.drawImage(footerPoster, -width / 2, -height / 2, width, height);
     ctx.restore();
   }
 
@@ -1046,7 +953,6 @@
     updateProjectCurl(now, scrollTop, h);
     const footerTop = contactFooter.offsetTop;
     const heroExit = Math.min(1, scrollTop / (h * 0.84));
-    const travel = reducedMotion ? 0 : heroExit;
     const heroFade = 1 - heroExit;
     const footerEntry = (scrollTop + h - footerTop) / h;
     const footerFade = easeRange(0.08, 0.88, footerEntry);
@@ -1071,8 +977,6 @@
     // 3. Hero caustic + 3D "hello" + stickers
     if (heroFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, heroFade, nx * 24, ny * 24);
-      const wordSize = Math.min(w * 0.34, h * 0.44);
-      if (!window.portfolioThreeReady?.hello) drawInflatedWord("hello", w * 0.5, h * (0.49 - travel * 0.48), wordSize, isLight, heroFade * 0.95, reducedMotion ? 0 : nx * 12, reducedMotion ? 0 : ny * 18);
 
       stickers.forEach(s => {
         if (s.kind === "cursor" && window.portfolioThreeReady?.cursor) return;
@@ -1101,9 +1005,8 @@
     // 5. Footer Caustic + 3D "craft"
     if (footerFade > 0.01) {
       drawCausticBackdrop(w, h, isLight, footerFade, nx * 20, ny * 20);
-      const footerWordSize = Math.min(w * 0.25, h * 0.34);
       const footerCenter = h * 0.5 + Math.max(0, footerTop - scrollTop) * 0.65;
-      if (!window.portfolioThreeReady?.taste) drawInflatedWord("taste", w * 0.5, footerCenter, footerWordSize, isLight, footerFade * 0.9, nx * 18, ny * 16);
+      if (!window.portfolioThreeReady?.taste) drawFooterPoster(w * 0.5, footerCenter, footerFade * 0.9, nx * 18, ny * 16);
       if (!reducedMotion) {
         const orbit = Math.min(w, h);
         [stickers[1], stickers[3], stickers[5], stickers[6]].forEach((sticker, index) => {

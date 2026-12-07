@@ -15,9 +15,10 @@
   <link rel="preload" href="./fonts/TikTokSans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/GeistMono[wght].ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/DepartureMono-Regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=work-motion1">
-  <script src="./script.js?v=work-motion1" defer></script>
-  <script src="./motion.js?v=work-motion1" defer></script>
+  <link rel="preload" href="./images/hello-poster.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./style.css?v=hero-start1">
+  <script src="./script.js?v=hero-start1" defer></script>
+  <script src="./motion.js?v=hero-start1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-scroll">Skip to content</a>
@@ -98,6 +99,7 @@
 
         <!-- 1. HERO -->
         <section class="hero section-pad grid-12" id="top" aria-labelledby="hero-statement">
+          <img class="hero-hello-poster" src="./images/hello-poster.webp" width="1200" height="460" alt="" aria-hidden="true" fetchpriority="high">
           <div class="hero-meta grid-12">
             <div class="hero-role">Design &amp;<br>Engineering</div>
             <div class="hero-tagline">Thinking in systems.<br>Building with care.</div>

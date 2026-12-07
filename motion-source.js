@@ -8,6 +8,7 @@ import { vertexShader, fragmentShader } from './cursor-shader.js';
 const viewport = document.getElementById('main-scroll');
 const content = document.querySelector('.page-flow');
 const canvas = document.getElementById('model-canvas');
+const root = document.documentElement;
 const footer = document.getElementById('contact');
 const narrative = document.getElementById('narrative-track');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,6 +43,11 @@ rim.position.set(400, -180, -260);
 scene.add(rim);
 
 let camera;
+let heroPainted = false;
+canvas.addEventListener('webglcontextlost', () => {
+  heroPainted = false;
+  root.classList.remove('hero-model-ready');
+});
 const pointer = { x: 0, y: 0, inside: false };
 window.addEventListener('pointermove', e => {
   pointer.x = (e.clientX / Math.max(1, innerWidth) - 0.5) * 2;
@@ -240,7 +246,12 @@ window.addEventListener('resize', resize);
 resize();
 if (location.protocol !== 'file:') {
   loadModel('hello', './model/hello.gltf');
-  loadModel('taste', './model/cnt.gltf');
+  const footerObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    footerObserver.disconnect();
+    loadModel('taste', './model/cnt.gltf');
+  }, { root: viewport, rootMargin: '900px 0px' });
+  footerObserver.observe(footer);
 }
 loadModel('cursor', cursorAsset);
 
@@ -269,6 +280,10 @@ function frame(now) {
     model.group.rotation.z = (cursor ? Math.PI / 4 : -0.035) - travel * 0.15;
   }
   renderer.render(scene, camera);
+  if (!heroPainted && models.hello?.group.visible && !renderer.getContext().isContextLost()) {
+    heroPainted = true;
+    root.classList.add('hero-model-ready');
+  }
   renderTransition(now, scroll, innerWidth, h);
   previousFrame = now;
   requestAnimationFrame(frame);
