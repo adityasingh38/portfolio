@@ -7,8 +7,8 @@
       title: "Tally — Web & Receipts",
       year: "2026",
       stack: "React Native · On-device Parsing · Spending Insights",
-      image: "./images/tally-website.jpg",
-      alt: "Tally website showing receipt breakdown cards",
+      image: "./images/tally-app.png",
+      alt: "Tally mobile app showing monthly budget home and damage receipt",
       desc: "A personal finance experience that turns supported bank and UPI transaction alerts into automatic entries, category budgets, and candid monthly spending verdicts—zero manual logging required.",
       links: [
         { label: "LIVE SITE ↗", href: "./tally/index.html", primary: true }
