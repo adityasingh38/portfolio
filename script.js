@@ -46,7 +46,9 @@
       image: "./images/tori-app.png",
       alt: "Tori’s Windows app showing active, paused, and completed downloads",
       desc: "A Windows download manager and companion browser extension. Tori brings direct files, videos, and torrents into one queue, with parallel transfers, automatic file sorting, and a mode that slows downloads during calls.",
-      links: []
+      links: [
+        { label: "LIVE SITE ↗", href: "./tori/index.html", primary: true }
+      ]
     }
   };
 

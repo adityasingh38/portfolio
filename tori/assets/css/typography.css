@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://cdn.fontshare.com/wf/3JZIFUW7KLFSPLVCIUI2DLGNIER6IFCX/MMP4RUF5LYGUAZS3DCJC3GJ6F6SAGKSN/E3NEPGEAHYCHR37DSBXHV33XCYYRE2CY.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root,
+body {
+  --tori-font: 'Satoshi', system-ui, sans-serif;
+  --fonts--primary-font-family: var(--tori-font);
+  --fonts--body-font-family: var(--tori-font);
+  --fonts--body-font: var(--tori-font);
+  --fonts--primary-font: var(--tori-font);
+  --fonts--heading-font: var(--tori-font);
+  --fonts--secondary-font-family: var(--tori-font);
+}
+
+body,
+body :where(:not(svg, svg *, [class^="w-icon-"], [class*=" w-icon-"])) {
+  font-family: var(--tori-font) !important;
+}

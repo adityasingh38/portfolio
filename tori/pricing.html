@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><title>Pricing &#183; tori</title><meta content="Tori pricing. Simple, lifetime pricing. Unlock the full download engine forever." name="description"/><meta content="Pricing &#183; tori" property="og:title"/><meta content="Tori pricing. Simple, lifetime pricing. Unlock the full download engine forever." property="og:description"/><meta property="og:type" content="website"/><meta content="width=device-width, initial-scale=1" name="viewport"/><noscript></noscript><link href="assets/images/tori-mark.svg?v=6" rel="icon" type="image/svg+xml"/><link href="assets/css/fs-clay.tori.min.css" rel="stylesheet" type="text/css"/><style>
+  ::-moz-selection { background-color: #1D2026; color: #fff; }
+  ::selection { background-color: #1D2026; color: #fff; }
+  [variant="B"], [data-wf-hidden-variation], [data-wf-hidden-variation] * { display: none !important; }
+  .hero-subtitle-wrap { margin-top: 1.5rem; display: block; }
+  .faq-answer { transition: grid-template-rows 0.25s ease; }
+  .faq-trigger:has(.faq-checkbox:checked) + .faq-answer { grid-template-rows: 1fr; }
+  .faq-trigger:has(.faq-checkbox:checked) .faq-icon { transform: rotate(180deg); }
+</style>
+<script>
+  window.pageFunctions = window.pageFunctions || { executed: {}, functions: {}, addFunction: function () {}, executeFunctions: function () {} };
+</script>
+
+<style>
+  .pricing_card:not([data-wf--pricing-card--variant="launch"]):not([data-wf--pricing-card--variant="growth"]) [data-purchase-button] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @media (max-width: 991px) {
+    .pricing_toggle-container {
+      visibility: hidden;
+    }
+  }
+</style>
+
+<style>
+  body, p { font-weight: 500; }
+  h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5, .faq_h5, .price-card_title, .pricing_card-price, .foot-word, .brand-serif {
+    font-weight: 400 !important;
+  }
+</style>
+<link href="assets/css/arrow-reveal-button.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="assets/css/cominvi-nav.css?v=4" rel="stylesheet" type="text/css"/>
+<script defer src="assets/js/arrow-reveal-button.js"></script>
+<script defer src="assets/js/cominvi-nav.js"></script>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="assets/css/typography.css?v=1">
+<script type="module" src="assets/js/local-pricing.mjs"></script>
+</head><body>
+<nav class="tori-navbar is-light-bg" aria-label="Main navigation">
+  <a href="index.html" class="tori-nav-brand" aria-label="tori home">
+    <img class="tori-nav-brand-icon" src="assets/images/tori-mark.svg?v=6" alt="" width="34" height="34">
+    <span class="tori-nav-brand-text">tori</span>
+  </a>
+  <button type="button" class="tori-menu-btn" aria-label="open menu" aria-expanded="false" aria-controls="tori-nav-drawer">
+    <span class="tori-menu-label-wrap" aria-hidden="true">
+      <span class="tori-menu-label-inner">
+        <span class="tori-menu-label">Menu</span>
+        <span class="tori-menu-label">Menu</span>
+      </span>
+    </span>
+    <span class="tori-menu-icon" aria-hidden="true">
+      <span class="tori-menu-bar is-1"></span>
+      <span class="tori-menu-bar is-2"></span>
+    </span>
+  </button>
+</nav>
+
+<div id="tori-nav-drawer" class="tori-nav-drawer" aria-hidden="true">
+  <ul class="tori-nav-links">
+    <li class="tori-link-item">
+      <a href="index.html#features" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">Features</span>
+      </a>
+    </li>
+    <li class="tori-link-item">
+      <a href="pricing.html" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">Pricing</span>
+      </a>
+    </li>
+    <li class="tori-link-item">
+      <a href="index.html#faq" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">FAQ</span>
+      </a>
+    </li>
+  </ul>
+  <ul class="tori-nav-links">
+    <li class="tori-link-item">
+      <a href="privacy.html" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">Privacy</span>
+      </a>
+    </li>
+    <li class="tori-link-item">
+      <a href="mailto:hello@tori.app" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">Contact</span>
+      </a>
+    </li>
+  </ul>
+  <ul class="tori-nav-links">
+    <li class="tori-link-item">
+      <a href="https://github.com/adityasingh38/tori" target="_blank" rel="noopener" class="tori-navlink">
+        <svg class="tori-navlink-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect class="icon-bg" width="24" height="24" rx="4" fill="currentColor"/>
+          <path class="icon-inner" d="M9.5 7.5L16.5 12L9.5 16.5V7.5Z" fill="currentColor"/>
+        </svg>
+        <span class="tori-navlink-label">GitHub</span>
+      </a>
+    </li>
+    <li class="tori-link-item">
+      <div class="tori-nav-meta-row">
+        <a href="https://github.com/adityasingh38/tori" target="_blank" rel="noopener" aria-label="tori on GitHub" class="tori-nav-social">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.18 9.06 7.6 10.53.56.1.76-.24.76-.53 0-.26-.01-.95-.01-1.86-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.06-1.24-5.06-5.5 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.95 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.22 2.67.11 2.95.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.49.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.77.53A11.11 11.11 0 0 0 23.1 11.6C23.1 5.33 18.27.5 12 .5Z"/></svg>
+        </a>
+        <a href="mailto:hello@tori.app" aria-label="Email tori" class="tori-nav-social">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a href="pricing.html" aria-label="Pricing" class="tori-nav-social">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="page-wrapper tori-page-wrap"><div class="tori-content-wrap"><section class="section u-pt-4-2 u-pb-1"><div class="container"><div class="row row-justify-between"><div class="col col-lg-6 col-md-12"><h1 class="u-text-balance u-mb-0 u-mt-1">Simple, lifetime pricing.</h1><div class="hero-subtitle-wrap"><p style="font-size:1.125rem;color:#555;margin-top:1rem;">Tori is a general-purpose download manager. Pro unlocks the full engine, forever.</p></div></div><div class="col col-lg-6 col-md-12"><div data-wf--misc-testimonial-logos--variant="marquee" class="logos_grid-parent w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c" style="display: none !important;"><div class="u-sr-only w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-embed"><style>
+  .wide_logos-contain a.logo_cover:hover:after {
+    opacity: 1;
+    transform: translateX(110%);
+  }
+
+  @media (min-width: 992px) {
+    .wide_logos-contain .logo_cover:hover .u-card_post-wrapper {
+      transform: translateY(-15%);
+      opacity: 1;
+    }
+  }
+
+
+  [data-wf--misc-testimonial-logos--variant="marquee"] .wide_logos-contain {
+    animation: logos-marquee linear 60s infinite;
+    margin: 0;
+    padding: 0;
+  }
+
+  [data-wf--misc-testimonial-logos--variant="marquee"]:hover .wide_logos-contain,
+  [data-wf--misc-testimonial-logos--variant="marquee"]:focus .wide_logos-contain,
+  [data-wf--misc-testimonial-logos--variant="marquee"]:has(*:focus) .wide_logos-contain {
+    animation-play-state: paused;
+  }
+
+
+  html:not(html.wf-design-mode, html.w-editor-preview) [iseu='true'] {
+    visibility: hidden;
+  }
+
+  [iseu='false'] [data-logo-eu],
+  [iseu='true'] [data-logo-na] {
+    display: none;
+  }
+
+  @media (min-width: 992px) {
+    .wide_logos-contain .logo_cover-2:hover .u-card_post-wrapper {
+      transform: translateY(-30%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes logos-marquee {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+</style></div><div class="u-sr-only w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-embed w-script"><script>
+  const GEO_URL = "https://api.clayrun.dev/geo";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2500);
+
+  fetch(GEO_URL, {
+    headers: { "Accept": "application/json" },
+    signal: controller.signal,
+  })
+    .then(res => {
+      if (!res.ok) throw new Error("Non-OK response");
+      return res.json();
+    })
+    .then(data => {
+      const isEU = data?.continent === "EU";
+
+      const applyToDOM = () => {
+        const logoWall = document.querySelector('[iseu]');
+        if (isEU) {
+          logoWall.setAttribute("isEu", "true");
+        }
+        logoWall.style.visibility = 'visible';
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyToDOM);
+      } else {
+        applyToDOM();
+      }
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timeout));
+</script></div><div iseu="false" class="wide_logos-contain logos-wrap cc-grid w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff93b1" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff93b1" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.linkedin.com/posts/vaanand_okay-2nd-ai-gtm-hackathon-this-week-in-activity-7323438972146257931-_CCF/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABs7qeMBq34q0Apct6D7c67da3uruVDekQQ" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img sizes="100vw" srcset="https://cdn.prod.website-files.com/61477f2c24a826836f969afe/67903afc623acf3d66322400_Canva-logo-p-500.png 500w, assets/images/67903afc623acf3d66322400_Canva-logo.png 730w" alt="Mutiny Logo" loading="lazy" src="assets/images/67903afc623acf3d66322400_Canva-logo.png" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-blueberry-600"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">A full <strong>AI GTM hackathon</strong> focused on building real things: <strong>social listening tools</strong>, <strong>personalized graphic generation at scale</strong>, and <strong>dramatically improved EMEA phone number coverage</strong> with Clay and Canva.</div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6973069fbabac993aae3da1b_hubspot.svg" loading="lazy" alt="Hubspot logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff93c6" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff93c6" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/vanta-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac292f8c407c51112b18c_img-logo-vanta.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-dragonfruit-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay should be an <strong>essential pillar of every company&#x27;s GTM stack</strong>, enabling outbound built on the highest quality data foundation possible.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial"><img src="assets/images/66bdb5de76e36c81f1a71abb_img-Stevie-Case-Vanta.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex"><div class="paragraph_0-87 u-font-semibold">CRO</div><div class="paragraph_0-87">Stevie Case</div></div></div></div></a><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff93d9" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff93d9" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/customers/intercom" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac2913afacf1bcac1a936_img-logo-intercom.svg" loading="lazy" alt="Intercom Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-slushie-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is helping us nail the fundamentals: who to target, how to identify them, and how to automate the administrative parts of getting that data into a salesperson&#x27;s hands</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/696bf5cf78cae52910bba79b_intercom.avif" loading="lazy" alt="Alexander DeMoulin - GTM Ops at Intercom" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Director of GTM Ops</div><div class="paragraph_0-87">Alexander DeMoulin</div></div></div></div></a><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff93e9" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff93e9" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.linkedin.com/posts/vaanand_to-wrap-up-our-first-ai-hackathon-week-in-activity-7338226263058247680-R9Mj?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABs7qeMBq34q0Apct6D7c67da3uruVDekQQ" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/687fe77376cb6a6cc46d4acd_Google%20logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-pomegranate-600"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Our first <strong>AI Hackathon week in SF with Google</strong> brought builders together to move fast and build real things. Working side by side, we unlocked data across YouTube, Ads, Cloud, Intrinsic, and CapitalG, and turned it into <strong>AI workflows that are practical, powerful, and ready to use</strong>. </div></div></a><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff93f6" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff93f6" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/openai-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/678fe7a447df0819199060e4_OpenAI-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-slushie-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay enables our team to rapidly experiment with trigger driven workflows, and 3rd party enrichment data. <strong>We’re able to move fast and drive outsized impact on GTM execution</strong> – all while using a tool that’s fun, creative, and cutting edge.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/6790684239da96c057b5467b_1694456289603.avif" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/61477f2c24a826836f969afe/6790684239da96c057b5467b_1694456289603-p-500.avif 500w, assets/images/6790684239da96c057b5467b_1694456289603.avif 800w" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Revenue Strategy &amp; Data</div><div class="paragraph_0-87">Scotty Huhn<br/></div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/678fe7a4d1e5a8c2a17da6ab_Webflow-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/67904cde46ba4240d5c4d49a_cursor-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff940e" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff940e" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/anthropic-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dacb4608a223faada2fd6f_img-logo-anthropic.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-tangarine-700"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is a game changer for marketing, data, and operations. <strong>We have 3x our enrichment rate with Clay’s combination of data providers </strong>vs. our previous solution.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial"><img src="assets/images/66bdb5def6ff94ad4a2972f0_img-Adam-Wall-Anthropic.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Head of Sales Operations</div><div class="paragraph_0-87">Adam Wall</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac291a371e5308122736e_img-logo-grafana.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac291bafa65b8a43918f9_img-logo-ramp.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff9425" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff9425" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/rippling-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/67cf030cbaa563765c83e019_Frame.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-matcha-600 u-text-white"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is the Rippling marketing team&#x27;s <strong>secret weapon</strong>. It has helped us build an experimentation-driven GTM motion that iterates on ideas and scales what works. We&#x27;ve achieved breakthrough outbound email performance, deeply enriched our customer base with AI, and more.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/67d19abce3c7a823b92fb2d4_rn.avif" loading="lazy" alt="Ryan Narod, VP, Corporate &amp; Integrated Marketing – Rippling" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">VP, Corporate Integrated Marketing</div><div class="paragraph_0-87"> Ryan Narod</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac292f8c407c51112b161_img-logo-notion.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/67c5da60835f0904d4d264ad_Frame.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6833cd8a4e29871770d2f779_uber_logo.avif" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6840759cf41b00969434827f_figma.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/673d52a71ef82e8155fe67ef_image%202422.avif" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:a2eec24a-07c0-3b9a-73b2-694b81ff9442" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="a2eec24a-07c0-3b9a-73b2-694b81ff9442" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/verkada-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac29242c23ab5f82e0189_img-logo-verkada.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-ube-500"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is a central part of our outbound campaign program. It’s helped us fully automate lead enrichment that previously required expensive and time consuming manual research.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/66bdb5ded6ac7449805c7f7c_img-Davide-Grieco-Verkada.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Director of Growth</div><div class="paragraph_0-87">Davide Grieco</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/678fe7a41fc57637e43fceed_Okta-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/687fe851c93072f7a7ac6822_klav.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div></div><div iseu="false" class="wide_logos-contain logos-wrap cc-grid w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b4b1" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b4b1" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.linkedin.com/posts/vaanand_okay-2nd-ai-gtm-hackathon-this-week-in-activity-7323438972146257931-_CCF/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABs7qeMBq34q0Apct6D7c67da3uruVDekQQ" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img sizes="100vw" srcset="https://cdn.prod.website-files.com/61477f2c24a826836f969afe/67903afc623acf3d66322400_Canva-logo-p-500.png 500w, assets/images/67903afc623acf3d66322400_Canva-logo.png 730w" alt="Mutiny Logo" loading="lazy" src="assets/images/67903afc623acf3d66322400_Canva-logo.png" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-blueberry-600"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">A full <strong>AI GTM hackathon</strong> focused on building real things: <strong>social listening tools</strong>, <strong>personalized graphic generation at scale</strong>, and <strong>dramatically improved EMEA phone number coverage</strong> with Clay and Canva.</div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6973069fbabac993aae3da1b_hubspot.svg" loading="lazy" alt="Hubspot logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b4c6" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b4c6" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/vanta-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac292f8c407c51112b18c_img-logo-vanta.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-dragonfruit-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay should be an <strong>essential pillar of every company&#x27;s GTM stack</strong>, enabling outbound built on the highest quality data foundation possible.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial"><img src="assets/images/66bdb5de76e36c81f1a71abb_img-Stevie-Case-Vanta.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex"><div class="paragraph_0-87 u-font-semibold">CRO</div><div class="paragraph_0-87">Stevie Case</div></div></div></div></a><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b4d9" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b4d9" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/customers/intercom" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac2913afacf1bcac1a936_img-logo-intercom.svg" loading="lazy" alt="Intercom Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-slushie-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is helping us nail the fundamentals: who to target, how to identify them, and how to automate the administrative parts of getting that data into a salesperson&#x27;s hands</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/696bf5cf78cae52910bba79b_intercom.avif" loading="lazy" alt="Alexander DeMoulin - GTM Ops at Intercom" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Director of GTM Ops</div><div class="paragraph_0-87">Alexander DeMoulin</div></div></div></div></a><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b4e9" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b4e9" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.linkedin.com/posts/vaanand_to-wrap-up-our-first-ai-hackathon-week-in-activity-7338226263058247680-R9Mj?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABs7qeMBq34q0Apct6D7c67da3uruVDekQQ" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/687fe77376cb6a6cc46d4acd_Google%20logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-pomegranate-600"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Our first <strong>AI Hackathon week in SF with Google</strong> brought builders together to move fast and build real things. Working side by side, we unlocked data across YouTube, Ads, Cloud, Intrinsic, and CapitalG, and turned it into <strong>AI workflows that are practical, powerful, and ready to use</strong>. </div></div></a><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b4f6" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b4f6" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/openai-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/678fe7a447df0819199060e4_OpenAI-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-slushie-900"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay enables our team to rapidly experiment with trigger driven workflows, and 3rd party enrichment data. <strong>We’re able to move fast and drive outsized impact on GTM execution</strong> – all while using a tool that’s fun, creative, and cutting edge.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/6790684239da96c057b5467b_1694456289603.avif" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/61477f2c24a826836f969afe/6790684239da96c057b5467b_1694456289603-p-500.avif 500w, assets/images/6790684239da96c057b5467b_1694456289603.avif 800w" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Revenue Strategy &amp; Data</div><div class="paragraph_0-87">Scotty Huhn<br/></div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/678fe7a4d1e5a8c2a17da6ab_Webflow-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/67904cde46ba4240d5c4d49a_cursor-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b50e" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b50e" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/anthropic-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dacb4608a223faada2fd6f_img-logo-anthropic.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-tangarine-700"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is a game changer for marketing, data, and operations. <strong>We have 3x our enrichment rate with Clay’s combination of data providers </strong>vs. our previous solution.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial"><img src="assets/images/66bdb5def6ff94ad4a2972f0_img-Adam-Wall-Anthropic.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Head of Sales Operations</div><div class="paragraph_0-87">Adam Wall</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac291a371e5308122736e_img-logo-grafana.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac291bafa65b8a43918f9_img-logo-ramp.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b525" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b525" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/rippling-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/67cf030cbaa563765c83e019_Frame.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-matcha-600 u-text-white"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is the Rippling marketing team&#x27;s <strong>secret weapon</strong>. It has helped us build an experimentation-driven GTM motion that iterates on ideas and scales what works. We&#x27;ve achieved breakthrough outbound email performance, deeply enriched our customer base with AI, and more.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/67d19abce3c7a823b92fb2d4_rn.avif" loading="lazy" alt="Ryan Narod, VP, Corporate &amp; Integrated Marketing – Rippling" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">VP, Corporate Integrated Marketing</div><div class="paragraph_0-87"> Ryan Narod</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/66dac292f8c407c51112b161_img-logo-notion.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/67c5da60835f0904d4d264ad_Frame.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6833cd8a4e29871770d2f779_uber_logo.avif" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/6840759cf41b00969434827f_figma.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/673d52a71ef82e8155fe67ef_image%202422.avif" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><a element_location="customer_logos_grid" data-wf-native-id-path="5f4291e5-9642-3492-5c74-9a208ae84ff1:3c0a04a9-2695-0a17-6d3a-8328f988b542" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="3c0a04a9-2695-0a17-6d3a-8328f988b542" data-wf-component-context="%5B%7B%22componentId%22%3A%22e159677f-ff39-cb0b-5dae-78f34a790d13%22%2C%22instanceId%22%3A%225f4291e5-9642-3492-5c74-9a208ae84ff1%22%7D%5D" href="https://www.clay.com/blog/verkada-case-study" class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c w-inline-block"><img src="assets/images/66dac29242c23ab5f82e0189_img-logo-verkada.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/><div class="u-card_post-wrapper cc-logo-testimonial w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c u-bg-ube-500"><div class="flex-row"><img src="assets/images/69543b5ded6bbdf3beed1a00_quote.svg" loading="lazy" alt="" class="icon cc-size-md u-img-contain"/></div><div class="paragraph_0-87">Clay is a central part of our outbound campaign program. It’s helped us fully automate lead enrichment that previously required expensive and time consuming manual research.</div><div class="divider-line_dotted u-mt-0 u-mb-0"></div><div class="flex-row flex-gap-sm"><div class="u-img-wrap cc-customer-stories_testimonial u-border_r8"><img src="assets/images/66bdb5ded6ac7449805c7f7c_img-Davide-Grieco-Verkada.avif" loading="lazy" alt="" class="u-img-cover"/></div><div class="w-layout-vflex u-w-fill"><div class="paragraph_0-87 u-font-semibold">Director of Growth</div><div class="paragraph_0-87">Davide Grieco</div></div></div></div></a><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/678fe7a41fc57637e43fceed_Okta-logo.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div><div class="logo_cover w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"><img src="assets/images/687fe851c93072f7a7ac6822_klav.svg" loading="lazy" alt="Mutiny Logo" class="u-img-contain w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"/></div></div><div class="logo_grid-gradient w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c"></div><div class="logo_grid-gradient w-variant-ff2a7030-a53c-a09f-7fe0-06019cd3a39c cc-right"></div></div></div></div><div data-cards-container="" class="u-position-relative"><div class="pricing_toggle-container" style="display: none !important;"><div data-toggle-active="true" class="pricing_toggle"><button data-toggle-monthly="" class="pricing_toggle-button"><div>Monthly</div></button><button data-toggle-yearly="" class="pricing_toggle-button"><div>Annual ∙ <span class="u-text-matcha-600">Save 10%</span></div></button><div data-toggle-pill="" class="pricing_toggle-pill"></div></div></div>
+<div class="pricing_cards-container">
+<h2 class="u-sr-only">Plans</h2>
+
+<!-- CARD 1: FREE -->
+<div data-wf--pricing-card--variant="base" data-card="Free" class="pricing_card">
+  <div class="pricing_card-body cc-top">
+    <div class="pricing_card-icon">
+      <div class="icon cc-size-xl">
+        <img loading="lazy" src="assets/images/69850075a7b8b1eebf94e2d5_pricing_icon01.webp" alt="" class="u-img-cover"/>
+      </div>
+    </div>
+    <h3 class="price-card_title">Free</h3>
+    <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.85);">Standard download manager for personal use.</div>
+  </div>
+  <div class="pricing_card-body cc-bottom" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; background-color: #f3f2ed !important;">
+    <div class="pricing_card-info">
+      <div class="u-mb-1">
+        <div class="pricing_card-price">Free</div>
+        <div class="paragraph_0-7">Basic downloading capabilities</div>
+      </div>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="u-mb-2">
+        <div data-wf--list--variant="pricing" class="list_component">
+          <div role="list" class="list">
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Up to 3 parallel downloads</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Standard download speed</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Browser companion pill</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Auto-sorted category folders</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Torrents &amp; magnet links support</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Polite mode (slows on calls)</p></div>
+            </li>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: auto;">
+        <a href="index.html#home-hero" style="text-decoration:underline;">Get Tori Free</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 2: PRO -->
+<div data-wf--pricing-card--variant="growth" data-card="Pro" class="pricing_card">
+  <div class="pricing_card-body cc-top w-variant-820106b6-0808-cea3-897c-d553d297d37d">
+    <div class="pricing_card-icon w-variant-820106b6-0808-cea3-897c-d553d297d37d">
+      <div class="icon cc-size-xl">
+        <img loading="lazy" src="assets/images/6985007577e551c9a71d83ed_pricing_icon03.webp" alt="" class="u-img-cover"/>
+      </div>
+    </div>
+    <h3 class="price-card_title">Pro</h3>
+    <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.85);">Unlock the full download engine forever.</div>
+    <div class="pricing_card-highlight" style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); color: white; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; position: absolute; top: 1rem; right: 1rem; backdrop-filter: blur(4px); display: flex; align-items: center; gap: 0.25rem;">✦ Recommended</div>
+  </div>
+  <div class="pricing_card-body cc-bottom" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; background-color: #f3f2ed !important;">
+    <div class="pricing_card-info">
+      <div class="u-mb-1">
+        <div class="pricing_card-price"><span data-tori-price>₹599</span></div>
+        <div class="paragraph_0-7" style="color: #FF3B1E; font-weight: 700;">One-time payment. Lifetime license.</div>
+      </div>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="u-mb-2">
+        <div data-wf--list--variant="pricing" class="list_component">
+          <div role="list" class="list">
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;"><strong>Everything in Free, plus:</strong></p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Up to 16 parallel downloads</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Watch videos while downloading</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Dead-link rescue + Wayback auto-fix</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Smart filenames, subs, &amp; thumbnails</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Automatic TS to MP4 conversion</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Lifetime free updates included</p></div>
+            </li>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: auto;">
+        <span class="arb-root arb-block" data-arb-variant="dark">
+          <a class="arb-pill" href="https://tori.lemonsqueezy.com/buy/tori-pro" target="_blank" rel="noopener">
+            <span class="arb-text">Buy Pro License</span>
+            <span class="arb-slot" aria-hidden="true"></span>
+            <div class="arb-badge" aria-hidden="true"></div>
+            <div class="arb-arrow" aria-hidden="true"><span>&#8594;</span></div>
+          </a>
+          <span class="arb-stroke" aria-hidden="true"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 3: VOLUME -->
+<div data-wf--pricing-card--variant="base" data-card="Volume" class="pricing_card">
+  <div class="pricing_card-body cc-top" style="background-color: #078a52 !important;">
+    <div class="pricing_card-icon" style="background-color: #078a52 !important;">
+      <div class="icon cc-size-xl">
+        <img loading="lazy" src="assets/images/69ab11e78c1455a158b2d435_pricing-icon_ent.png" alt="" class="u-img-cover"/>
+      </div>
+    </div>
+    <h3 class="price-card_title">Volume</h3>
+    <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.85);">For teams and organizations requiring bulk licenses.</div>
+  </div>
+  <div class="pricing_card-body cc-bottom" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; background-color: #f3f2ed !important;">
+    <div class="pricing_card-info">
+      <div class="u-mb-1">
+        <div class="pricing_card-price">Custom</div>
+        <div class="paragraph_0-7">Volume-based discounts</div>
+      </div>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="u-mb-2">
+        <div data-wf--list--variant="pricing" class="list_component">
+          <div role="list" class="list">
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Custom multi-user volume discounts</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Bulk activation license keys</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Dedicated email support channels</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Custom MSI silent installers</p></div>
+            </li>
+            <li class="list_item-component" style="margin-bottom: 0.5rem; display: flex; align-items: start;">
+              <div class="list_item-content"><p style="margin: 0; font-size: 0.85rem;">Headless CLI deployment options</p></div>
+            </li>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: auto;">
+        <span class="arb-root arb-block" data-arb-variant="dark">
+          <a class="arb-pill" href="mailto:support@tori.app">
+            <span class="arb-text">Contact Support</span>
+            <span class="arb-slot" aria-hidden="true"></span>
+            <div class="arb-badge" aria-hidden="true"></div>
+            <div class="arb-arrow" aria-hidden="true"><span>&#8594;</span></div>
+          </a>
+          <span class="arb-stroke" aria-hidden="true"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+</div>
+<div class="u-mt-3"><div class="row"><div class="col col-lg-12 u-mb-0"><div class="pricing_info-card" style="display: none !important;"><div class="icon cc-size-2xl u-mb-1-2 u-border_r4"><img src="assets/images/699f263892e12f6e155721bb_pricing_calculator.jpg" loading="lazy" alt="" class="u-img-cover"/></div><h3 class="h3">Usage-based pricing</h3><ul role="list" class="u-mt-05"><li class="u-mb-0"><p class="u-mb-0"><strong>Actions</strong> measure platform usage: enrichment &amp; GTM execution.</p></li><li><p><strong>Data credits</strong> buy data &amp; AI from vendors in Clay&#x27;s marketplace.</p></li></ul><div class="flex-row flex-gap-md flex-md-stack"><a class="btn w-inline-block cc-small" data-wf-component-context="%5B%7B%22componentId%22%3A%226edb7271-d320-2a83-9d75-2b74f55b6b12%22%2C%22instanceId%22%3A%22850dfcb9-9a6a-bd8e-b134-00bbaeb2935e%22%7D%5D" variant="" animaton-style="default" data-wf-element-id="6edb7271-d320-2a83-9d75-2b74f55b6b12" data-wf-event-ids="" href="https://university.clay.com/docs/actions-data-credits" data-button="" data-wf--global-main-button--variant="base" element_location="" data-wf-native-id-path="850dfcb9-9a6a-bd8e-b134-00bbaeb2935e:6edb7271-d320-2a83-9d75-2b74f55b6b12" data-wf-ao-click-engagement-tracking="true"><div>Learn more in our docs</div><div class="btn_icon-track u-position-relative overflow-hidden"><div class="btn-icon u-position-absolute"><div data-wf--icon--variant="base" id="" STYLE="" class="icon_ph ph ph-arrow-right"></div></div><div class="btn-icon"><div data-wf--icon--variant="base" id="" STYLE="" class="icon_ph ph ph-arrow-right"></div></div></div></a><a class="btn w-inline-block cc-small" data-wf-component-context="%5B%7B%22componentId%22%3A%226edb7271-d320-2a83-9d75-2b74f55b6b12%22%2C%22instanceId%22%3A%22b19147e9-d864-6d1c-ce12-04d750423263%22%7D%5D" variant="" animaton-style="default" data-wf-element-id="6edb7271-d320-2a83-9d75-2b74f55b6b12" data-wf-event-ids="" href="/pricing-calculator" data-button="" data-wf--global-main-button--variant="base" element_location="" data-wf-native-id-path="b19147e9-d864-6d1c-ce12-04d750423263:6edb7271-d320-2a83-9d75-2b74f55b6b12" data-wf-ao-click-engagement-tracking="true"><div>Pricing calculator</div><div class="btn_icon-track u-position-relative overflow-hidden"><div class="btn-icon u-position-absolute"><div data-wf--icon--variant="base" id="" STYLE="" class="icon_ph ph ph-arrow-right"></div></div><div class="btn-icon"><div data-wf--icon--variant="base" id="" STYLE="" class="icon_ph ph ph-arrow-right"></div></div></div></a></div></div></div></div></div></div></section><main id="main"><section class="section u-pt-0 u-pb-0 u-bg-oat-100" style="display: none !important;"><h2 class="u-sr-only">Customers</h2><div class="border_rb-40 u-bg-white u-mb-4"></div><div data-testimonial-swiper="" class="container"><div class="u-sr-only"><div class="w-embed w-script"><script>
+    // Ensure Swiper script is only loaded once
+    if (!window.SwiperScriptLoaded) {
+      const swiperScript = document.createElement("script");
+      swiperScript.src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";
+      swiperScript.onload = () => {
+        initializeSwipers(); // Initialize Swipers once script is loaded
+      };
+      document.head.appendChild(swiperScript);
+    } else {
+      initializeSwipers(); // Initialize Swipers directly if script is already loaded
+    }
+
+    // Function to initialize all Swipers
+    function initializeSwipers() {
+      function createSwiper(
+        dataAttribute, // Dynamic data attribute
+        mobileSlides,
+        tabletSlides,
+        desktopSlides,
+        additionalSettings = {}
+      ) {
+        const element = document.querySelector(`[data-${dataAttribute}]`);
+        if (!element) return null; // Exit if element is not found
+
+        const swiperElement = element.querySelector(".swiper");
+        const nextButton = element.querySelector("[data-swiper-button='next']");
+        const prevButton = element.querySelector("[data-swiper-button='prev']");
+
+        if (!swiperElement) {
+          return null;
+        }
+
+        return new Swiper(swiperElement, {
+          keyboard: true,
+          grabCursor: true,
+          spaceBetween: 20,
+          navigation: {
+            nextEl: nextButton,
+            prevEl: prevButton,
+            disabledClass: "u-element-disable",
+          },
+          breakpoints: {
+            480: {
+              slidesPerView: mobileSlides,
+            },
+            768: {
+              slidesPerView: tabletSlides,
+            },
+            991: {
+              slidesPerView: desktopSlides,
+            },
+          },
+          ...additionalSettings,
+        });
+      }
+
+      // Create Swiper instances
+      const swipers = {
+        testimonial: createSwiper("testimonial-swiper", 1.5, 2, 3),
+        seriesc: createSwiper("series-c", 1, 1, 1, {
+         loop: true
+        }),
+        resources: createSwiper("resources-swiper", 1.5, 2, 3),
+        claybooks: createSwiper("claybooks-swiper", 1.5, 2, 3),
+        contact: createSwiper("contact-swiper", 1, 1, 1, {
+          effect: "cards",
+          centeredSlides: true,
+          loop: true,
+        }),
+        values: createSwiper("values-swiper", 1, 1, 1, {
+          effect: "cards",
+          cardsEffect: {
+            perSlideOffset: 4,
+            perSlideRotate: Math.floor(Math.random() * 2) + 1,
+          },
+        }),
+        gallery: createSwiper("gallery-swiper", 1, 1, 1),
+      };
+    }
+  </script></div><div class="w-embed"><style>
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 1) .testimonial_card { background-color: var(--loam---web-library_swatches---lime--300); color: black;}
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 2) .testimonial_card { background-color: var(--loam---web-library_swatches---tangerine--300); color: black;}
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 3) .testimonial_card { background-color: var(--loam---web-library_swatches---blueberry--300); color: black;}
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 4) .testimonial_card { background-color: var(--loam---web-library_swatches---slushie--300); color: black;}
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 5) .testimonial_card { background-color: var(--loam---web-library_swatches---dragonfruit--200); color: black;}
+  .swiper-wrapper .new_testimonial-swiper-slide:nth-child(6n + 6) .testimonial_card { background-color: var(--loam---web-library_swatches---oat--200); color: black;}
+</style></div></div><div class="row row-align-end row-justify-between u-mb-0"><div class="col"><div data-swiper-navigation="" data-wf--sliders-buttons--variant="right" class="swiper_butttons-wrap"><button data-swiper-button="prev" class="swiper_nav-button swiper-nav-left"><div data-wf--icon--variant="md" id="" STYLE="" class="icon_ph w-variant-7ab5157f-9c2c-e919-75a7-1500f198073f ph ph-caret-left"></div><div class="u-sr-only">Previous</div></button><button data-swiper-button="next" class="swiper_nav-button swiper-nav-right"><div class="u-sr-only">Next</div><div data-wf--icon--variant="md" id="" STYLE="" class="icon_ph w-variant-7ab5157f-9c2c-e919-75a7-1500f198073f ph ph-caret-right"></div></button></div></div></div><div class="new_testimonial-swiper swiper"><div class="new_testimonial-swiper-wrapper swiper-wrapper"><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card"><div class="testimonial-card_content"><div class="eyebrow">HEX</div><div class="u-font-regular h2">+50%</div><div class="paragraph_1-25">lift in win-rate</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab252" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab252" href="https://www.clay.com/customers/hex" target="_blank" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Hex case study</h3></a><img src="assets/images/69a86bdadd4468f56fa50492_testimonial%20cards.png" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card cc-bottom"><div class="testimonial-card_content"><div class="eyebrow">Pump</div><div class="u-font-regular h2">+25%</div><div class="paragraph_1-25">revenue per sales rep</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab28b" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab28b" href="https://www.clay.com/customers/pump" target="_blank" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Pump case study</h3></a><img src="assets/images/69a870e8850bf0ebe9d8a371_Rectangle%2034624432.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card"><div class="testimonial-card_content"><div class="eyebrow">Rippling</div><div class="u-font-regular h2">2x</div><div class="paragraph_1-25">cold email performance</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab2c4" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab2c4" href="https://www.clay.com/customers/rippling" target="_blank" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Rippling case study</h3></a><img src="assets/images/69a870d8536c170814da28ad_Rectangle%2034624431.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card cc-bottom"><div class="testimonial-card_content"><div class="eyebrow">Merge</div><div class="u-font-regular h2">2.5x</div><div class="paragraph_1-25">better pipeline-to-cost ratio</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab2fd" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab2fd" href="https://www.clay.com/customers/merge" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Merge case study</h3></a><img src="assets/images/69a870d80254bfb76fd08c68_Rectangle%2034624433.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card"><div class="testimonial-card_content"><div class="eyebrow">Harmonic</div><div class="u-font-regular h2">2x</div><div class="paragraph_1-25">SDR outbound capacity</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab336" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab336" href="https://www.clay.com/customers/harmonic" target="_blank" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Harmonic case study</h3></a><img src="assets/images/69a870d7b3a5dfe7629d2518_Rectangle%2034624429.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card cc-bottom"><div class="testimonial-card_content"><div class="eyebrow">Verkada</div><div class="u-font-regular h2">2x</div><div class="paragraph_1-25">better pipeline-to-cost ratio</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab36f" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab36f" href="https://www.clay.com/customers/verkada" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Varkada case study</h3></a><img src="assets/images/69a870d8550be9d70a7f6045_Rectangle%2034624434.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div><div class="new_testimonial-swiper-slide swiper-slide is--medium"><div class="testimonial-card"><div class="testimonial-card_content"><div class="eyebrow">Intercom</div><div class="u-font-regular h2">+140%</div><div class="paragraph_1-25">outbound pipeline</div><div class="icon-button large"><div class="icon_clip large-2"><div class="icon_up-right-show large-9"><div class="ph-icon_item large-11 cc-up-right large-10"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div><div class="ph-icon_item large-11"><div class="icon-base sm"><svg viewBox="0 0 24 24" fill="none" class="icon-pull sm-30"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="icon-path sm-3"></path></svg></div></div></div></div></div></div><a data-wf-native-id-path="97f4eedd-f1f1-7f1b-e473-2e14ca5ab3a8" data-wf-ao-click-engagement-tracking="true" data-wf-element-id="97f4eedd-f1f1-7f1b-e473-2e14ca5ab3a8" href="https://www.clay.com/customers/intercom" target="_blank" class="u-link-cover w-inline-block"><h3 class="u-sr-only">Intercom case study</h3></a><img src="assets/images/69a870d8a82de0d807fe0b95_Group%202147225502.jpg" loading="lazy" alt="" class="u-img-cover"/></div></div></div></div></div><div class="border_rt-40 u-bg-white u-mt-4"></div></section><section class="section u-pt-0"><div class="container"><div class="row"><div class="col col-lg-12"><h2>FAQ</h2></div><div class="col col-lg-12 u-p-1-5 u-border_r30 u-bg-oat-100">
+
+<!-- FAQ 1 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">What is a lifetime license?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>Tori Pro is a single, one-time payment of <span data-tori-price>₹599</span>. There are no subscription fees, monthly renewals, or hidden charges. Your purchase grants you a lifetime license key to use Tori Pro forever, including all minor and major updates to the software.</p></div></div></div></div></div>
+
+<!-- FAQ 2 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">How many devices can I use one license key on?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>Each license key allows activation on up to <strong>3 separate machines</strong> (e.g., your desktop PC, work laptop, and a secondary machine). If you ever get a new computer, you can deactivate the key from your old machine directly in the app settings to free up a slot.</p></div></div></div></div></div>
+
+<!-- FAQ 3 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">Can Tori resume an interrupted download?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>Yes, absolutely! Standard browsers often cancel or break paused downloads if the original download URL expires. Tori solves this by dynamically refreshing stale source links under the hood, allowing you to pause a download and resume it weeks later from where you left off.</p></div></div></div></div></div>
+
+<!-- FAQ 4 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">What is the browser companion pill?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>The browser companion pill is a sleek UI overlay that appears on videos when you install our Chrome/Chromium extension. When you hover over a video player, the pill shows up to let you grab the stream in one click, choose from available streams, and save the video through your browser.</p></div></div></div></div></div>
+
+<!-- FAQ 5 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">What is Dead-link rescue?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>If a direct link to a file is dead (e.g. returns a 404 error), Tori Pro will query the Internet Archive's Wayback Machine. If it finds a saved copy of that file in the historical archive, it will rescue it and download it directly for you.</p></div></div></div></div></div>
+
+<!-- FAQ 6 -->
+<div class="faq-item"><div class="faq-trigger"><div class="flex-row flex-gap-md"><div><h3 class="faq_h5 h5 u-mb-0">Do you support torrents &amp; magnet links?</h3></div></div><div class="faq-icon icon cc-size-lg"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 25" fill="none"><path d="M20.0311 10.1257L12.5311 17.6257C12.4614 17.6954 12.3787 17.7507 12.2876 17.7885C12.1966 17.8262 12.099 17.8456 12.0004 17.8456C11.9019 17.8456 11.8043 17.8262 11.7132 17.7885C11.6222 17.7507 11.5395 17.6954 11.4698 17.6257L3.96979 10.1257C3.82906 9.98499 3.75 9.79411 3.75 9.59509C3.75 9.39607 3.82906 9.2052 3.96979 9.06447C4.11052 8.92373 4.3014 8.84467 4.50042 8.84467C4.69944 8.84467 4.89031 8.92373 5.03104 9.06447L12.0004 16.0347L18.9698 9.06447C19.0395 8.99478 19.1222 8.93951 19.2133 8.9018C19.3043 8.86408 19.4019 8.84467 19.5004 8.84467C19.599 8.84467 19.6966 8.86408 19.7876 8.9018C19.8786 8.93951 19.9614 8.99478 20.0311 9.06447C20.1007 9.13415 20.156 9.21687 20.1937 9.30792C20.2314 9.39896 20.2508 9.49654 20.2508 9.59509C20.2508 9.69364 20.2314 9.79122 20.1937 9.88226C20.156 9.97331 20.1007 10.056 20.0311 10.1257Z" fill="currentColor"></path></svg></div><input type="checkbox" class="faq-checkbox u-img-cover"/></div><div class="faq-answer"><div class="faq-answer_spacer"><div class="faq-answer_spacer flex u-pt-1 u-pb-2"><div class="w-richtext"><p>Yes. Tori has integrated aria2 backend support, enabling full torrent and magnet link downloads. When you click a magnet link in your browser, it opens Tori directly to start downloading the files at maximum speed.</p></div></div></div></div></div>
+
+</div>
+</div></div></div></section></main><footer id="site-footer" style="background:linear-gradient(#E2A8AE, #FFCB8C 52%, #162404 52%); color:#f3f2ed; position:relative; overflow:hidden;">
+  <canvas id="footerAetherglint" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0;"></canvas>
+  <div aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(to bottom, rgba(226,168,174,0) 36%, rgba(22,36,4,0.46) 60%, rgba(16,26,4,0.74) 100%);"></div>
+  <style>
+    .foot-col-t { color:rgba(243,242,237,0.72); text-transform:uppercase; letter-spacing:.1em; font-size:11px; font-weight:700; }
+    .foot-col a { display:block; color:#f3f2ed; text-decoration:none; font-size:14px; margin-top:11px; transition:color .18s ease; }
+    .foot-col a:hover { color:#FFCB8C; }
+    .foot-cols { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-top:112px; }
+    @media (max-width:760px){ .foot-cols{ grid-template-columns:1fr 1fr; gap:36px 24px; margin-top:88px; } }
+    .foot-word {  font-size:clamp(96px,25vw,380px); font-weight:400; letter-spacing:-.02em; color:#fff; text-align:center; line-height:.85; text-shadow:0 8px 40px rgba(16,26,4,0.35); }
+  </style>
+  <div class="container" style="position:relative; z-index:1; padding-top:92px; pointer-events:none;">
+    <h2 style=" font-size:clamp(38px,6.4vw,80px); line-height:1.05; font-weight:400; letter-spacing:-.02em; margin:0;">
+      <span style="color:#181216;">Grab anything.</span><br>
+      <span style="color:rgba(24,18,22,0.58);">Keep everything.</span>
+    </h2>
+    <div style="margin-top:44px; display:flex; flex-wrap:wrap; gap:14px; pointer-events:auto;">
+      <span class="arb-root" data-arb-variant="footer-ghost">
+        <a href="pricing.html" class="arb-pill">
+          <span class="arb-text">View pricing</span>
+          <span class="arb-slot" aria-hidden="true"></span>
+          <div class="arb-badge" aria-hidden="true"></div>
+          <div class="arb-arrow" aria-hidden="true"><span>&#8594;</span></div>
+        </a>
+        <span class="arb-stroke" aria-hidden="true"></span>
+      </span>
+    </div>
+    <div class="foot-cols" style="pointer-events:auto;">
+      <div class="foot-col" style="max-width:280px;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:22px; letter-spacing:-.02em; color:#fff;"><img src="assets/images/tori-mark.svg?v=6" alt="" width="26" height="26"><span class="brand-serif" style=" font-weight:400; letter-spacing:-.02em;">tori<span style="color:#FFCB8C;">.</span></span></div>
+        <p style="color:rgba(243,242,237,0.82); font-size:13.5px; line-height:1.55; margin-top:14px;">A general-purpose download manager. Grab files, videos, and torrents with Tori.</p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-t">Product</div>
+        <a href="index.html#features">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-t">Project</div>
+        <a href="https://github.com/adityasingh38/tori" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-col-t">Legal</div>
+        <a href="privacy.html">Privacy</a>
+        <a href="privacy.html">Terms of service</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.18); margin-top:60px; padding:22px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; pointer-events:auto;">
+      <span class="foot-col-t" style="letter-spacing:.06em;">&#169; 2026 tori Labs &#183; Made in India</span>
+      <a href="https://github.com/adityasingh38/tori" target="_blank" rel="noopener" aria-label="tori on GitHub" style="color:#f3f2ed; transition:color .18s ease; display:inline-flex;" onmouseover="this.style.color='#FFCB8C'" onmouseout="this.style.color='#f3f2ed'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.18 9.06 7.6 10.53.56.1.76-.24.76-.53 0-.26-.01-.95-.01-1.86-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.06-1.24-5.06-5.5 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.95 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.22 2.67.11 2.95.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.49.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.77.53A11.11 11.11 0 0 0 23.1 11.6C23.1 5.33 18.27.5 12 .5Z"/></svg></a>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:relative; z-index:1; overflow:hidden; margin-top:8px; user-select:none; pointer-events:none;">
+    <div class="foot-word">tori<span style="color:#FFCB8C;">.</span></div>
+  </div>
+  <script type="module">
+    import { mountAetherglint } from './assets/js/aetherglint.js';
+    mountAetherglint(document.getElementById('site-footer'), document.getElementById('footerAetherglint'));
+  </script>
+</footer>
+</div></div>
+
+<script defer src="assets/js/lenis.min.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof Lenis === 'undefined') return;
+    var lenis = new Lenis({ duration: 1.1, smoothWheel: true, easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+    window.__toriLenis = lenis;
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    document.addEventListener('click', function(e){
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -80 });
+    });
+  });
+</script>
+</body></html>

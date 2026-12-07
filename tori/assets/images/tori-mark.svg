@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288">
+  <title>Tori</title>
+  <g fill="#cc089e">
+    <path stroke="#000" stroke-width="8" stroke-linejoin="round" d="M8 94C8 37 40 5 102 5h84c63 0 94 31 94 89v129c-17-13-46-32-62-50-12-14-22-33-16-46 4-10 16-12 27-11-1-7-7-12-18-15-7-13-18-21-32-21-15 0-28 13-28 28v108c0 42-28 67-72 67-43 0-71-25-71-65z"/>
+    <circle cx="183" cy="105.5" r="6.7"/>
+  </g>
+</svg>
