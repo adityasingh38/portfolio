@@ -110,12 +110,21 @@ img {
 
 /* Portfolio startup */
 .site-preloader {
+  --preloader-background:
+    radial-gradient(ellipse at 36% 25%, #2c6cff5c, #163ebe2e 43%, transparent 78%),
+    linear-gradient(135deg, #040d3a, #071a64 52%, #040c36);
   position: fixed;
   inset: 0;
   z-index: 130;
   display: none;
   overflow: hidden;
-  color: #eeeeee;
+  color: var(--l1);
+}
+
+.light .site-preloader {
+  --preloader-background:
+    radial-gradient(ellipse at 36% 25%, #ffffffbf, #afdafa59 43%, transparent 78%),
+    linear-gradient(135deg, #b8d9f3, #dceefb 50%, #fbfaf4);
 }
 
 .portfolio-loading .site-preloader,
@@ -131,7 +140,9 @@ img {
 .site-preloader::after {
   position: absolute;
   inset-inline: 0;
-  background: #000;
+  background-image: var(--preloader-background);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
   content: "";
 }
 
@@ -141,6 +152,7 @@ img {
 
 .site-preloader::after {
   inset-block: calc(50% - 1px) 0;
+  background-position: center bottom;
 }
 
 .preloader-line,
@@ -153,13 +165,13 @@ img {
   inset-inline: 2.4%;
   top: 50%;
   height: 1px;
-  background: #ffffff32;
+  background: var(--l4);
 }
 
 .preloader-line::after {
   display: block;
   height: 100%;
-  background: #eeeeee;
+  background: currentColor;
   content: "";
   transform: scaleX(var(--preloader-progress, 0));
   transform-origin: center;
