@@ -683,6 +683,11 @@
     img.src = `./images/stickers/${file}`;
     return [kind, img];
   }));
+  if (root.classList.contains("portfolio-loading")) {
+    Promise.allSettled(Object.values(stickerArt).map(image => image.decode())).then(() => {
+      root.classList.add("hero-stickers-ready");
+    });
+  }
   const stickers = [
     { kind: "smiley", x: 0.78, y: 0.28, size: 32, vx: 0.00014, vy: 0.0001, rot: -0.14, depth: 1.1, minX: 0.54, maxX: 0.90, minY: 0.14, maxY: 0.56 },
     { kind: "star", x: 0.60, y: 0.17, size: 28, vx: -0.00012, vy: 0.00012, rot: 0.18, depth: 0.9, minX: 0.36, maxX: 0.86, minY: 0.12, maxY: 0.52 },

@@ -16,11 +16,75 @@
   <link rel="preload" href="./fonts/GeistMono[wght].ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/DepartureMono-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="./images/hello-poster.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="./style.css?v=work-grid1">
-  <script src="./script.js?v=tori-site1" defer></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startedAt = performance.now();
+      let observer;
+      let revealTimer;
+
+      root.classList.add("portfolio-loading");
+      const deadline = setTimeout(reveal, 3400);
+
+      function reveal() {
+        clearTimeout(deadline);
+        clearTimeout(revealTimer);
+        observer?.disconnect();
+        if (!reducedMotion) {
+          root.classList.add("portfolio-revealing");
+          setTimeout(() => root.classList.remove("portfolio-revealing"), 650);
+        }
+        root.classList.remove("portfolio-loading", "portfolio-assets-ready");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!root.classList.contains("portfolio-loading")) return;
+
+        const viewport = document.getElementById("main-scroll");
+        const atHero = (!location.hash || location.hash === "#top") && viewport.scrollTop < 1;
+        const hasModel = atHero && location.protocol !== "file:" && Boolean(window.portfolioThreeReady);
+        const poster = atHero ? document.querySelector(".hero-hello-poster") : null;
+        let assetsReady = false;
+
+        function checkReady() {
+          if (!assetsReady || (atHero && !root.classList.contains("hero-stickers-ready"))) return;
+          if (hasModel && !root.classList.contains("hero-model-ready")) return;
+          if (revealTimer === undefined) {
+            const minimum = reducedMotion ? 0 : 400;
+            revealTimer = setTimeout(reveal, Math.max(0, minimum - (performance.now() - startedAt)));
+          }
+        }
+
+        observer = new MutationObserver(checkReady);
+        observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+        Promise.allSettled([document.fonts.ready, poster?.decode()]).then(() => {
+          if (!root.classList.contains("portfolio-loading")) return;
+          assetsReady = true;
+          root.classList.add("portfolio-assets-ready");
+          checkReady();
+        });
+      }, { once: true });
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css?v=preloader1">
+  <script src="./script.js?v=preloader1" defer></script>
   <script src="./motion.js?v=hero-start1" defer></script>
 </head>
 <body>
+
+  <div class="site-preloader" role="status">
+    <div class="preloader-content">
+      <div class="preloader-emblem" aria-hidden="true">
+        <div class="preloader-orbit"></div>
+        <div class="preloader-mark"></div>
+      </div>
+      <div class="preloader-caption">
+        <span>Loading portfolio</span>
+        <span class="preloader-track" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
   <a class="skip-link" href="#main-scroll">Skip to content</a>
 
   <!-- Fixed Full-Screen Canvas (WebGL-inspired caustic backdrop, 3D balloon typography, stickers, halftone & warp wipe) -->
