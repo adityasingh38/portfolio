@@ -23,23 +23,53 @@
       const startedAt = performance.now();
       let observer;
       let revealTimer;
+      let animation;
+      let counter;
+      let currentProgress = -1;
+      let finishing = false;
 
       root.classList.add("portfolio-loading");
       const deadline = setTimeout(reveal, 3400);
+      if (!reducedMotion) animation = requestAnimationFrame(tick);
+
+      function setProgress(progress) {
+        counter ??= document.querySelector(".preloader-value");
+        if (!counter || currentProgress === progress) return;
+        currentProgress = progress;
+        counter.textContent = progress + "%";
+        root.style.setProperty("--preloader-progress", progress / 100);
+      }
+
+      function tick(now) {
+        const eased = 1 - Math.exp(-Math.max(0, now - startedAt) / 245);
+        setProgress(Math.min(99, Math.floor(eased * 100)));
+        animation = requestAnimationFrame(tick);
+      }
 
       function reveal() {
+        finishing = true;
         clearTimeout(deadline);
         clearTimeout(revealTimer);
         observer?.disconnect();
-        if (!reducedMotion) {
-          root.classList.add("portfolio-revealing");
-          setTimeout(() => root.classList.remove("portfolio-revealing"), 650);
+        cancelAnimationFrame(animation);
+        if (reducedMotion) {
+          root.classList.remove("portfolio-loading");
+          return;
         }
-        root.classList.remove("portfolio-loading", "portfolio-assets-ready");
+
+        setProgress(100);
+        root.classList.add("portfolio-loaded");
+        setTimeout(() => {
+          root.classList.replace("portfolio-loading", "portfolio-revealing");
+          setTimeout(() => {
+            root.classList.remove("portfolio-revealing", "portfolio-loaded");
+            root.style.removeProperty("--preloader-progress");
+          }, 760);
+        }, 270);
       }
 
       document.addEventListener("DOMContentLoaded", () => {
-        if (!root.classList.contains("portfolio-loading")) return;
+        if (finishing) return;
 
         const viewport = document.getElementById("main-scroll");
         const atHero = (!location.hash || location.hash === "#top") && viewport.scrollTop < 1;
@@ -48,10 +78,10 @@
         let assetsReady = false;
 
         function checkReady() {
-          if (!assetsReady || (atHero && !root.classList.contains("hero-stickers-ready"))) return;
+          if (finishing || !assetsReady || (atHero && !root.classList.contains("hero-stickers-ready"))) return;
           if (hasModel && !root.classList.contains("hero-model-ready")) return;
           if (revealTimer === undefined) {
-            const minimum = reducedMotion ? 0 : 400;
+            const minimum = reducedMotion ? 0 : 1100;
             revealTimer = setTimeout(reveal, Math.max(0, minimum - (performance.now() - startedAt)));
           }
         }
@@ -59,31 +89,21 @@
         observer = new MutationObserver(checkReady);
         observer.observe(root, { attributes: true, attributeFilter: ["class"] });
         Promise.allSettled([document.fonts.ready, poster?.decode()]).then(() => {
-          if (!root.classList.contains("portfolio-loading")) return;
           assetsReady = true;
-          root.classList.add("portfolio-assets-ready");
           checkReady();
         });
       }, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=preloader1">
+  <link rel="stylesheet" href="./style.css?v=curtain1">
   <script src="./script.js?v=preloader1" defer></script>
   <script src="./motion.js?v=hero-start1" defer></script>
 </head>
 <body>
 
-  <div class="site-preloader" role="status">
-    <div class="preloader-content">
-      <div class="preloader-emblem" aria-hidden="true">
-        <div class="preloader-orbit"></div>
-        <div class="preloader-mark"></div>
-      </div>
-      <div class="preloader-caption">
-        <span>Loading portfolio</span>
-        <span class="preloader-track" aria-hidden="true"></span>
-      </div>
-    </div>
+  <div class="site-preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader-line" aria-hidden="true"></div>
+    <span class="preloader-value" aria-hidden="true">0%</span>
   </div>
   <a class="skip-link" href="#main-scroll">Skip to content</a>
 
